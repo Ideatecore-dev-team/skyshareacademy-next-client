@@ -1,15 +1,74 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
+@custom-variant xs (@media (max-width: 639px));
+
+@theme {
+  /* Colors */
+  --color-primary-1: #FEA02F;
+  --color-primary-2: #FEB359;
+  --color-primary-3: #FEC682;
+  --color-primary-4: #FFD9AC;
+  --color-secondary-1: #34BCEE;
+  --color-secondary-2: #FEB359;
+  --color-secondary-3: #FEC682;
+  --color-secondary-4: #FFD9AC;
+  --color-neutral-1: #001125;
+  --color-neutral-2: #334151;
+  --color-neutral-3: #66707C;
+  --color-neutral-4: #99A0A8;
+  --color-neutral-5: #CCCFD3;
+  --color-neutral-white: #FFFFFF;
+  --color-benefitMentor: #85D7F5;
+  --color-background: #EFEFEF;
+
+  /* Widths */
+  --width-nav: 1152px;
+  --width-tagline: 72rem;
+  --width-cover-size1: 43.5rem;
+  --width-w200: 200px;
+  --width-cover-size2: 40.5rem;
+  --width-footer-content: 72.816rem;
+  --width-cover-size3: 26rem;
+  --width-logo-msim: 192px;
+  --width-slash-w: 45.5rem;
+  --width-slash-sm: 28rem;
+  --width-120: 120px;
+  --width-312: 312px;
+
+  /* Heights */
+  --height-testimoni: 648px;
+  --height-120: 120px;
+  --height-h200: 200px;
+
+  /* Margins */
+  --margin-slash-top: 4.7rem;
+
+  /* Gaps */
+  --gap-gap10: 10px;
+  --gap-gap7277: 7.277px;
+
+  /* Paddings */
+  --padding-padding106: 106px;
+  --padding-padding170: 170px;
+
+  /* Background Images */
+  --background-image-hero-bg: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)) ,url('/images/background/Bg.webp');
+  --background-image-talent-bg: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)) ,url('/images/background/Home-Visit.webp');
+  --background-image-mentor-bg: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55)) ,url('/images/background/Mentor-bg.webp');
+  --background-image-parent-bg: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)) ,url('/images/background/ParentsConference.webp');
+  --background-image-card-bg-1: linear-gradient(rgba(0, 0, 0, 0.10), rgba(0, 0, 0, 0.10)) ,url('/images/cardbg1.jpeg');
+  --background-image-card-bg-2: linear-gradient(rgba(0, 0, 0, 0.10), rgba(0, 0, 0, 0.10)) ,url('/images/cardbg2.jpeg');
+  --background-image-card-bg-3: linear-gradient(rgba(0, 0, 0, 0.10), rgba(0, 0, 0, 0.10)) ,url('/images/cardbg3.jpeg');
+  --background-image-orange-bg: url('/images/background/Benefit Section.webp');
+  --background-image-blue-bg: url('/images/background/Biru Benefit Section.webp');
+  --background-image-orange-dunkler-bg: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/images/background/Benefit Section.webp');
+}
+
+/* Base Next.js variables */
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,8 +78,328 @@
   }
 }
 
+/* ------------------------------------- */
+/* Migration from legacy index.css below */
+/* ------------------------------------- */
+
 body {
+  font-family: "Plus Jakarta Sans", sans-serif;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+input {
+  border: 0px solid;
+}
+
+.nav {
+  width: 1152px;
+  padding: 16px 32px;
+}
+
+.drop-down a {
+  height: 36px;
+}
+
+.button {
+  background: #fea02f;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.25);
+}
+
+.button:hover {
+  background: #feb359;
+}
+
+.sec-btn {
+  border-radius: 16px;
+  border: 1px solid black;
+  background: white;
+  box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.25);
+}
+
+.sec-btn:hover {
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  color: #66707c;
+}
+
+.btn-txt {
+  transform: rotate(0.148deg);
+}
+
+.testimoni {
+  height: 648px;
+}
+.bg-testimoni {
+  background: #fec682;
+}
+
+p {
+  line-height: 150%;
+}
+
+h1 {
+  font-size: 40px;
+  line-height: 150%;
+}
+
+.home-art {
+  background-color: #efefef;
+}
+
+.background {
+  background-color: #efefef;
+}
+.partner {
+  gap: 3.75rem;
+  background: #efefef;
+}
+
+.padding {
+  padding-bottom: 3rem;
+}
+
+.footer-content {
+  width: 72.816rem;
+}
+
+.test {
+  flex: 1 0 0;
+}
+
+.partner3 {
+  padding: 0px 22px 0.55px 23px;
+}
+
+.partner3 img {
+  width: 125px;
+  height: 59.45px;
+  flex-shrink: 0;
+}
+
+.partner2 {
+  padding: 10.533px 12px;
+}
+
+.partner1 {
+  padding: 5px 37px 4.525px 37px;
+}
+
+.footer-container {
+  flex: 1 0 0;
+}
+
+.footer-profile {
+  width: 16.625rem;
+}
+
+.comp-name {
+  height: 6.125rem;
+}
+
+.logo {
+  height: 3.75rem;
+}
+
+.logo-box {
+  background: #343434;
+}
+
+.card-size {
+  width: 294px;
+  height: 380px;
+}
+
+.card-size1 {
+  width: 294px;
+}
+.cover-size {
+  width: 100rem;
+  height: 394px;
+}
+
+.cover-size1 {
+  width: 43.5rem;
+  height: 394px;
+}
+
+.headline-1 {
+  font-size: 50px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+}
+.headline-2 {
+  font-size: 34px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+}
+.headline-3 {
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+}
+.headline-4 {
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 150%;
+}
+.paragraph {
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+.alternative-paragraph {
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+.drop:hover .arrow svg {
+  transform: rotate(180deg);
+  transition: transform 0.5s ease;
+}
+.rotate {
+  transform: rotate(180deg);
+}
+
+.Our-program:hover .arrow svg {
+  transform: rotate(180deg);
+  transition: transform 0.5s ease;
+}
+.Our-program .drop:hover > .arrow svg {
+  transform: rotate(180deg);
+  transition: transform 0.5s ease;
+}
+
+.arrow svg {
+  transition: transform 0.5s ease;
+}
+
+.drop {
+  height: 12rem;
+  width: 11rem;
+  margin-top: 1.6rem;
+  margin-left: -1.4rem;
+  transition: 0.5s;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.down:hover .drop {
+  transform: scaleY(1);
+}
+
+.drop:hover {
+  transform: scaleY(1);
+}
+.drop:hover + .arrow svg {
+  transform: rotate(180deg);
+  transition: transform 0.5s ease;
+}
+
+.mascot {
+  width: 200px;
+  height: 200px;
+}
+.slash {
+  margin-top: 0.2rem;
+  margin-right: 0.5rem;
+  transform: rotate(170deg);
+}
+.slash1 {
+  transform: rotate(170deg);
+  margin-top: -1.6rem;
+  margin-left: 0.2rem;
+}
+.slash2 {
+  transform: rotate(187deg);
+  margin-right: 0.6rem;
+  margin-top: -2rem;
+}
+.slash3 {
+  transform: rotate(187deg);
+  margin-left: 0.3rem;
+  margin-top: -4.1rem;
+}
+.slash4 {
+  transform: rotate(174deg);
+  margin-right: 0.6rem;
+  margin-top: -1.3rem;
+}
+.width {
+  width: 45.5rem;
+}
+.width2 {
+  width: 45.5rem;
+  margin-top: 4.7rem;
+}
+
+.input:hover + .arrow {
+  rotate: 180deg;
+  transition: 500ms ease-in-out;
+}
+
+.arrow {
+  transition: 500ms ease;
+}
+
+.durasi {
+  transition: 500ms;
+}
+
+.slider-container {
+  width: 100%;
+}
+
+.swiper-wrapper {
+  transition-timing-function: linear !important;
+}
+
+@media screen and (max-width: 458px) {
+  .slider-container {
+    width: 90%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .headline-1 {
+    font-size: 32px;
+    line-height: 130%;
+  }
+
+  .headline-2 {
+    font-size: 24px;
+    line-height: 130%;
+  }
+  .headline-3 {
+    font-size: 20px;
+    line-height: 150%;
+  }
+
+  .headline-4 {
+    font-size: 15px;
+    line-height: 150%;
+  }
+
+  .paragraph {
+    font-size: 14px;
+    line-height: 130%;
+  }
+
+  .alternative-paragraph {
+    font-size: 12px;
+    line-height: 130%;
+  }
 }
