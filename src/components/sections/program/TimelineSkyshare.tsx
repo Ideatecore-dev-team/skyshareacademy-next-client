@@ -32,7 +32,7 @@ function TimelineSkyshare({ parents, talent, mentor }: TimelineSkyshareProps) {
                 height={200}
                 className="mb-2 hover:rotate-[-30deg] transition-transform"
               />
-              <p className="text-sm text-center text-gray-700 max-w-[200px]">
+              <p className="text-sm text-center text-neutral-2 max-w-[200px]">
                 {mascotDescription}
               </p>
             </div>

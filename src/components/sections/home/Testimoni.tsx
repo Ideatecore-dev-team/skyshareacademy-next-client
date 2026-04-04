@@ -21,8 +21,8 @@ function Testimoni() {
                 style={{ height: "auto" }}
               />
             </div>
-            <h1 className="headline-2">Apa Kata Mereka?</h1>
-            <p className="paragraph">
+            <h1 className="headline-2 text-neutral-1">Apa Kata Mereka?</h1>
+            <p className="paragraph text-neutral-2">
               Simakk Yukk apa kata para alumni & orang tua pelajar tentang
               program dari Skyshare Academy!
             </p>

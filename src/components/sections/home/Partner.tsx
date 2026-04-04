@@ -21,7 +21,7 @@ function Partner() {
   return (
     <div className="partner flex flex-col mx-auto lg:pb-12 lg:px-0 py-9 px-6 gap-10">
       <div className="partner-container flex flex-col items-center overflow-hidden lg:w-[1152px] w-[312px] mx-auto lg:gap-6 gap-4">
-        <h2 className="font-bold lg:text-3xl xs:text-2xl text-center">
+        <h2 className="font-bold lg:text-3xl xs:text-2xl text-center text-neutral-1">
           Mitra Kami
         </h2>
 

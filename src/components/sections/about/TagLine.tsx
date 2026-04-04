@@ -16,7 +16,7 @@ function TagLine() {
             style={{ height: "auto" }} 
           />
         </div>
-        <p className="xs:leading-[150%] xs:text-[10px] lg:text-xl font-medium text-slate-900	"></p>
+        <p className="xs:leading-[150%] xs:text-[10px] lg:text-xl font-medium text-neutral-1"></p>
       </div>
     </>
   );

@@ -43,8 +43,8 @@ function Visi() {
     <>
       <div className="visi flex flex-col items-center self-stretch pt-14 px-6 lg:px-0 lg:pt-14">
         <div className="visi-content lg:w-[1152px] w-[312px] flex flex-col items-center gap-7 lg:gap-10">
-          <h1 className="headline-1 text-center text-black">Visi</h1>
-          <p className=" text-sm lg:text-base font-normal text-center">
+          <h1 className="headline-1 text-center text-neutral-1">Visi</h1>
+          <p className=" text-sm lg:text-base font-normal text-center text-neutral-2">
           Menjadi lembaga pengembangan diri dan karakter remaja yang <strong> progresif, inovatif </strong>, bersinergi mendukung pemerintah untuk menciptakan generasi penerus bangsa yang <strong> berintegritas</strong> dan <strong>berdaya saing tinggi</strong>.
           </p>
         </div>
@@ -88,7 +88,7 @@ function Visi() {
                   <div className="icon-container absolute -top-8 left-1/2 -translate-x-1/2 flex p-3 items-center justify-center rounded-lg bg-primary-1 w-16 h-16  border border-neutral-900">
                     {programData.icon}
                   </div>
-                  <h4 className="text-[14px] leading-[24px] font-bold text-gray-800 mt-4">
+                  <h4 className="text-[14px] leading-[24px] font-bold text-neutral-1 mt-4">
                     {programData.program}
                   </h4>
                   {/* <p className="text-base text-gray-600">

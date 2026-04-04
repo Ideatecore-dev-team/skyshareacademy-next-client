@@ -68,7 +68,7 @@ function OurProgram() {
     <>
       <div className="our-program bg-background flex flex-col items-center px-6 pb-14 lg:pt-14 lg:pb-24 gap-25.5">
         <div className="title lg:flex lg:flex-col lg:items-center lg:gap-2 xs:pt-14">
-          <h1 className="headline-1 text-black">Program Kami</h1>
+          <h1 className="headline-1 text-neutral-1">Program Kami</h1>
         </div>
         <div className="z-10 xs:z-0 flex flex-col lg:flex-row items-start gap-28 lg:gap-6">
           {programs.map((program) => (
@@ -81,8 +81,8 @@ function OurProgram() {
               <div className="-top-26 absolute flex items-center content-center size-44 lg:size-52 p-5">
                 <Image src={program.logo} alt="" width={160} height={160} className="image" />
               </div>
-              <h2 className="headline-2">{program.title}</h2>
-              <p className="paragraph px-6">{program.description}</p>
+              <h2 className="headline-2 text-neutral-1">{program.title}</h2>
+              <p className="paragraph px-6 text-neutral-2">{program.description}</p>
               <Button onClick={() => {
                 if (program.path) router.push(program.path)
                 window.scrollTo({ top: 0, behavior: 'smooth' })

@@ -40,7 +40,7 @@ function AlurAcara({ parents, talent, mentor }: AlurAcaraProps) {
                 width={200}
                 height={200}
               />
-              <p className="text-sm text-center text-gray-700 max-w-[200px]">
+              <p className="text-sm text-center text-neutral-2 max-w-[200px]">
                 {mascotDescription}
               </p>
             </div>

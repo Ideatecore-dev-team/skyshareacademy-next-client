@@ -38,7 +38,7 @@ function Misi() {
     <> 
       <div className="misi pt-14 lg:py-14 flex flex-col items-center self-stretch lg:w-[1152px] w-[312px] mx-auto lg:border-b-[1px] border-neutral-3 "> 
         <div className="misi-content flex flex-col gap-[24px] lg:w-[1152px] xs:w-[312px]"> 
-          <h1 className="headline-1 text-center text-black font-bold">Misi</h1> 
+          <h1 className="headline-1 text-center text-neutral-1 font-bold">Misi</h1> 
           <div className="mascot-container absolute"> 
             <Image 
               className="relative size-24 lg:size-[300px] left-[852px] top-[128px] lg:block hidden hover:rotate-12 transition-transform" 
@@ -60,11 +60,11 @@ function Misi() {
               </div>
               
               <div className="misi-paragraph flex flex-col items-start gap-2 lg:gap-4 w-full"> 
-                <h4 className=" text-base lg:text-lg font-semibold"> 
+                <h4 className=" text-base lg:text-lg font-semibold text-neutral-1"> 
                   {" "}
                   {item.title}{" "} 
                 </h4> 
-                <p className="text-sm lg:text-base font-normal "> 
+                <p className="text-sm lg:text-base font-normal text-neutral-2"> 
                   {" "}
                   {item.description}{" "} 
                 </p> 

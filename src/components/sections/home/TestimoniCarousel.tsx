@@ -54,8 +54,8 @@ function TestimoniCarousel() {
                 Member group of New Orbit
               </p>
             </div>
-            <hr className="w-full border-[0.1px] border-black" />
-            <p className="alternative-paragraph xs:text-[10px] text-neutral-4">
+            <hr className="w-full border-[0.1px] border-neutral-4" />
+            <p className="alternative-paragraph xs:text-[10px] text-neutral-2">
               “Aku sangat senang, seru banget bisa kenal sama kakak-kakak di
               Skyshare Academy dan dapet mentor yang alhamdulillah cocok dan
               bisa main bareng teman-teman sefrekuensi, nambah ilmu, dan buat
@@ -81,8 +81,8 @@ function TestimoniCarousel() {
                 Orang tua dari Ananda Mecca
               </p>
             </div>
-            <hr className="w-full border-[0.1px] border-black" />
-            <p className="alternative-paragraph xs:text-[10px] text-neutral-4">
+            <hr className="w-full border-[0.1px] border-neutral-4" />
+            <p className="alternative-paragraph xs:text-[10px] text-neutral-2">
               ”Percaya banget deh pokoknya sama Skyshare Academy”
             </p>
           </div>
@@ -103,8 +103,8 @@ function TestimoniCarousel() {
               </h4>
               <p className="paragraph xs:text-[12px] text-neutral-3">Member group of Legacy</p>
             </div>
-            <hr className="w-full border-[0.1px] border-black" />
-            <p className="alternative-paragraph xs:text-[10px] text-neutral-4">
+            <hr className="w-full border-[0.1px] border-neutral-4" />
+            <p className="alternative-paragraph xs:text-[10px] text-neutral-2">
               “Setelah mengikuti Skyshare Academy yg terutama program Talent
               Academy saya merasa memiliki teman yang satu frekuensi.
               Teman-teman di group bukan hanya menjadi partner untuk saling

@@ -105,22 +105,22 @@ function ArticleList({ searchTerm, articles, sortOrder, selectedCategories }) {
         ref={articleListContainerRef}
       >
         {searchTerm || selectedCategories || sortOrder ? (
-          <h1 className="headline-1 flex gap-2 items-center justify-center">
+          <h1 className="headline-1 flex gap-2 items-center justify-center text-neutral-1">
             <BsSearch /> <span className="ml-4">Hasil Pencarian</span>
           </h1>
         ) : (
-          <h1 className="headline-1">Artikel Terbaru</h1>
+          <h1 className="headline-1 text-neutral-1">Artikel Terbaru</h1>
         )}
 
         {filteredArticles.length === 0 && (
           <div className="not-found flex flex-col items-center gap-4">
             <Image src="/images/mascot-icons/mascot-404.png" alt="not found" width={300} height={300} style={{ height: "auto" }} />
             <div className="notfound-content flex flex-col items-center gap-2">
-              <h4 className="headline-4 text-black">
+              <h4 className="headline-4 text-neutral-1">
                 {" "}
                 Hmm, Sepertinya artikel yang kamu cari tidak tersedia{" "}
               </h4>
-              <p className="paragraph text-black"> Coba masukkan kata kunci lain </p>
+              <p className="paragraph text-neutral-2"> Coba masukkan kata kunci lain </p>
             </div>
           </div>
         )}
@@ -160,9 +160,9 @@ function ArticleList({ searchTerm, articles, sortOrder, selectedCategories }) {
                   style={{ backgroundImage: `url(${article.image_heading})` }}
                 ></div>
                 <div className="article-content w-full lg:w-3/4 flex flex-col py-0 px-6 lg:py-6 lg:px-0 items-start gap-4">
-                  <h4 className="headline-4">{article.title}</h4>
+                  <h4 className="headline-4 text-neutral-1">{article.title}</h4>
                   <div className="article-desc">
-                    <p className="paragraph">
+                    <p className="paragraph text-neutral-2">
                       {extractAndLimitContent(article.content, 150)}
                     </p>
                   </div>

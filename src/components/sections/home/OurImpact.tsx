@@ -20,7 +20,7 @@ const ImpactItem = ({ programData }) => {
                 <div className="icon flex p-3 items-center justify-center rounded-lg bg-primary-1 hover:bg-primary-2 border border-neutral-900">
                     {programData.icon}
                 </div>
-                <h1 className="text-4xl font-bold text-primary">
+                <h1 className="text-4xl font-bold text-neutral-1">
                     {inView && (
                         <CountUp start={0} end={programData.number} duration={2.5} separator="" />
                     )}
@@ -57,7 +57,7 @@ function OurImpact() {
             <div className="kelebihan-section flex xs:py-12 lg:pt-12 lg:flex-col lg:items-center justify-center items-start gap-gap10 bg-background">
                 <div className="kelebihan-container flex w-[312px] lg:w-[1152px] lg:justify-between xs:flex-col items-center lg:gap-12 gap-[46px] xsflex-shrink-0">
                     <div className="video-container flex flex-col items-start gap-4 lg:gap-6 self-stretch lg:w-[1152px] w-[312px] lg:p-[0px]">
-                        <h2 className="text-2xl lg:text-[30px] text-left font-bold text-primary mx-auto">
+                        <h2 className="text-2xl lg:text-[30px] text-left font-bold text-neutral-1 mx-auto">
                             Jangkauan Kami
                         </h2>
                         <div className="flex lg:flex-row flex-col items-center gap-4 lg:gap-8 lg:w-full">
@@ -67,7 +67,7 @@ function OurImpact() {
                                 </div>
                                 <div className="mascot-container flex-col items-center justify-center lg:size-[240px] hidden lg:flex">
                                     <Image src="/images/mascot-icons/pose=5.webp" alt="Mascot" width={240} height={240} className="mb-2 hover:animate-ping transition-transform" style={{ height: "auto" }} />
-                                    <p className="text-sm text-center text-gray-700 max-w-[200px]">
+                                    <p className="text-sm text-center text-neutral-2 max-w-[200px]">
                                         {mascotDescription}
                                     </p>
                                 </div>

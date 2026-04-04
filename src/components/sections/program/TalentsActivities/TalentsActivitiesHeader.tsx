@@ -160,7 +160,7 @@
                     <div className="icon-container absolute -top-8 left-1/2 -translate-x-1/2 flex p-3 items-center justify-center rounded-lg bg-primary-1 w-16 h-16  border border-neutral-900">
                         {programData.icon}
                     </div>
-                    <h4 className="text-[14px] leading-[24px] font-bold text-gray-800 mt-4">
+                    <h4 className="text-[14px] leading-[24px] font-bold text-neutral-1 mt-4">
                         {programData.program}
                     </h4>
                     {/* <p className="text-base text-gray-600">

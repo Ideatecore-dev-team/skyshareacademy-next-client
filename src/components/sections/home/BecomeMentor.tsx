@@ -46,11 +46,11 @@ function BecomeMentor() {
                             <div className="mascot-container lg:flex size-[120px] justify-center items-center hover:-rotate-12 transition-transform hidden">
                                 <Image src="/images/mascot-icons/pose=1.webp" alt="Mascot" width={120} height={120} style={{ height: "auto" }} />
                             </div>
-                            <h2 className=" lg:w-[400px] text-2xl lg:text-4xl xs:text-center text-primary font-semibold tracking-[-0.48px] lg:tracking-[-0.72px]">
+                            <h2 className=" lg:w-[400px] text-2xl lg:text-4xl xs:text-center text-neutral-1 font-semibold tracking-[-0.48px] lg:tracking-[-0.72px]">
                                 Berminat mengikuti Mentor Academy Nusantara?
                             </h2>
                         </div>
-                        <p className="paragraph lg:w-[536px] text-base text-justify font-normal self-stretch">
+                        <p className="paragraph lg:w-[536px] text-base text-justify font-normal self-stretch text-neutral-2">
                             Bersama Mentor Academy Nusantara bertransformasi menjadi mentor garuda untuk melahirkan pembimbing
                             teladan berjiwa Islam <strong>(Syakhsiyah Islamiyah)</strong> dan dai <strong>(Syakhsiyah Daiyah)</strong>.
                             <br />

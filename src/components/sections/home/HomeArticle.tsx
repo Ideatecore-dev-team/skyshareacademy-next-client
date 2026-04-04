@@ -63,7 +63,7 @@ function HomeArticle({ initialArticles = [] }: { initialArticles?: any[] }) {
     <>
       <div className=" bg-[#efefef] lg:py-20 xs:py-14 lg:px-0 xs:px-6">
         <div className="gap-[17.25rem] lg:pb-12 xs:pb-7 flex xs:w-[312px] lg:max-w-6xl mx-auto justify-around items-center">
-          <h2 className="text-right lg:w-1/2 lg:ml-20 font-bold lg:text-3xl xs:text-2xl">
+          <h2 className="text-right lg:w-1/2 lg:ml-20 font-bold lg:text-3xl xs:text-2xl text-neutral-1">
             Artikel Terbaru
           </h2>
           <button
@@ -124,10 +124,10 @@ function HomeArticle({ initialArticles = [] }: { initialArticles?: any[] }) {
                       style={{ backgroundImage: `url(${article.image_heading})` }}
                     ></div>
                     <div className="card-content flex flex-col px-6 gap-4">
-                      <p className="font-bold text-base">
+                      <p className="font-bold text-base text-neutral-1">
                         {extractAndLimitContent(article.title, 20)}
                       </p>
-                      <div className="font-normal text-sm xs:h-[80px] xs:overflow-hidden">
+                      <div className="font-normal text-sm xs:h-[80px] xs:overflow-hidden text-neutral-2">
                         {extractAndLimitContent(article.content, 90)}
                       </div>
                       <div className="card-cta mt-auto flex lg:flex-row xs:flex-col gap-4 items-center pb-[32px]">
@@ -163,10 +163,10 @@ function HomeArticle({ initialArticles = [] }: { initialArticles?: any[] }) {
                     style={{ backgroundImage: `url(${article.image_heading})` }}
                   ></div>
                   <div className="card-content flex px-6 flex-col gap-4">
-                    <p className="font-bold text-base">
+                    <p className="font-bold text-base text-neutral-1">
                       {extractAndLimitContent(article.title, 20)}
                     </p>
-                    <div className="font-normal text-sm">
+                    <div className="font-normal text-sm text-neutral-2">
                       {extractAndLimitContent(article.content, 160)}
                     </div>
                     <div className="card-cta flex lg:flex-row xs:flex-col gap-4 items-center">

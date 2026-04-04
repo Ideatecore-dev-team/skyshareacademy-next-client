@@ -73,7 +73,7 @@ function ArticleHero({ onSearch, articles }) {
               className="w-[400px] xs:w-[312px] bg-white scale-y-0 origin-top duration-500 absolute rounded-xl border-2 border-black flex flex-col items-start gap-6 p-6"
             >
               <div className="filter-title flex justify-between items-center self-stretch">
-                <h4 className="headline-4">Kategori</h4>
+                <h4 className="headline-4 text-neutral-1">Kategori</h4>
                 <div
                   onClick={filterActive}
                   className=" bg-neutral-1 size-6 flex justify-center items-center rounded-full cursor-pointer"
@@ -123,7 +123,7 @@ function ArticleHero({ onSearch, articles }) {
                     </button>
                   </div>
                 ) : (
-                  <p className=" text-neutral-4 paragraph">Pilih Kategori</p>
+                  <p className=" text-neutral-3 paragraph">Pilih Kategori</p>
                 )}
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -181,13 +181,13 @@ function ArticleHero({ onSearch, articles }) {
                 </div>
               )}
               <div className="filter-time flex w-48 flex-col items-start gap-2">
-                <h4 className="headline-4">Filter</h4>
+                <h4 className="headline-4 text-neutral-1">Filter</h4>
                 <div className="filter-choice flex items-start gap-4">
                   <button onClick={() => setSortOrder("newest")}>
                     <p
                       className={`paragraph px-4 py-1 rounded-full border-2 ${
                         sortOrder === "newest"
-                          ? "text-black border-black"
+                          ? "text-neutral-1 border-neutral-1"
                           : " text-neutral-5 border-l-neutral-5"
                       }`}
                     >
@@ -198,7 +198,7 @@ function ArticleHero({ onSearch, articles }) {
                     <p
                       className={`paragraph px-4 py-1 rounded-full border-2 ${
                         sortOrder === "oldest"
-                          ? "text-black border-black"
+                          ? "text-neutral-1 border-neutral-1"
                           : " text-neutral-5 border-l-neutral-5"
                       }`}
                     >
@@ -210,7 +210,7 @@ function ArticleHero({ onSearch, articles }) {
             </div>
           </div>
           <div className="w-[956px] xs:w-full flex flex-col items-center gap-4">
-            <h1 className="headline-1 text-black">Cari Artikel</h1>
+            <h1 className="headline-1 text-neutral-1">Cari Artikel</h1>
             <p className="paragraph text-neutral-2">
               Cari artikel menarik untukmu!
             </p>

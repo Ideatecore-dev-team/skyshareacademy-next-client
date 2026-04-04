@@ -68,7 +68,7 @@ export const TalentsActivitiesWhat = () => {
           <div className="custom-dropdown-container relative w-full">
             <button
               className="flex p-3 items-center justify-between w-full rounded-md
-                         border-[1px] border-neutral-600 bg-white text-black cursor-pointer
+                         border-[1px] border-neutral-600 bg-white text-neutral-1 cursor-pointer
                          shadow-[8px_8px_0px_0px_rgba(51,65,81,1)] transition-all duration-300 ease-in-out
                          hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(51,65,81,1)]
                          "
@@ -96,7 +96,7 @@ export const TalentsActivitiesWhat = () => {
                   {programOptions.map((option) => (
                     <motion.div
                       key={option.id}
-                      className="p-3 cursor-pointer text-black hover:bg-gray-100 flex items-center border-b border-gray-200 last:border-b-0"
+                      className="p-3 cursor-pointer text-neutral-1 hover:bg-neutral-5 flex items-center border-b border-neutral-5 last:border-b-0"
                       onClick={() => handleOptionClick(option.id)}
                       {...optionItemHoverProps} // Terapkan animasi hover/tap di sini
                     >

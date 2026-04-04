@@ -132,7 +132,7 @@ const CurrentGroupSkyshare = () => {
                           </div>
                           <div className="flex justify-center">
                             <div className=" w-5/6 mt-4 h-[72px]">
-                              <p className="paragraph text-justify text-slate-500">
+                              <p className="paragraph text-justify text-neutral-2">
                                 {" "}
                                 {group.alamat.substring(0, 80)}{" "}
                               </p>

@@ -26,7 +26,7 @@ function ArticlePageOpenned({ article = {} }: { article: Article }) {
       <div className="hero flex background flex-col items-center self-stretch">
         <div className="content h-full lg:mt-10">
           <div>
-          <h1 className="headline-1 lg:text-[28px] xs:text-[24px] text-center content-center">
+          <h1 className="headline-1 lg:text-[28px] xs:text-[24px] text-center content-center text-neutral-1">
             {article.title}
           </h1>
 
@@ -52,15 +52,15 @@ function ArticlePageOpenned({ article = {} }: { article: Article }) {
             )}
             <div className="flex w-full mt-10 justify-between">
               <div className="penulis lg:w-w200">
-                <p className="paragraph">Author:</p>
-                <h4 className="headline-4">{article.admin_name}</h4>
+                <p className="paragraph text-neutral-2">Author:</p>
+                <h4 className="headline-4 text-neutral-1">{article.admin_name}</h4>
               </div>
               <div
                 className="hidden lg:block prose lg:prose-lg mx-auto text-justify lg:w-175"
                 dangerouslySetInnerHTML={{ __html: article.content }}
               />
               <div className="kategori lg:block lg:w-w200 hidden ">
-                <p className="paragraph pl-10 text-right pr-2">Category:</p>
+                <p className="paragraph pl-10 text-right pr-2 text-neutral-2">Category:</p>
                 <h4
                   style={{ backgroundColor: `${article.category_color}` }}
                   className={`text-white flex justify-center items-center font-bold px-2 py-1 w-auto lg:w-max-full rounded-full`}

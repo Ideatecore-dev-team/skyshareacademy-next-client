@@ -22,7 +22,7 @@ function ParentsActivitiesHero() {
               </h1>
               <div className="flex items-center mt-5 justify-center gap-2">
                 <Image className="size-4 lg:size-6" src="/images/mascot-icons/Vector.png" alt="tas" width={24} height={24} />
-                <p className="paragraph text-slate-600">
+                <p className="paragraph text-neutral-2">
                   Ada kegiatan apa aja sih di Parents Academy?
                 </p>
               </div>

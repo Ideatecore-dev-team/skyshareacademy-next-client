@@ -31,12 +31,12 @@ function Navbar() {
             </Link>
           </div>
           <div className="lg:flex items-center gap-10 -mr-40 md:hidden hidden">
-            <Link className="text-slate-500 hover:text-black" href="/aboutus">
+            <Link className="text-neutral-2 hover:text-neutral-1" href="/aboutus">
               About us
             </Link>
             <div className="flex down gap-2 Our-program relative group">
               <Link
-                className="text-slate-500 flex gap-2 cursor-pointer"
+                className="text-neutral-2 flex gap-2 cursor-pointer"
                 href="#"
               >
                 <p>Our Program</p>
@@ -59,7 +59,7 @@ function Navbar() {
                 <div className=" w-full flex justify-center items-center h-1/5 "></div>
                 <div className=" w-full flex -mt-2 justify-center items-center h-14 border-gray-400 border-t">
                   <Link
-                    className="text-slate-500 hover:text-black"
+                    className="text-neutral-2 hover:text-neutral-1"
                     href="/ourprogram/talent"
                   >
                     <p>Talents Academy</p>
@@ -67,7 +67,7 @@ function Navbar() {
                 </div>
                 <div className=" w-full h-14 flex justify-center items-center border-gray-400 border-t">
                   <Link
-                    className="text-slate-500 hover:text-black"
+                    className="text-neutral-2 hover:text-neutral-1"
                     href="/ourprogram/mentor"
                   >
                     <p>Mentor Academy</p>
@@ -75,7 +75,7 @@ function Navbar() {
                 </div>
                 <div className=" w-full flex -mt-1 justify-center items-center h-14 border-gray-400 border-t">
                   <Link
-                    className="text-slate-500 hover:text-black"
+                    className="text-neutral-2 hover:text-neutral-1"
                     href="/ourprogram/parents"
                   >
                     <p>Parents Academy</p>
@@ -85,7 +85,7 @@ function Navbar() {
               {/* end dropdown */}
             </div>
 
-            <Link className="text-slate-500 hover:text-black" href="/article">
+            <Link className="text-neutral-2 hover:text-neutral-1" href="/article">
               Article
             </Link>
             <Button onClick={() => router.push("/contactus")}>
@@ -138,39 +138,39 @@ function Navbar() {
         >
           <div className=" drop-down flex flex-col px-16 -mt-10 gap-4 -ml-10">
             <Link
-              className="text-slate-500 hover:text-black flex items-center gap-3"
+              className="text-neutral-2 hover:text-neutral-1 flex items-center gap-3"
               href="/aboutus"
             >
               <p className="text-lg lg:text-xl">About Us</p>
             </Link>
             <Link
-              className=" text-slate-500 flex items-center gap-3"
+              className=" text-neutral-2 flex items-center gap-3"
               href="#"
             >
               <p className="text-lg lg:text-xl">Our Program</p>
             </Link>
             <Link
-              className=" text-slate-500 hover:text-black flex items-center gap-3 ml-4"
+              className=" text-neutral-2 hover:text-neutral-1 flex items-center gap-3 ml-4"
               href="/ourprogram/talent"
             >
               <p className="text-lg lg:text-xl">- Talents Academy</p>
             </Link>
 
             <Link
-              className=" text-slate-500 hover:text-black flex items-center gap-3 ml-4"
+              className=" text-neutral-2 hover:text-neutral-1 flex items-center gap-3 ml-4"
               href="/ourprogram/mentor"
             >
               <p className="text-lg lg:text-xl">- Mentor Academy</p>
             </Link>
 
             <Link
-              className=" text-slate-500 hover:text-black flex items-center gap-3 ml-4"
+              className=" text-neutral-2 hover:text-neutral-1 flex items-center gap-3 ml-4"
               href="/ourprogram/parents"
             >
               <p className="text-lg lg:text-xl">- Parents Academy</p>
             </Link>
 
-            <Link className="text-slate-500 hover:text-black" href="/article">
+            <Link className="text-neutral-2 hover:text-neutral-1" href="/article">
               <p className="text-lg lg:text-xl">Article</p>
             </Link>
 
