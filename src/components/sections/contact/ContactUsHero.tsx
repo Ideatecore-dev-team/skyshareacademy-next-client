@@ -15,13 +15,13 @@ function ContactUsHero() {
               jam <span className=" font-bold"> 08.00-20.00</span>
             </p>
             <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 relative">
-              <div className="w-[312px] h-auto">
+              <div className="w-312 h-auto">
                 <a
                   href="https://wa.me/62895413928653"
-                  className="rounded-[14.554px] border-2 border-[#334151] bg-white w-[308.362px] p-[14.554px_21.831px] shadow-[10px_10px_0px_0px_rgba(51,65,81,1)] flex flex-col items-center gap-gap7277 relative overflow-hidden transition-all duration-300 ease-in-out hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(51,65,81,1)] active:translate-x-[8px] active:translate-y-[8px] active:shadow-none"
+                  className="rounded-[14.554px] border-2 border-neutral-2 bg-white w-[308.362px] p-[14.554px_21.831px] shadow-[10px_10px_0px_0px_rgba(51,65,81,1)] flex flex-col items-center gap-gap7277 relative overflow-hidden transition-all duration-300 ease-in-out hover:translate-x-1 hover:translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(51,65,81,1)] active:translate-x-2 active:translate-y-2 active:shadow-none"
                 >
                   <svg
-                    className="w-[80px] h-[80px] absolute left-[-3px] bottom-[-9px] fill-[#FFD9AC]"
+                    className="w-20 h-20 absolute -left-0.75 -bottom-2.25 fill-[#FFD9AC]"
                     xmlns="http://www.w3.org/2000/svg"
                     width="72"
                     height="63"
@@ -83,13 +83,13 @@ function ContactUsHero() {
                   </p>
                 </a>
               </div>
-              <div className="w-[312px] h-auto">
+              <div className="w-312 h-auto">
                 <button
-                  className="rounded-[14.554px] border-2 border-[#334151] bg-white w-[308.362px] p-[14.554px_21.831px] shadow-[10px_10px_0px_0px_rgba(51,65,81,1)] flex flex-col items-center gap-gap7277 relative overflow-hidden transition-all duration-300 ease-in-out hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(51,65,81,1)] active:translate-x-[8px] active:translate-y-[8px] active:shadow-none"
+                  className="rounded-[14.554px] border-2 border-neutral-2 bg-white w-[308.362px] p-[14.554px_21.831px] shadow-[10px_10px_0px_0px_rgba(51,65,81,1)] flex flex-col items-center gap-gap7277 relative overflow-hidden transition-all duration-300 ease-in-out hover:translate-x-1 hover:translate-y-1 hover:shadow-[4px_4px_0px_0px_rgba(51,65,81,1)] active:translate-x-2 active:translate-y-2 active:shadow-none"
                   onClick={() => window.open("mailto:msimbusiness@org.com", "_blank")}
                 >
                   <svg
-                    className="w-[80px] h-[80px] absolute left-[-3px] bottom-[-9px] fill-[#FFD9AC]"
+                    className="w-20 h-20 absolute -left-0.75 -bottom-2.25 fill-[#FFD9AC]"
                     xmlns="http://www.w3.org/2000/svg"
                     width="72"
                     height="63"

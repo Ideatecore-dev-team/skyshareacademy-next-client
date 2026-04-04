@@ -3,6 +3,8 @@ import ArticleHeroOpenned from "@/components/sections/article/ArticleHeroOpenned
 import ArticlePageOpenned from "@/components/sections/article/ArticlePageOpenned";
 import skyshareApi from "@/lib/skyshareApi";
 
+import HomeArticle from "@/components/sections/home/HomeArticle";
+
 async function getArticle(id) {
   try {
     const response = await skyshareApi.get(`/article/${id}`);
@@ -10,6 +12,16 @@ async function getArticle(id) {
   } catch (error) {
     console.error("Error fetching article on server:", error);
     return null;
+  }
+}
+
+async function getLatestArticles() {
+  try {
+    const response = await skyshareApi.get("/article");
+    return response.data.data || [];
+  } catch (error) {
+    console.error("Error fetching latest articles on server:", error);
+    return [];
   }
 }
 
@@ -41,12 +53,16 @@ export async function generateMetadata({ params }) {
 
 export default async function ArticleOpennedPage({ params }) {
   const { id } = await params;
-  const article = await getArticle(id);
+  const [article, latestArticles] = await Promise.all([
+    getArticle(id),
+    getLatestArticles()
+  ]);
 
   return (
     <>
       <ArticleHeroOpenned article={article} />
       <ArticlePageOpenned article={article} />
+      <HomeArticle initialArticles={latestArticles} />
     </>
   );
 }

@@ -5,9 +5,6 @@ import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import skyshareApi from "@/lib/skyshareApi";
 
-import HomeArticle from "@/components/sections/home/HomeArticle";
-
-
 interface Article {
   title?: string;
   category_color?: string;
@@ -46,7 +43,7 @@ function ArticlePageOpenned({ article = {} }: { article: Article }) {
             {article.image_heading && (
               <Image
                 src={article.image_heading}
-                className="mt-4 mx-auto lg:w-[1152px] lg:max-h-[648px]"
+                className="mt-4 mx-auto lg:w-[1152px] lg:max-h-testimoni"
                 alt={article.title || "Article Image"}
                 width={1152}
                 height={648}
@@ -54,15 +51,15 @@ function ArticlePageOpenned({ article = {} }: { article: Article }) {
               />
             )}
             <div className="flex w-full mt-10 justify-between">
-              <div className="penulis lg:w-[200px]">
+              <div className="penulis lg:w-w200">
                 <p className="paragraph">Author:</p>
                 <h4 className="headline-4">{article.admin_name}</h4>
               </div>
               <div
-                className="hidden lg:block prose lg:prose-lg mx-auto text-justify lg:w-[700px]"
+                className="hidden lg:block prose lg:prose-lg mx-auto text-justify lg:w-175"
                 dangerouslySetInnerHTML={{ __html: article.content }}
               />
-              <div className="kategori lg:block lg:w-[200px] hidden ">
+              <div className="kategori lg:block lg:w-w200 hidden ">
                 <p className="paragraph pl-10 text-right pr-2">Category:</p>
                 <h4
                   style={{ backgroundColor: `${article.category_color}` }}
@@ -74,7 +71,7 @@ function ArticlePageOpenned({ article = {} }: { article: Article }) {
             </div>
           </div>
           <div
-            className="block lg:hidden prose lg:prose-lg mx-auto text-justify lg:w-[600px] xs:pt-4"
+            className="block lg:hidden prose lg:prose-lg mx-auto text-justify lg:w-150 xs:pt-4"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
           {/* <div className="w-full flex justify-center mt-10">
@@ -88,10 +85,8 @@ function ArticlePageOpenned({ article = {} }: { article: Article }) {
               <img className="w-6 -rotate-90" src={ArrowLeft} alt="" />
             </a>
           </div> */}
-        </div>
       </div>
-      <HomeArticle />
-
+    </div>
     </>
   );
 }

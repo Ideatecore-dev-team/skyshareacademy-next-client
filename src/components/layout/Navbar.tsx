@@ -112,7 +112,7 @@ function Navbar() {
           >
             <Image
               id="hamburger"
-              className={`sm:w-[56px] w-[32px] ${isOpen ? "hidden" : "block"}`}
+              className={`sm:w-14 w-8 ${isOpen ? "hidden" : "block"}`}
               src="/images/Hamburger Icon.png"
               alt="menu"
               width={56}
@@ -121,7 +121,7 @@ function Navbar() {
             />
             <Image
               id="icon"
-              className={`sm:w-[56px] w-[32px] ${isOpen ? "block" : "hidden"}`}
+              className={`sm:w-14 w-8 ${isOpen ? "block" : "hidden"}`}
               src="/images/mascot-icons/Close Square.svg"
               alt="close"
               width={56}

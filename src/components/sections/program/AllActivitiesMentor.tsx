@@ -7,7 +7,7 @@ function AllActivitiesMentor({ mentor }) {
   return (
     <>
       <div className="botton-section bg-background flex flex-col items-center ">
-        <div className="bottom-container flex flex-col lg:w-[1152px] w-[312px]">
+        <div className="bottom-container flex flex-col lg:w-[1152px] w-312">
           {/* <p className="paragraph text-center">
             Kalian akan mengikuti beragam aktivitas untuk mengupgrade kecerdasan
             majemuk yang dimiliki. Adapun aktivitas dalam program mentAllActivitiesMentor

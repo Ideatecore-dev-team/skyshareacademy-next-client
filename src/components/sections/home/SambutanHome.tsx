@@ -73,7 +73,7 @@ const ReligiousUnderstandingSection = () => {
                 </div>
 
                 {/* Kanan - Gambar */}
-                <div className="flex-shrink-0">
+                <div className="shrink-0">
                     <Image
                         src="/images/mascot-icons/pose=7.webp"
                         alt="Religious Understanding"

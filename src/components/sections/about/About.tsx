@@ -30,7 +30,7 @@ export const About = () => {
 
   return (
     <div className="about-us-section flex flex-col items-start ">
-      <div className="about-us-container border-b-[1px] border-neutral-3 mx-auto flex flex-col w-[312px] lg:w-[1152px] xs:items-start">
+      <div className="about-us-container border-b border-neutral-3 mx-auto flex flex-col w-312 lg:w-[1152px] xs:items-start">
         <div className="about-us-detail flex flex-col lg:flex-row-reverse items-start lg:items-center lg:justify-between gap-12 py-12">
 
           <AnimatePresence mode="wait">
@@ -38,7 +38,7 @@ export const About = () => {
               key={currentPhotoIndex} 
               src={photos[currentPhotoIndex]}
               alt="About Us Photo"
-              className="lg:w-[520px] lg:h-[260px] h-[234px] content-center items-center rounded-md object-cover"
+              className="lg:w-130 lg:h-65 h-58.5 content-center items-center rounded-md object-cover"
               variants={photoVariants} 
               initial="initial" 
               animate="animate"
@@ -48,12 +48,12 @@ export const About = () => {
           </AnimatePresence>
           <div className="mascot-container absolute">
             <motion.img
-              className="relative size-24 lg:size-[200px] left-[-400px] top-[60px] lg:block hidden hover:-translate-x-10 transition-transform"
+              className="relative size-24 lg:size-50 -left-100 top-15 lg:block hidden hover:-translate-x-10 transition-transform"
               src="/images/mascot-icons/pose=8.webp"
               alt="mascot1"
             />
           </div>
-          <div className="heading-and-desc lg:w-[520px] flex flex-col items-start gap-4">
+          <div className="heading-and-desc lg:w-130 flex flex-col items-start gap-4">
             <h2 className="font-lato text-2xl lg:text-[32px] font-bold leading-normal text-neutral-1">
               Apa itu Skyshare Academy Indonesia?
             </h2>

@@ -66,7 +66,7 @@ function OurProgram() {
 
   return (
     <>
-      <div className="our-program bg-background flex flex-col items-center px-6 pb-14 lg:pt-14 lg:pb-24 gap-[102px]">
+      <div className="our-program bg-background flex flex-col items-center px-6 pb-14 lg:pt-14 lg:pb-24 gap-25.5">
         <div className="title lg:flex lg:flex-col lg:items-center lg:gap-2 xs:pt-14">
           <h1 className="headline-1 text-black">Program Kami</h1>
         </div>
@@ -74,11 +74,11 @@ function OurProgram() {
           {programs.map((program) => (
             <div
               key={program.id}
-              className="pt-[72px] w-[368px] rounded-[16px] border border-[#001125] bg-white shadow-[0px_1px_6px_0px_rgba(0,0,0,0.3)] xs:w-[312px] xs:pt-[48px] relative px-6 lg:px-0 flex flex-col items-center gap-4 lg:pb-6 pb-6 text-center lg:h-[358px] justify-between
+              className="pt-18 w-92 rounded-2xl border border-neutral-1 bg-white shadow-[0px_1px_6px_0px_rgba(0,0,0,0.3)] xs:w-312 xs:pt-12 relative px-6 lg:px-0 flex flex-col items-center gap-4 lg:pb-6 pb-6 text-center lg:h-89.5 justify-between
               lg:transition-all lg:duration-300 lg:ease-in-out
-              lg:hover:scale-105 lg:hover:shadow-xl lg:hover:translate-y-[-5px]" // Efek hover untuk desktop
+              lg:hover:scale-105 lg:hover:shadow-xl lg:hover:-translate-y-1.25" // Efek hover untuk desktop
             >
-              <div className="top-[-104px] absolute flex items-center content-center size-44 lg:size-52 p-5">
+              <div className="-top-26 absolute flex items-center content-center size-44 lg:size-52 p-5">
                 <Image src={program.logo} alt="" width={160} height={160} className="image" />
               </div>
               <h2 className="headline-2">{program.title}</h2>

@@ -6,8 +6,8 @@ import SecondaryButton from "@/components/ui/SecondaryButton";
 function Footer() {
   return (
     <footer className="w-full bg-white border-t border-neutral-5">
-      <div className="lg:max-w-6xl xs:w-[312px] lg:grid lg:py-24 xs:py-14 flex flex-col text-xl font-normal mx-auto items-center text-neutral-1">
-        <div className=" lg:w-full w-[312px] flex items-end flex-wrap content-between gap-y-8">
+      <div className="lg:max-w-6xl xs:w-312 lg:grid lg:py-24 xs:py-14 flex flex-col text-xl font-normal mx-auto items-center text-neutral-1">
+        <div className=" lg:w-full w-312 flex items-end flex-wrap content-between gap-y-8">
           <div className="footer-container flex flex-col items-start lg:gap-16 xs:gap-8">
             <div className="logo flex flex-col items-start">
               <div className="logo-placeholder lg:w-44 lg:h-14 xs:w-28 xs:h-6 xs:mb-4">
