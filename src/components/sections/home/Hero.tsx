@@ -1,57 +1,88 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
+import ButtonLink from "@/components/ui/ButtonLink";
 
-function Hero() {
+export default function Hero() {
   const router = useRouter();
+  
   return (
-    <>
-      <div className="hero bg-hero-bg bg-cover bg-center flex flex-col pb-24 pt-48 items-center self-stretch h-screen">
-        <div className="text-white flex flex-row content-end items-start flex-wrap h-[31.25rem] w-[72rem] xs:h-[18.75rem] xs:w-[19.5rem]">
-          <div className="flex flex-col content-end items-start lg:gap-4 xs:gap-2 w-[29.188rem] xs:w-[19.5rem]">
-            <h1 className=" text-white font-bold text-[3.125rem] leading-[150%] xs:text-[2rem]">
-              Build up your mentoring with us.
-            </h1>
-            <p className="text-white font-normal leading-[150%] text-[1rem] xs:leading-[130%] xs:text-[0.875rem]">
-              Katanya mau berkembang? daripada berkembang seorang diri, Yukk
-              maksimalkan potensi kamu dengan adanya mentorship!
-            </p>
-            <Button onClick={() => router.push("/aboutus")} className="w-[17.25rem] xs:w-[13rem]">
-              Pelajari lebih lanjut
-              <svg
-                width="24"
-                height="25"
-                viewBox="0 0 24 25"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className=" inline ml-2"
-              >
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M20.749 13.3037L3.24926 13.3037L3.24926 11.8037L20.749 11.8037L20.749 13.3037Z"
-                  fill="white"
+    <section className="bg-hero-bg bg-cover bg-center min-h-screen flex items-center pt-16 lg:pt-20 relative overflow-hidden">
+      <Container className="py-20 lg:py-32">
+        <Reveal staggerChildren={0.2} delay={0.1} y={20}>
+          <div className="max-w-3xl">
+
+            {/* Badge */}
+            <RevealItem>
+              <div className="inline-flex items-center gap-2 bg-primary-1/20 border border-primary-1/40 text-primary-3 text-xs font-semibold px-4 py-2 rounded-full mb-6 backdrop-blur-sm">
+                <span className="w-2 h-2 rounded-full bg-primary-1 animate-pulse" />
+                Lembaga Mentoring Terpercaya sejak 2006
+              </div>
+            </RevealItem>
+
+            {/* H1 */}
+            <RevealItem>
+              <h1 className="text-neutral-white font-bold text-[2rem] md:text-5xl lg:text-[3.5rem] leading-tight mb-6">
+                Berkembang Seorang Diri Itu{" "}
+                <span className="text-primary-1">Melelahkan,</span>{" "}
+                <br className="hidden md:block" />
+                Mari Berkembang{" "}
+                <span className="text-primary-2">Bersama.</span>
+              </h1>
+            </RevealItem>
+
+            {/* Subheadline */}
+            <RevealItem>
+              <p className="text-neutral-white/85 text-base md:text-lg lg:text-xl font-normal leading-relaxed mb-10 max-w-xl">
+                Program mentoring eksklusif untuk remaja dan orang tua demi masa depan yang lebih terarah, bermakna, dan berdaya saing.
+              </p>
+            </RevealItem>
+
+            {/* Impact Stats */}
+            <RevealItem>
+              <div className="flex flex-wrap gap-6 mb-10">
+                {[
+                  { num: "21+", label: "Provinsi" },
+                  { num: "55+", label: "Kab/Kota" },
+                  { num: "18thn+", label: "Pengalaman" },
+                ].map((stat) => (
+                  <div key={stat.label}>
+                    <p className="text-primary-1 font-bold text-2xl leading-none">{stat.num}</p>
+                    <p className="text-neutral-white/70 text-xs mt-1">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+            </RevealItem>
+
+            {/* CTAs */}
+            <RevealItem>
+              <div className="flex flex-wrap gap-4">
+                <ButtonLink
+                  to="/ourprogram/talent"
+                  caption="Pilih Program"
+                  backgroundColor="bg-primary-1"
+                  textColor="text-neutral-white"
+                >
+                  <svg className="size-5 inline ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </ButtonLink>
+                
+                <ButtonLink
+                  to="/contactus"
+                  caption="Konsultasi Gratis"
+                  backgroundColor="bg-neutral-white/10"
+                  textColor="text-neutral-white"
+                  className="border-2 border-neutral-white/70 hover:border-neutral-white backdrop-blur-sm shadow-none hover:shadow-none"
                 />
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M19.9994 11.8037C16.4718 11.8037 13.5894 14.9059 13.5894 18.2138L13.5894 18.9638L15.0894 18.9638L15.0894 18.2138C15.0894 15.7022 17.332 13.3037 19.9994 13.3037L20.7494 13.3037L20.7494 11.8037L19.9994 11.8037Z"
-                  fill="white"
-                />
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M19.9994 13.3037C16.4718 13.3037 13.5894 10.2016 13.5894 6.89366L13.5894 6.14366L15.0894 6.14366L15.0894 6.89366C15.0894 9.40524 17.332 11.8037 19.9994 11.8037L20.7494 11.8037L20.7494 13.3037L19.9994 13.3037Z"
-                  fill="white"
-                />
-              </svg>
-            </Button>
+              </div>
+            </RevealItem>
           </div>
-        </div>
-      </div>
-    </>
+        </Reveal>
+      </Container>
+    </section>
   );
 }
-
-export default Hero;

@@ -1,93 +1,64 @@
 "use client";
 import React from "react";
-import ButtonLink from "@/components/ui/ButtonLink";
+import Link from "next/link";
+import Image from "next/image";
+import Container from "@/components/ui/Container";
 
-function AllActivitiesSkyShare({ talent }) {
-  const data = talent;
+interface AllActivitiesSkyShareProps {
+  talent: any;
+}
+
+export default function AllActivitiesSkyShare({ talent }: AllActivitiesSkyShareProps) {
   return (
-    <>
-      <div className="botton-section bg-background flex flex-col items-center ">
-        <div className="bottom-container flex flex-col lg:w-[1152px] w-[312px]">
-          {/* <p className="paragraph text-center">
-            Kalian akan mengikuti beragam aktivitas untuk mengupgrade kecerdasan
-            majemuk yang dimiliki. Adapun aktivitas dalam program Skyshare
-            Academy yang akan kalian lakukan di antaranya, circle time, home
-            visit, fill your mind, training, student expedition, take a walk
-            together, experiantial learning, dan lain-lain.
-          </p> */}
-          {/* <div className="allact-btn w-44 mx-auto">
-            <SecondaryButton
-              caption="Seluruh Kegiatan"
-              to="/ourprogram/talent/activities"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="17"
-                height="17"
-                viewBox="0 0 17 17"
-                fill="none"
-              >
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M13.8594 8.84814L2.19287 8.84814L2.19287 7.84815L13.8594 7.84814L13.8594 8.84814Z"
-                  fill="#001125"
-                />
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M13.3593 7.84814C11.0076 7.84814 9.08594 9.91624 9.08594 12.1215L9.08594 12.6215L10.0859 12.6215L10.0859 12.1215C10.0859 10.4471 11.581 8.84814 13.3593 8.84814L13.8593 8.84814L13.8593 7.84814L13.3593 7.84814Z"
-                  fill="#001125"
-                />
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M13.3593 8.84814C11.0076 8.84814 9.08594 6.78005 9.08594 4.57478L9.08594 4.07478L10.0859 4.07478L10.0859 4.57478C10.0859 6.24917 11.581 7.84814 13.3593 7.84814L13.8593 7.84814L13.8593 8.84814L13.3593 8.84814Z"
-                  fill="#001125"
-                />
-              </svg>
-            </SecondaryButton>
-          </div> */}
-          <div className="join-btn mx-auto w-auto pb-7 lg:pb-12">
-          {/* <div className="join-btn mx-auto w-48 py-14 lg:py-24"> */}
-            <ButtonLink
-              to={data.link_join_program}
-              caption={data.link_cta}
-              backgroundColor={"bg-primary-1"}
-              textColor={"text-white"}
-            >
-              <svg
-                width="24"
-                height="25"
-                viewBox="0 0 24 25"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className=" inline ml-2"
-              >
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M20.749 13.3037L3.24926 13.3037L3.24926 11.8037L20.749 11.8037L20.749 13.3037Z"
-                  fill="white"
-                />
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M19.9994 11.8037C16.4718 11.8037 13.5894 14.9059 13.5894 18.2138L13.5894 18.9638L15.0894 18.9638L15.0894 18.2138C15.0894 15.7022 17.332 13.3037 19.9994 13.3037L20.7494 13.3037L20.7494 11.8037L19.9994 11.8037Z"
-                  fill="white"
-                />
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M19.9994 13.3037C16.4718 13.3037 13.5894 10.2016 13.5894 6.89366L13.5894 6.14366L15.0894 6.14366L15.0894 6.89366C15.0894 9.40524 17.332 11.8037 19.9994 11.8037L20.7494 11.8037L20.7494 13.3037L19.9994 13.3037Z"
-                  fill="white"
-                />
-              </svg>
-            </ButtonLink>
+    <section className="py-20 lg:py-32 bg-background relative overflow-hidden">
+      <Container className="relative z-10 text-center">
+        <div className="max-w-4xl mx-auto">
+          
+          {/* Banner Card */}
+          <div className="bg-neutral-white border border-neutral-5 rounded-[2.5rem] p-10 lg:p-20 shadow-2xl relative overflow-hidden group">
+            {/* Animated Background Gradients */}
+            <div className="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-primary-1 via-secondary-1 to-primary-1 animate-gradient-x" />
+            
+            {/* Mascot Decoration */}
+            <div className="absolute -top-10 -right-10 opacity-20 pointer-events-none group-hover:scale-110 transition-transform duration-700">
+              <Image src="/images/mascot-icons/pose=9.webp" alt="" width={300} height={300} className="w-48 lg:w-64" />
+            </div>
+
+            <div className="relative z-10">
+              <h2 className="text-neutral-1 font-bold text-3xl md:text-5xl mb-6">
+                Siap Menjadi <span className="text-primary-1">Generasi Unggul?</span>
+              </h2>
+              <p className="text-neutral-3 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
+                Bergabunglah bersama ratusan talent lainnya dan mulailah perjalanan transformatifmu hari ini. Masa depanmu dimulai dari langkah kecil ini.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 lg:gap-6">
+                <Link
+                  href={talent.link_join_program || "#"}
+                  className="w-full sm:w-auto inline-flex items-center justify-center bg-primary-1 hover:bg-primary-2 text-neutral-white font-bold px-10 py-5 rounded-full shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 active:scale-95"
+                >
+                  {talent.link_cta || "Daftar Sekarang"}
+                  <svg className="size-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+                  </svg>
+                </Link>
+                
+                <Link
+                  href="/aboutus"
+                  className="w-full sm:w-auto inline-flex items-center justify-center bg-neutral-white hover:bg-background border border-neutral-5 text-neutral-1 font-semibold px-10 py-5 rounded-full transition-all duration-300 active:scale-95"
+                >
+                  Pelajari Lebih Lanjut
+                </Link>
+              </div>
+            </div>
           </div>
+          
+          {/* Trust Badge */}
+          <p className="mt-8 text-neutral-4 text-xs font-medium uppercase tracking-[0.2em]">
+            DIPERCAYA OLEH RATUASAN ORANG TUA DAN REMAJA INDONESIA
+          </p>
         </div>
-      </div>
-    </>
+      </Container>
+    </section>
   );
 }
-export default AllActivitiesSkyShare;

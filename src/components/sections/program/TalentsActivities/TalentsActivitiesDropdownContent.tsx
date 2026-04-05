@@ -144,7 +144,7 @@ export const OurProgramDropdownContent = ({ programId }) => {
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5, ease: "easeInOut" as const }}
   >
-  <div className="program-header xs:gap-[34px] gap-[34px] flex flex-col lg:flex-row-reverse items-start lg:self-stretch lg:justify-between lg:w-[1152]">
+  <div className="program-header xs:gap-[34px] gap-[34px] flex flex-col lg:flex-row-reverse items-start lg:self-stretch lg:justify-between w-full">
     <Image
       src={image}
       className="w-full lg:w-[750px] lg:h-[250px] h-[127.333px] rounded-2xl 
@@ -156,7 +156,7 @@ export const OurProgramDropdownContent = ({ programId }) => {
       width={750}
       height={250}
     />
-    <div className="program-header-content flex flex-col items-start gap-4 self-stretch lg:w-[1152]">
+    <div className="program-header-content flex flex-col items-start gap-4 self-stretch w-full">
       <p className="font-bold text-sm text-neutral-1">Talent Activity</p>
       <div className="program-heading-desc flex flex-col gap-3 items-start self-stretch ">
         <h2 className=" text-2xl lg:text-[32px] font-bold">
@@ -168,7 +168,7 @@ export const OurProgramDropdownContent = ({ programId }) => {
       </div>
     </div>
   </div>
-  <p className="text-base text-neutral-2  text-justify pt-6 lg:w-[1152px]">
+  <p className="text-base text-neutral-2  text-justify pt-6 w-full">
     {caption1}
     <br />
     <br />

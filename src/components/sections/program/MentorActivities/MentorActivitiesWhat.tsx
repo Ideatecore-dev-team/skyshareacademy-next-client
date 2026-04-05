@@ -4,10 +4,12 @@ import { MdArrowDropDown } from "react-icons/md";
 import { motion, AnimatePresence } from "framer-motion"; // Import motion and AnimatePresence
 import { MentorActivitiesDropdownContent } from "./MentorActivitiesDropdownContent"; // Assuming you have this component
 import ButtonLink from "@/components/ui/ButtonLink";
+import Container from "@/components/ui/Container";
 
 export const MentorActivitiesWhat = () => {
   const [selectedProgram, setSelectedProgram] = useState("UpMe Series");
   const [isOpen, setIsOpen] = useState(false); // State untuk mengontrol visibilitas dropdown
+  const { MentorActivitiesDropdownContent } = require("./MentorActivitiesDropdownContent");
 
   const programOptions = [
     { id: "UpMe Series", name: "UpMe Series (Upgrading Mentor)" },
@@ -45,7 +47,7 @@ export const MentorActivitiesWhat = () => {
 
   return (
     <div className="what-we-do-section flex justify-center items-start self-stretch bg-background">
-      <div className="what-we-do-container flex lg:w-[1152px] w-[312px] py-12 flex-col items-start">
+      <Container className="flex py-12 flex-col items-start">
         <div className="title flex lg:w-[550px] flex-col items-start gap-4 xs:self-stretch">
           <div className="title-desc flex flex-col gap-3 items-start self-stretch lg:w-[550px] w-full">
             <h2 className="text-2xl lg:text-[32px] font-bold text-primary">Apa yang Kami Lakukan?</h2>
@@ -130,7 +132,7 @@ export const MentorActivitiesWhat = () => {
             </svg>
           </ButtonLink>
         </div>
-      </div>
+      </Container>
     </div>
   );
 };

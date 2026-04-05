@@ -5,11 +5,13 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css/bundle";
 import "swiper/css/autoplay";
 import { Autoplay } from "swiper/modules";
+import Container from "@/components/ui/Container";
 
 function TestimoniCarousel() {
   return (
-    <div className="h-[420px] xs:h-[310px] flex items-start lg:items-end justify-end relative overflow-hidden lg:pb-4">
-      <Image 
+    <Container className="flex items-start lg:items-end justify-end relative lg:pb-4 w-full">
+      <div className="h-[420px] xs:h-[310px] w-full flex items-start lg:items-end justify-end relative">
+        <Image 
         src="/images/hero-vector-1.png" 
         alt="" 
         width={200} 
@@ -23,7 +25,7 @@ function TestimoniCarousel() {
           delay: 2500,
           disableOnInteraction: false,
         }}
-        className="w-[760px] xs:w-[312px] overflow-visible! xs:mt-[21px] pl-12"
+        className="w-full lg:w-[760px] overflow-visible! xs:mt-[21px] lg:pl-12"
         loop={true}
         breakpoints={{
           375: {
@@ -122,7 +124,8 @@ function TestimoniCarousel() {
         className="right-0 bottom-0 xs:top-0 xs:h-[310px] absolute" 
         style={{ height: "auto" }} 
       />
-    </div>
+      </div>
+    </Container>
   );
 }
 

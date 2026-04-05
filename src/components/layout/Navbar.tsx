@@ -1,195 +1,189 @@
 "use client";
-import React, { useState } from "react";
-import Button from "@/components/ui/Button";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
+import Container from "@/components/ui/Container";
+
+const programs = [
+  { label: "Talents Academy", href: "/ourprogram/talent" },
+  { label: "Mentor Academy", href: "/ourprogram/mentor" },
+  { label: "Parents Academy", href: "/ourprogram/parents" },
+];
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const router = useRouter();
+  const [scrolled, setScrolled] = useState(false);
+  const [programOpen, setProgramOpen] = useState(false);
+  const pathname = usePathname();
 
-  function dropNavbar() {
-    setIsOpen(!isOpen);
-  }
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (isOpen) setIsOpen(false);
+      if (programOpen) setProgramOpen(false);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [pathname, isOpen, programOpen]);
 
   return (
-    <>
-      <nav className="flex justify-center bg-slate-600 sticky top-0 z-50">
-        <div className="sm:w-10/12 w-10/12 lg:w-nav lg:py-4 sm:px-8 sm:py-12 px-8 py-8 justify-around gap-56 lg:gap-0 shadow-lg bg-neutral-white rounded-full absolute mt-5 flex items-center lg:flex-wrap lg:justify-around z-50">
-          <div className=" lg:w-logo-msim w-[192px] flex lg:-ml-44">
-            <Link href="/">
-              <Image
-                className=" absolute lg:ml-0 lg:-mt-7 -mt-5 sm:-mt-7 sm:-ml-44 -ml-12"
-                src="/images/logo placeholder.png"
-                alt="Logo"
-                width={176}
-                height={55}
-                priority={true}
-                style={{ objectFit: "contain", height: "auto" }}
-              />
-            </Link>
-          </div>
-          <div className="lg:flex items-center gap-10 -mr-40 md:hidden hidden">
-            <Link className="text-neutral-2 hover:text-neutral-1" href="/aboutus">
-              About us
-            </Link>
-            <div className="flex down gap-2 Our-program relative group">
-              <Link
-                className="text-neutral-2 flex gap-2 cursor-pointer"
-                href="#"
-              >
-                <p>Our Program</p>
-                <div className=" arrow duration-500">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="25"
-                    height="24"
-                    viewBox="0 0 25 24"
-                    fill="none"
-                  >
-                    <path fillRule="evenodd" clipRule="evenodd" d="M11.4997 20.7496L11.4997 3.24987L12.9997 3.24987L12.9997 20.7496L11.4997 20.7496Z" fill="#64748b" />
-                    <path fillRule="evenodd" clipRule="evenodd" d="M12.9997 19.9999C12.9997 16.4723 9.89755 13.5898 6.58965 13.5898H5.83965V15.0898H6.58965C9.10123 15.0898 11.4997 17.3325 11.4997 19.9999V20.7499H12.9997V19.9999Z" fill="#64748b" />
-                    <path fillRule="evenodd" clipRule="evenodd" d="M11.4997 19.9999C11.4997 16.4723 14.6018 13.5898 17.9097 13.5898H18.6597V15.0898H17.9097C15.3982 15.0898 12.9997 17.3325 12.9997 19.9999V20.7499H11.4997V19.9999Z" fill="#64748b" />
-                  </svg>
-                </div>
-              </Link>
-              {/* ini adalah menu dropdown */}
-              <div className="absolute drop bg-neutral-white w-44 z-50 transform origin-top scale-y-0 group-hover:scale-y-100 transition-transform duration-300 top-full pt-4">
-                <div className=" w-full flex justify-center items-center h-1/5 "></div>
-                <div className=" w-full flex -mt-2 justify-center items-center h-14 border-gray-400 border-t">
-                  <Link
-                    className="text-neutral-2 hover:text-neutral-1"
-                    href="/ourprogram/talent"
-                  >
-                    <p>Talents Academy</p>
-                  </Link>
-                </div>
-                <div className=" w-full h-14 flex justify-center items-center border-gray-400 border-t">
-                  <Link
-                    className="text-neutral-2 hover:text-neutral-1"
-                    href="/ourprogram/mentor"
-                  >
-                    <p>Mentor Academy</p>
-                  </Link>
-                </div>
-                <div className=" w-full flex -mt-1 justify-center items-center h-14 border-gray-400 border-t">
-                  <Link
-                    className="text-neutral-2 hover:text-neutral-1"
-                    href="/ourprogram/parents"
-                  >
-                    <p>Parents Academy</p>
-                  </Link>
-                </div>
-              </div>
-              {/* end dropdown */}
-            </div>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? "bg-neutral-white shadow-lg" : "bg-neutral-white/95 backdrop-blur-md shadow-sm"
+      }`}
+    >
+      <Container className="flex items-center justify-between h-16 lg:h-20">
 
-            <Link className="text-neutral-2 hover:text-neutral-1" href="/article">
-              Article
+        {/* ── Logo ── */}
+        <Link href="/" className="flex items-center gap-3 flex-shrink-0">
+          <Image
+            src="/images/logo placeholder.png"
+            alt="Skyshare Academy"
+            width={140}
+            height={44}
+            priority
+            style={{ objectFit: "contain", height: "auto" }}
+            className="w-[120px] lg:w-[140px]"
+          />
+        </Link>
+
+        {/* ── Desktop Links ── */}
+        <ul className="hidden lg:flex items-center gap-8">
+          <li>
+            <Link
+              href="/"
+              className={`text-sm font-medium transition-colors ${pathname === "/" ? "text-primary-1 font-semibold" : "text-neutral-2 hover:text-neutral-1"}`}
+            >
+              Beranda
             </Link>
-            <Button onClick={() => router.push("/contactus")}>
-              <div className="flex gap-2">
-                <p className="font-bold text-neutral-white">Contact Us</p>
-                <svg
-                  className="text-neutral-white"
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="25"
-                  height="24"
-                  viewBox="0 0 25 24"
-                  fill="none"
-                >
-                  <path fillRule="evenodd" clipRule="evenodd" d="M20.999 12.75L3.49926 12.75L3.49926 11.25L20.999 11.25L20.999 12.75Z" fill="white" />
-                  <path fillRule="evenodd" clipRule="evenodd" d="M20.2494 11.25C16.7218 11.25 13.8394 14.3521 13.8394 17.66L13.8394 18.41L15.3394 18.41L15.3394 17.66C15.3394 15.1485 17.582 12.75 20.2494 12.75L20.9994 12.75L20.9994 11.25L20.2494 11.25Z" fill="white" />
-                  <path fillRule="evenodd" clipRule="evenodd" d="M20.2494 12.75C16.7218 12.75 13.8394 9.64786 13.8394 6.33995L13.8394 5.58995L15.3394 5.58995L15.3394 6.33995C15.3394 8.85153 17.582 11.25 20.2494 11.25L20.9994 11.25L20.9994 12.75L20.2494 12.75Z" fill="white" />
-                </svg>
+          </li>
+
+          {/* Program Dropdown */}
+          <li className="relative group">
+            <button
+              className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${pathname.startsWith("/ourprogram") ? "text-primary-1 font-semibold" : "text-neutral-2 hover:text-neutral-1"}`}
+            >
+              Program
+              <svg className="size-4 transition-transform duration-300 group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200">
+              <div className="bg-neutral-white border border-neutral-5 rounded-2xl shadow-xl p-2 min-w-[200px]">
+                {programs.map((p) => (
+                  <Link
+                    key={p.href}
+                    href={p.href}
+                    className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-neutral-2 hover:text-neutral-1 hover:bg-background text-sm transition-colors"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary-1 flex-shrink-0" />
+                    {p.label}
+                  </Link>
+                ))}
               </div>
-            </Button>
-          </div>
-          <button
-            onClick={dropNavbar}
-            className="flex justify-around bg-primary-1 px-1 py-1 rounded-md absolute ml-60 sm:-mr-40 hover:bg-primary-2 lg:hidden"
+            </div>
+          </li>
+
+          <li>
+            <Link
+              href="/aboutus"
+              className={`text-sm font-medium transition-colors ${pathname === "/aboutus" ? "text-primary-1 font-semibold" : "text-neutral-2 hover:text-neutral-1"}`}
+            >
+              Tentang Kami
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/article"
+              className={`text-sm font-medium transition-colors ${pathname === "/article" ? "text-primary-1 font-semibold" : "text-neutral-2 hover:text-neutral-1"}`}
+            >
+              Artikel
+            </Link>
+          </li>
+        </ul>
+
+        {/* ── CTA + Hamburger ── */}
+        <div className="flex items-center gap-3">
+          <Link
+            href="/contactus"
+            className="hidden sm:inline-flex items-center gap-2 bg-primary-1 hover:bg-primary-2 text-neutral-white font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-300 shadow-sm hover:shadow-md active:scale-95"
           >
-            <Image
-              id="hamburger"
-              className={`sm:w-14 w-8 ${isOpen ? "hidden" : "block"}`}
-              src="/images/Hamburger Icon.png"
-              alt="menu"
-              width={56}
-              height={56}
-              style={{ height: "auto" }}
-            />
-            <Image
-              id="icon"
-              className={`sm:w-14 w-8 ${isOpen ? "block" : "hidden"}`}
-              src="/images/mascot-icons/Close Square.svg"
-              alt="close"
-              width={56}
-              height={56}
-              style={{ height: "auto" }}
-            />
+            Hubungi Kami
+          </Link>
+          <button
+            id="mobile-menu-button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle menu"
+            className="lg:hidden p-2 rounded-lg text-neutral-2 hover:text-neutral-1 hover:bg-background transition-colors"
+          >
+            {isOpen ? (
+              <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            ) : (
+              <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            )}
           </button>
         </div>
-        
-        {/* Mobile Dropdown */}
-        <div
-          id="drop"
-          className={`block duration-500 origin-top absolute bg-white mt-16 rounded-lg padding pt-20 items-center gap-10 w-10/12 lg:hidden z-20 ${isOpen ? "scale-y-100" : "scale-y-0"}`}
-        >
-          <div className=" drop-down flex flex-col px-16 -mt-10 gap-4 -ml-10">
-            <Link
-              className="text-neutral-2 hover:text-neutral-1 flex items-center gap-3"
-              href="/aboutus"
-            >
-              <p className="text-lg lg:text-xl">About Us</p>
-            </Link>
-            <Link
-              className=" text-neutral-2 flex items-center gap-3"
-              href="#"
-            >
-              <p className="text-lg lg:text-xl">Our Program</p>
-            </Link>
-            <Link
-              className=" text-neutral-2 hover:text-neutral-1 flex items-center gap-3 ml-4"
-              href="/ourprogram/talent"
-            >
-              <p className="text-lg lg:text-xl">- Talents Academy</p>
-            </Link>
+      </Container>
 
-            <Link
-              className=" text-neutral-2 hover:text-neutral-1 flex items-center gap-3 ml-4"
-              href="/ourprogram/mentor"
+      {/* ── Mobile Menu ── */}
+      <div
+        className={`lg:hidden transition-all duration-300 origin-top overflow-hidden ${
+          isOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
+        } bg-neutral-white border-t border-neutral-5`}
+      >
+        <div className="px-6 py-4 flex flex-col gap-1">
+          <Link href="/" className="text-neutral-2 hover:text-neutral-1 font-medium text-sm py-3 border-b border-neutral-5 transition-colors">
+            Beranda
+          </Link>
+
+          {/* Mobile Program accordion */}
+          <div className="border-b border-neutral-5">
+            <button
+              onClick={() => setProgramOpen(!programOpen)}
+              className="w-full flex items-center justify-between text-neutral-2 hover:text-neutral-1 font-medium text-sm py-3 transition-colors"
             >
-              <p className="text-lg lg:text-xl">- Mentor Academy</p>
-            </Link>
-
-            <Link
-              className=" text-neutral-2 hover:text-neutral-1 flex items-center gap-3 ml-4"
-              href="/ourprogram/parents"
-            >
-              <p className="text-lg lg:text-xl">- Parents Academy</p>
-            </Link>
-
-            <Link className="text-neutral-2 hover:text-neutral-1" href="/article">
-              <p className="text-lg lg:text-xl">Article</p>
-            </Link>
-
-            <div className="w-full">
-              <Button onClick={() => router.push("/contactus")}>
-                <div className="flex gap-2">
-                  <p className="font-bold text-neutral-white text-lg">Contact Us</p>
-                  <svg className="text-neutral-white" xmlns="http://www.w3.org/2000/svg" width="25" height="24" viewBox="0 0 25 24" fill="none">
-                    <path fillRule="evenodd" clipRule="evenodd" d="M20.999 12.75L3.49926 12.75L3.49926 11.25L20.999 11.25L20.999 12.75Z" fill="white" />
-                    <path fillRule="evenodd" clipRule="evenodd" d="M20.2494 11.25C16.7218 11.25 13.8394 14.3521 13.8394 17.66L13.8394 18.41L15.3394 18.41L15.3394 17.66C15.3394 15.1485 17.582 12.75 20.2494 12.75L20.9994 12.75L20.9994 11.25L20.2494 11.25Z" fill="white" />
-                    <path fillRule="evenodd" clipRule="evenodd" d="M20.2494 12.75C16.7218 12.75 13.8394 9.64786 13.8394 6.33995L13.8394 5.58995L15.3394 5.58995L15.3394 6.33995C15.3394 8.85153 17.582 11.25 20.2494 11.25L20.9994 11.25L20.9994 12.75L20.2494 12.75Z" fill="white" />
-                  </svg>
-                </div>
-              </Button>
+              Program
+              <svg className={`size-4 transition-transform duration-300 ${programOpen ? "rotate-180" : ""}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+            <div className={`overflow-hidden transition-all duration-300 ${programOpen ? "max-h-40" : "max-h-0"}`}>
+              <div className="pb-2 pl-4 flex flex-col gap-1">
+                {programs.map((p) => (
+                  <Link key={p.href} href={p.href} className="text-neutral-3 hover:text-neutral-1 text-sm py-2 flex items-center gap-2 transition-colors">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary-1 flex-shrink-0" />
+                    {p.label}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
+
+          <Link href="/aboutus" className="text-neutral-2 hover:text-neutral-1 font-medium text-sm py-3 border-b border-neutral-5 transition-colors">
+            Tentang Kami
+          </Link>
+          <Link href="/article" className="text-neutral-2 hover:text-neutral-1 font-medium text-sm py-3 border-b border-neutral-5 transition-colors">
+            Artikel
+          </Link>
+          <Link
+            href="/contactus"
+            className="mt-3 flex justify-center bg-primary-1 hover:bg-primary-2 text-neutral-white font-semibold text-sm px-5 py-3 rounded-full transition-all duration-300"
+          >
+            Hubungi Kami
+          </Link>
         </div>
-      </nav>
-    </>
+      </div>
+    </header>
   );
 }
+
 export default Navbar;

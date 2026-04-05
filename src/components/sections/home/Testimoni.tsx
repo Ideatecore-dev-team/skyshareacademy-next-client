@@ -1,37 +1,143 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination } from "swiper/modules";
+import Container from "@/components/ui/Container";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
+import "swiper/css";
+import "swiper/css/pagination";
 
+const testimonials = [
+  {
+    name: "Nailah Farah Fadhilah",
+    role: "Member Group New Orbit · Talents Academy",
+    avatar: "/images/mascot-icons/Char-1.png",
+    quote:
+      "Aku sangat senang, seru banget bisa kenal sama kakak-kakak di Skyshare Academy dan dapet mentor yang alhamdulillah cocok dan bisa main bareng teman-teman sefrekuensi, nambah ilmu, dan buat aku tetap menjaga apa yang harus dijaga.",
+    rating: 5,
+  },
+  {
+    name: "Bunda Annisa Rahmawati",
+    role: "Orang Tua Ananda Mecca · Parents Academy",
+    avatar: "/images/mascot-icons/Char-2.png",
+    quote:
+      "Percaya banget sama Skyshare Academy. Anak saya berubah jauh — lebih mandiri, lebih hormat, dan punya tujuan yang jelas. Investasi terbaik yang pernah kami buat untuk keluarga.",
+    rating: 5,
+  },
+  {
+    name: "Muhammad Naufal Laksita",
+    role: "Member Group Legacy · Talents Academy",
+    avatar: "/images/mascot-icons/Char-2.png",
+    quote:
+      "Setelah ikut Skyshare Academy, saya merasa punya teman yang satu frekuensi. Mereka bukan cuma partner berbagi cerita tapi juga penjaga keimanan dan kesadaran saya sebagai manusia.",
+    rating: 5,
+  },
+];
 
-import TestimoniCarousel from "@/components/sections/home/TestimoniCarousel";
-
-function Testimoni() {
+function StarRating({ count }: { count: number }) {
   return (
-    <>
-      <div className="flex py-14 px-6 lg:px-0 lg:py-24 flex-col lg:flex-row justify-center self-stretch bg-orange-bg bg-cover">
-        <div className="flex flex-col lg:flex-row lg:w-nav items-center content-center gap-10 lg:gap-6 self-stretch ">
-          <div className="w-[368px] xs:w-[312px] flex flex-col items-center lg:items gap-4">
-            <div className="w-[200px] h-[200px] xs:w-[120px] xs:h-[120px] flex justify-center items-center">
-              <Image
-                className="w-[200px] h-[200px] xs:w-[120px] xs:h-[120px] border-b-2 border-black"
-                src="/images/mascot-icons/pose=4.webp"
-                alt="mascot"
-                width={200}
-                height={200}
-                style={{ height: "auto" }}
-              />
-            </div>
-            <h1 className="headline-2 text-neutral-1">Apa Kata Mereka?</h1>
-            <p className="paragraph text-neutral-2">
-              Simakk Yukk apa kata para alumni & orang tua pelajar tentang
-              program dari Skyshare Academy!
-            </p>
-          </div>
-          <TestimoniCarousel />
-        </div>
-      </div>
-    </>
+    <div className="flex items-center gap-1">
+      {Array.from({ length: count }).map((_, i) => (
+        <svg key={i} className="size-4 text-primary-1" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+        </svg>
+      ))}
+    </div>
   );
 }
 
-export default Testimoni;
+function TestimonialCard({ t }: { t: (typeof testimonials)[0] }) {
+  return (
+    <div className="bg-neutral-white border border-neutral-5 rounded-3xl p-6 flex flex-col gap-4 shadow-sm h-full hover:shadow-lg transition-shadow duration-300">
+      <StarRating count={t.rating} />
+      <blockquote className="text-neutral-2 text-sm leading-relaxed italic flex-1">
+        &ldquo;{t.quote}&rdquo;
+      </blockquote>
+      <div className="border-t border-neutral-5" />
+      <div className="flex items-center gap-3">
+        <div className="w-12 h-12 rounded-full bg-primary-4 overflow-hidden flex-shrink-0 border-2 border-primary-3">
+          <Image
+            src={t.avatar}
+            alt={t.name}
+            width={48}
+            height={48}
+            className="w-full h-full object-contain"
+          />
+        </div>
+        <div>
+          <p className="text-neutral-1 font-bold text-sm">{t.name}</p>
+          <p className="text-neutral-3 text-xs">{t.role}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Testimoni() {
+  return (
+    <section id="testimoni" className="bg-orange-bg bg-cover bg-center py-20 lg:py-32 relative">
+      <div className="absolute inset-0 bg-neutral-white/90" />
+      <Container className="relative z-10">
+
+        {/* Header */}
+        <Reveal width="100%" className="text-center mb-12" delay={0.1}>
+          <div className="inline-flex items-center gap-2 bg-primary-4/60 text-primary-1 text-xs font-semibold px-4 py-2 rounded-full mb-4">
+            <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            Apa Kata Mereka?
+          </div>
+          <h2 className="text-neutral-1 font-bold text-3xl md:text-4xl lg:text-[42px] leading-tight mb-4">
+            Suara dari Komunitas Kami
+          </h2>
+          <p className="text-neutral-3 text-base md:text-lg max-w-xl mx-auto">
+            Lebih dari 3000 alumni dan keluarga telah merasakan perbedaannya.
+          </p>
+        </Reveal>
+
+        {/* Desktop Grid with Staggered Reveal */}
+        <Reveal width="100%" staggerChildren={0.2} delay={0.3}>
+          <div className="hidden lg:grid grid-cols-3 gap-6">
+            {testimonials.map((t, i) => (
+              <RevealItem key={i} className="h-full">
+                <TestimonialCard t={t} />
+              </RevealItem>
+            ))}
+          </div>
+        </Reveal>
+
+        {/* Mobile / Tablet Swiper Reveal */}
+        <Reveal width="100%" className="lg:hidden pb-10" delay={0.3}>
+          <div className="pb-10">
+            <Swiper
+              modules={[Autoplay, Pagination]}
+              autoplay={{ delay: 3500, disableOnInteraction: false }}
+              pagination={{ clickable: true }}
+              loop={true}
+              breakpoints={{
+                320: { slidesPerView: 1, spaceBetween: 16 },
+                640: { slidesPerView: 2, spaceBetween: 20 },
+              }}
+              className="testimonial-swiper"
+            >
+              {testimonials.map((t, i) => (
+                <SwiperSlide key={i} className="pb-2 h-auto">
+                  <TestimonialCard t={t} />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          </div>
+        </Reveal>
+
+        <Reveal width="100%" className="text-center mt-6" delay={0.6}>
+          <p className="text-neutral-3 text-sm">
+            Bergabunglah bersama{" "}
+            <span className="text-neutral-1 font-semibold">3000+ alumni</span>{" "}
+            yang telah merasakan manfaatnya.
+          </p>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}

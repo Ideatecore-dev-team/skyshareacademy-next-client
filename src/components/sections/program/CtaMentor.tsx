@@ -1,112 +1,97 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import Container from "@/components/ui/Container";
 
-import ButtonLink from "@/components/ui/ButtonLink";
+interface MentorCtaProps {
+  mentor: any;
+}
 
-function MentorCta({ mentor }) {
-  const data = mentor;
+export default function MentorCta({ mentor }: MentorCtaProps) {
   return (
-    <>
-      <div className="bg-mentor-bg bg-bottom bg-cover flex flex-col self-stretch items-center px-6 xs:pt-24 xs:pb-14 lg:py-24 lg:px-0 h-screen">
-        <div className="w-[1152px] h-[600px] xs:w-[312px] xs:h-[370px] flex flex-col justify-end items-center flex-wrap">
-          <div className="flex px-6 flex-col items-center gap-2 self-stretch lg:px-0 lg:gap-4">
-            <div className="flex flex-col items-center">
-                <Image 
-                  src="/images/Mentor-logo.png" 
-                  alt="logo" 
-                  width={218} 
-                  height={165} 
-                  className="w-[218px] h-[165.442px] xs:w-[109px] xs:h-[82.721px] flex-shrink-0" 
-                  style={{ height: "auto" }} 
-                />
-              <h1 className="text-white headline-1 text-center">
-                Mentor Academy
-              </h1>
+    <section className="relative min-h-screen flex items-center bg-mentor-bg bg-cover bg-center pt-32 pb-20 overflow-hidden">
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 bg-neutral-1/65 backdrop-blur-[2px]" />
+      
+      <Container className="relative z-10 w-full">
+        <div className="max-w-3xl">
+          
+          {/* Logo & Headline Container */}
+          <div className="flex flex-col items-start gap-6 mb-8">
+            <div className="bg-neutral-white/10 backdrop-blur-md p-4 rounded-3xl border border-neutral-white/10 shadow-2xl">
+              <Image 
+                src="/images/Mentor-logo.png" 
+                alt="Mentor Academy Logo" 
+                width={120} 
+                height={120} 
+                className="w-24 lg:w-32 h-auto drop-shadow-xl filter brightness-0 invert"
+              />
             </div>
-            <p className="text-[#cccfd3] paragraph text-center mb-3">
-              Open registration Mentor Academy Season 2.
-            </p>
-            <div className="join-download flex items-start gap-7 flex-col lg:flex-row ">
-              <ButtonLink
-                to={data.link_join_program}
-                caption={data.link_cta}
-                backgroundColor={"bg-primary-1"}
-                textColor={"text-white"}
-              >
-                <svg
-                  width="24"
-                  height="25"
-                  viewBox="0 0 24 25"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className=" inline ml-2"
-                >
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M20.749 13.3037L3.24926 13.3037L3.24926 11.8037L20.749 11.8037L20.749 13.3037Z"
-                    fill="white"
-                  />
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M19.9994 11.8037C16.4718 11.8037 13.5894 14.9059 13.5894 18.2138L13.5894 18.9638L15.0894 18.9638L15.0894 18.2138C15.0894 15.7022 17.332 13.3037 19.9994 13.3037L20.7494 13.3037L20.7494 11.8037L19.9994 11.8037Z"
-                    fill="white"
-                  />
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M19.9994 13.3037C16.4718 13.3037 13.5894 10.2016 13.5894 6.89366L13.5894 6.14366L15.0894 6.14366L15.0894 6.89366C15.0894 9.40524 17.332 11.8037 19.9994 11.8037L20.7494 11.8037L20.7494 13.3037L19.9994 13.3037Z"
-                    fill="white"
-                  />
-                </svg>
-              </ButtonLink>
-              <ButtonLink
-                to={data.file_booklet}
-                caption="Unduh Booklet"
-                backgroundColor={"bg-neutral-5"}
-                textColor={"text-neutral-2"}
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M2 8.3042H8.125V9.8042H3.5V19.733H20.5V9.8042H15.875V8.3042H22V21.233H2V8.3042Z"
-                    fill="#334151"
-                  />
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M11.25 18.2065L11.25 2.76727L12.75 2.76727L12.75 18.2065L11.25 18.2065Z"
-                    fill="#334151"
-                  />
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M12.75 17.4564C12.75 14.5114 10.1651 12.1108 7.40449 12.1108L6.65449 12.1108L6.65449 13.6108L7.40449 13.6108C9.36881 13.6108 11.25 15.3715 11.25 17.4564L11.25 18.2064L12.75 18.2064L12.75 17.4564Z"
-                    fill="#334151"
-                  />
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M11.25 17.4564C11.25 14.5114 13.8349 12.1108 16.5955 12.1108L17.3455 12.1108L17.3455 13.6108L16.5955 13.6108C14.6312 13.6108 12.75 15.3715 12.75 17.4564L12.75 18.2064L11.25 18.2064L11.25 17.4564Z"
-                    fill="#334151"
-                  />
-                </svg>
-              </ButtonLink>
+            
+            <div className="inline-flex items-center gap-2 bg-secondary-1/20 border border-secondary-1/40 text-secondary-1 text-xs font-semibold px-4 py-2 rounded-full mb-2">
+              <span className="w-2 h-2 rounded-full bg-secondary-1 animate-pulse" />
+              Menuju Generasi Emas 2045
+            </div>
+
+            <h1 className="text-neutral-white font-bold text-4xl md:text-6xl lg:text-7xl leading-tight">
+              Mentor <span className="text-secondary-1">Academy</span>
+            </h1>
+          </div>
+
+          <p className="text-neutral-white/80 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl">
+            Jadilah agen perubahan yang inspiratif. Bekali dirimu dengan kemampuan mentoring kelas dunia untuk membimbing generasi muda Indonesia menjadi pemimpin yang bertaqwa dan berkarakter.
+          </p>
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap gap-4">
+            <Link
+              href={mentor.link_join_program || "#"}
+              className="inline-flex items-center justify-center bg-secondary-1 hover:bg-secondary-2 text-neutral-white font-bold text-sm md:text-base px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95"
+            >
+              {mentor.link_cta || "Gabung Mentor"}
+              <svg className="size-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+              </svg>
+            </Link>
+            
+            <Link
+              href={mentor.file_booklet || "#"}
+              target="_blank"
+              className="inline-flex items-center justify-center bg-neutral-white/10 hover:bg-neutral-white/20 border border-neutral-white/20 backdrop-blur-md text-neutral-white font-semibold text-sm md:text-base px-8 py-4 rounded-full transition-all duration-300 active:scale-95"
+            >
+              Unduh Kurikulum
+              <svg className="size-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </Link>
+          </div>
+
+          {/* Quick Stats */}
+          <div className="mt-16 flex items-center gap-8 border-t border-neutral-white/10 pt-8">
+            <div>
+              <p className="text-secondary-1 font-bold text-xl uppercase tracking-widest">Leadership</p>
+              <p className="text-neutral-white/50 text-xs">Fokus Utama</p>
+            </div>
+            <div className="w-px h-10 bg-neutral-white/10" />
+            <div>
+              <p className="text-secondary-1 font-bold text-xl uppercase tracking-widest">Syakhsiyah</p>
+              <p className="text-neutral-white/50 text-xs">Pembentukan</p>
             </div>
           </div>
         </div>
+      </Container>
+
+      {/* Decorative Mascot */}
+      <div className="absolute -bottom-10 -right-10 opacity-30 pointer-events-none hidden lg:block group">
+        <Image 
+          src="/images/mascot-icons/pose=8.webp" 
+          alt="Mascot" 
+          width={400} 
+          height={400} 
+          className="group-hover:rotate-6 transition-transform duration-700"
+        />
       </div>
-    </>
+    </section>
   );
 }
-
-export default MentorCta;

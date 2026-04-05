@@ -3,12 +3,13 @@ import React from "react";
 import Image from "next/image";
 
 import ButtonLink from "@/components/ui/ButtonLink";
+import Container from "@/components/ui/Container";
 
 const ReligiousUnderstandingSection = () => {
     return (
         <section className="w-full bg-background" >
             {/* Kiri - Teks */}
-            <div className="flex flex-col lg:flex-row items-center justify-between lg:w-[1152px] w-full mx-auto py-16 gap-10">
+            <Container className="flex flex-col lg:flex-row items-center justify-between py-16 gap-10">
                 <div className="flex flex-col max-w-xl">
                     <h2 className="text-2xl lg:text-3xl font-bold text-neutral-1 leading-snug mb-6">
                         Kefahaman Agama Yang Sempit Atau Ekstrem Boleh Menyebabkan Salah Faham
@@ -82,7 +83,7 @@ const ReligiousUnderstandingSection = () => {
                         height={320}
                     />
                 </div>
-            </div>
+            </Container>
         </section>
     );
 };

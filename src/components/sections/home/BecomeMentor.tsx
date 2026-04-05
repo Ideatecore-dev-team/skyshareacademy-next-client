@@ -3,6 +3,7 @@ import React from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
 
 const RightArrowIcon = () => (
     <svg
@@ -40,8 +41,8 @@ function BecomeMentor() {
     return (
         <>
             <div className="kelebihan-section flex py-12 lg:py-24 lg:flex-col lg:items-center justify-center items-start gap-gap10 bg-blue-bg bg-cover">
-                <div className="kelebihan-container flex w-[312px] lg:w-[1152px] lg:justify-between xs:flex-col items-center lg:gap-12 gap-[46px] xsflex-shrink-0">
-                    <div className="kelebihan-title flex lg:w-[536px] w-[310px] flex-col lg:items-start items-center gap-4">
+                <Container className="flex lg:justify-between flex-col lg:flex-row items-center lg:gap-12 gap-[46px]">
+                    <div className="kelebihan-title flex lg:w-1/2 w-full flex-col lg:items-start items-center gap-4">
                         <div className="lg:flex lg:flex-row lg:items-center lg:gap-4">
                             <div className="mascot-container lg:flex size-[120px] justify-center items-center hover:-rotate-12 transition-transform hidden">
                                 <Image src="/images/mascot-icons/pose=1.webp" alt="Mascot" width={120} height={120} style={{ height: "auto" }} />
@@ -93,7 +94,7 @@ function BecomeMentor() {
                             </div>
                         </Button>
                     </div>
-                </div>
+                </Container>
             </div>
         </>
     );
