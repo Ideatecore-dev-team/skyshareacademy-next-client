@@ -10,7 +10,7 @@ interface MentorCtaProps {
 
 export default function MentorCta({ mentor }: MentorCtaProps) {
   return (
-    <section className="relative min-h-screen flex items-center bg-mentor-bg bg-cover bg-center pt-32 pb-20 overflow-hidden">
+    <section className="relative min-h-screen flex items-center bg-mentor-bg bg-cover bg-center pt-32 pb-20">
       {/* Dark Overlay */}
       <div className="absolute inset-0 bg-neutral-1/65 backdrop-blur-[2px]" />
       
@@ -19,13 +19,14 @@ export default function MentorCta({ mentor }: MentorCtaProps) {
           
           {/* Logo & Headline Container */}
           <div className="flex flex-col items-start gap-6 mb-8">
-            <div className="bg-neutral-white/10 backdrop-blur-md p-4 rounded-3xl border border-neutral-white/10 shadow-2xl">
+            <div className="bg-neutral-white/10 backdrop-blur-md p-4 rounded-2xl border border-neutral-white/10 shadow-2xl card-3d border-b-4">
               <Image 
                 src="/images/Mentor-logo.png" 
                 alt="Mentor Academy Logo" 
                 width={120} 
                 height={120} 
                 className="w-24 lg:w-32 h-auto drop-shadow-xl filter brightness-0 invert"
+                sizes="(max-width: 1024px) 96px, 128px"
               />
             </div>
             
@@ -47,10 +48,10 @@ export default function MentorCta({ mentor }: MentorCtaProps) {
           <div className="flex flex-wrap gap-4">
             <Link
               href={mentor.link_join_program || "#"}
-              className="inline-flex items-center justify-center bg-secondary-1 hover:bg-secondary-2 text-neutral-white font-bold text-sm md:text-base px-8 py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95"
+              className="inline-flex items-center justify-center bg-secondary-1 text-neutral-white font-bold text-sm md:text-base px-8 py-4 rounded-xl transition-all duration-300 btn-3d"
             >
               {mentor.link_cta || "Gabung Mentor"}
-              <svg className="size-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <svg className="size-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                 <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
               </svg>
             </Link>
@@ -58,10 +59,10 @@ export default function MentorCta({ mentor }: MentorCtaProps) {
             <Link
               href={mentor.file_booklet || "#"}
               target="_blank"
-              className="inline-flex items-center justify-center bg-neutral-white/10 hover:bg-neutral-white/20 border border-neutral-white/20 backdrop-blur-md text-neutral-white font-semibold text-sm md:text-base px-8 py-4 rounded-full transition-all duration-300 active:scale-95"
+              className="inline-flex items-center justify-center bg-neutral-white text-neutral-1 font-bold text-sm md:text-base px-8 py-4 rounded-xl transition-all duration-300 btn-3d"
             >
               Unduh Kurikulum
-              <svg className="size-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <svg className="size-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
               </svg>
             </Link>
@@ -90,6 +91,7 @@ export default function MentorCta({ mentor }: MentorCtaProps) {
           width={400} 
           height={400} 
           className="group-hover:rotate-6 transition-transform duration-700"
+          sizes="400px"
         />
       </div>
     </section>

@@ -23,7 +23,7 @@
   --color-background: #EFEFEF;
 
   /* Widths */
-  --width-nav: 1152px;
+  --width-nav: 1440px;
   --width-tagline: 72rem;
   --width-cover-size1: 43.5rem;
   --width-w200: 200px;
@@ -35,6 +35,7 @@
   --width-slash-sm: 28rem;
   --width-120: 120px;
   --width-312: 312px;
+  --width-container: 1224px;
 
   /* Heights */
   --height-testimoni: 648px;
@@ -63,6 +64,10 @@
   --background-image-orange-bg: url('/images/background/Benefit Section.webp');
   --background-image-blue-bg: url('/images/background/Biru Benefit Section.webp');
   --background-image-orange-dunkler-bg: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('/images/background/Benefit Section.webp');
+
+  /* 3D Styling */
+  --shadow-3d: 0px 1px 6px 0px rgba(0, 0, 0, 0.3);
+  --border-3d: 1px solid #001125;
 }
 
 /* Base Next.js variables */
@@ -93,8 +98,8 @@ input {
 }
 
 .nav {
-  width: 1152px;
-  padding: 16px 32px;
+  width: 1440px;
+  padding: 16px 24px;
 }
 
 .drop-down a {
@@ -103,28 +108,44 @@ input {
 
 .button {
   background: #fea02f;
-  border-radius: 8px;
+  border-radius: 12px;
+  border: 1px solid #001125;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
-  box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.25);
+  box-shadow: 4px 4px 0px 0px #001125;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #001125;
   background: #feb359;
 }
 
+.button:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px #001125;
+}
+
 .sec-btn {
-  border-radius: 16px;
-  border: 1px solid black;
+  border-radius: 12px;
+  border: 1px solid #001125;
   background: white;
-  box-shadow: 0px 0px 3px 0px rgba(0, 0, 0, 0.25);
+  box-shadow: 4px 4px 0px 0px #001125;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .sec-btn:hover {
-  border: 1px solid rgba(0, 0, 0, 0.25);
-  color: #66707c;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #001125;
+  color: inherit;
+}
+
+.sec-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px #001125;
 }
 
 .btn-txt {
@@ -403,3 +424,57 @@ h1 {
     line-height: 130%;
   }
 }
+
+/* 3D Styles & Physicality */
+.card-3d {
+  border: var(--border-3d);
+  box-shadow: var(--shadow-3d);
+  background: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-3d:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 10px 20px -5px rgba(0, 0, 0, 0.15), var(--shadow-3d);
+}
+
+.rounded-3D {
+  border-radius: 16px;
+}
+
+.navbar-container {
+  max-width: 1224px !important;
+}
+
+.max-w-container {
+  max-width: 1224px;
+}
+
+/* Button 3D Utility */
+.btn-3d {
+  border: 1px solid #001125;
+  box-shadow: 4px 4px 0px 0px #001125;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-3d:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #001125;
+}
+
+.btn-3d:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px #001125;
+}
+
+.btn-3d-white {
+  border: 1px solid #001125;
+  box-shadow: 4px 4px 0px 0px rgba(0, 17, 37, 0.1);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-3d-white:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px rgba(0, 17, 37, 0.1);
+}
+

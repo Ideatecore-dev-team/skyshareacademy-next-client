@@ -98,20 +98,22 @@ export default function AboutSection() {
           {/* ── Visual Column ── */}
           <Reveal x={40} delay={0.3}>
             <div className="relative pb-8">
-              <div className="relative bg-neutral-white rounded-3xl overflow-hidden shadow-xl">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={idx}
-                    src={photos[idx]}
-                    alt="Skyshare Academy"
-                    className="w-full h-64 md:h-80 object-cover"
-                    variants={photoVariants}
-                    initial="initial"
-                    animate="animate"
-                    exit="exit"
-                    transition={{ duration: 0.7 }}
-                  />
-                </AnimatePresence>
+              <div className="relative bg-neutral-white rounded-2xl shadow-xl card-3d border-b-4">
+                <div className="overflow-hidden rounded-t-2xl">
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={idx}
+                      src={photos[idx]}
+                      alt="Skyshare Academy"
+                      className="w-full h-64 md:h-80 object-cover"
+                      variants={photoVariants}
+                      initial="initial"
+                      animate="animate"
+                      exit="exit"
+                      transition={{ duration: 0.7 }}
+                    />
+                  </AnimatePresence>
+                </div>
                 <div className="p-6">
                   <h3 className="text-neutral-1 font-bold text-lg mb-2">Apa itu Skyshare Academy?</h3>
                   <p className="text-neutral-3 text-sm leading-relaxed">

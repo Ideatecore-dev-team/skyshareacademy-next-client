@@ -74,15 +74,15 @@ export default function OurProgram() {
           {programs.map((p) => (
             <div
               key={p.id}
-              className="group bg-neutral-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 flex flex-col h-full"
+              className="group bg-neutral-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 flex flex-col h-full card-3d border-b-4"
             >
               {/* Card Header with BG */}
               <div className={`${p.bgClass} bg-cover bg-center h-52 relative flex flex-col justify-end p-6`}>
                 <span className={`absolute top-4 right-4 ${p.badge === "Coming Soon" ? "bg-neutral-white/20 backdrop-blur-md border border-neutral-white/30" : p.accentClass} text-neutral-white text-xs font-semibold px-3 py-1.5 rounded-full`}>
                   {p.badge}
                 </span>
-                <div className="w-16 h-16 bg-neutral-white/20 rounded-2xl backdrop-blur-sm flex items-center justify-center mb-3">
-                  <Image src={p.logo} alt={p.title} width={48} height={48} style={{ height: "auto" }} className="object-contain" />
+                <div className="w-16 h-16 bg-neutral-white/20 rounded-xl backdrop-blur-sm flex items-center justify-center mb-3">
+                  <Image src={p.logo} alt={p.title} width={48} height={48} style={{ height: "auto" }} className="object-contain" sizes="48px" />
                 </div>
                 <h3 className="text-neutral-white font-bold text-2xl drop-shadow-md">{p.title}</h3>
                 <p className={`text-primary-3 text-xs font-semibold mt-1 drop-shadow`}>{p.tagline}</p>
@@ -95,15 +95,18 @@ export default function OurProgram() {
                   <Link
                     href={p.path}
                     onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                    className={`w-full flex items-center justify-center gap-2 border-2 ${p.borderAccent} ${p.textAccent} hover:${p.accentClass} hover:text-neutral-white font-semibold text-sm px-6 py-3 rounded-2xl transition-all duration-300`}
+                    className={`w-full flex items-center justify-center gap-2 border-[1.5px] ${p.borderAccent} ${p.accentClass} text-neutral-white font-bold text-sm px-6 py-3 rounded-xl transition-all duration-300 btn-3d`}
+                    style={{ 
+                      boxShadow: `4px 4px 0px 0px #001125`,
+                    }}
                   >
                     Pelajari Lebih Lanjut
-                    <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                       <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
                     </svg>
                   </Link>
                 ) : (
-                  <div className="w-full flex items-center justify-center gap-2 border-2 border-neutral-4 text-neutral-4 font-semibold text-sm px-6 py-3 rounded-2xl cursor-not-allowed">
+                  <div className="w-full flex items-center justify-center gap-2 border-2 border-neutral-4 text-neutral-4 font-semibold text-sm px-6 py-3 rounded-xl cursor-not-allowed">
                     Coming Soon
                   </div>
                 )}

@@ -11,7 +11,7 @@ interface SkyshareCtaProps {
 
 export default function SkyshareCta({ talent }: SkyshareCtaProps) {
   return (
-    <section className="relative min-h-screen flex items-center bg-talent-bg bg-cover bg-center pt-32 pb-20 overflow-hidden">
+    <section className="relative min-h-screen flex items-center bg-talent-bg bg-cover bg-center pt-32 pb-20">
       {/* Dark Overlay */}
       <div className="absolute inset-0 bg-neutral-1/60 backdrop-blur-[2px]" />
       
@@ -22,13 +22,14 @@ export default function SkyshareCta({ talent }: SkyshareCtaProps) {
             {/* Logo & Headline Container */}
             <div className="flex flex-col items-start gap-6 mb-8">
               <RevealItem>
-                <div className="bg-neutral-white/10 backdrop-blur-md p-4 rounded-3xl border border-neutral-white/10 shadow-2xl">
+                <div className="bg-neutral-white/10 backdrop-blur-md p-4 rounded-2xl border border-neutral-white/10 shadow-2xl card-3d border-b-4">
                   <Image 
                     src="/images/Talent-logo.png" 
                     alt="Talents Academy Logo" 
                     width={120} 
                     height={120} 
                     className="w-24 lg:w-32 h-auto drop-shadow-xl"
+                    sizes="(max-width: 1024px) 96px, 128px"
                   />
                 </div>
               </RevealItem>
@@ -61,9 +62,9 @@ export default function SkyshareCta({ talent }: SkyshareCtaProps) {
                   caption={talent.link_cta || "Daftar Sekarang"}
                   backgroundColor="bg-primary-1"
                   textColor="text-neutral-white"
-                  className="px-10"
+                  className="px-10 btn-3d"
                 >
-                  <svg className="size-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <svg className="size-5 ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                     <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
                   </svg>
                 </ButtonLink>
@@ -71,9 +72,9 @@ export default function SkyshareCta({ talent }: SkyshareCtaProps) {
                 <ButtonLink
                   to={talent.file_booklet || "#"}
                   caption="Unduh Booklet"
-                  backgroundColor="bg-neutral-white/10"
-                  textColor="text-neutral-white"
-                  className="border border-neutral-white/20 backdrop-blur-md px-10 shadow-none hover:shadow-none"
+                  backgroundColor="bg-neutral-white"
+                  textColor="text-neutral-1"
+                  className="px-10 btn-3d mb-2 sm:mb-0"
                 />
               </div>
             </RevealItem>

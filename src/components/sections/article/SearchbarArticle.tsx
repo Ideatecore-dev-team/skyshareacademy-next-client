@@ -17,7 +17,7 @@ export default function SearchbarArticle({ onSearch }: SearchbarArticleProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="group relative w-full flex items-center bg-neutral-white border border-neutral-5 rounded-full px-2 py-2 shadow-sm hover:shadow-xl hover:border-primary-1 transition-all duration-500"
+      className="group relative w-full flex items-center bg-neutral-white border border-neutral-1 rounded-xl px-2 py-2 shadow-sm focus-within:shadow-xl focus-within:border-primary-1 transition-all duration-500"
     >
       <div className="pl-6 flex items-center text-neutral-4 group-focus-within:text-primary-1 transition-colors">
         <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -37,7 +37,7 @@ export default function SearchbarArticle({ onSearch }: SearchbarArticleProps) {
       
       <button
         type="submit"
-        className="bg-primary-1 hover:bg-primary-2 text-neutral-white px-8 py-3 rounded-full font-bold text-sm transition-all shadow-lg active:scale-95 flex items-center gap-2"
+        className="bg-primary-1 text-neutral-white px-8 py-3 rounded-xl font-bold text-sm transition-all btn-3d flex items-center gap-2"
       >
         <span>Cari</span>
         <svg className="size-4 hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">

@@ -63,13 +63,14 @@ export default function ArticlePageOpenned({ article = {}, latestArticles = [] }
           <div className="lg:col-span-8">
             
             {/* Main Featured Image */}
-            <motion.div variants={itemVariants} className="relative aspect-[16/9] md:aspect-[21/9] rounded-[2rem] lg:rounded-[3rem] overflow-hidden shadow-2xl mb-12">
+            <motion.div variants={itemVariants} className="relative aspect-[16/9] md:aspect-[21/9] rounded-2xl overflow-hidden shadow-2xl mb-12 card-3d border-b-4">
               <Image
                 src={article.image_heading || ""}
                 alt={article.title || ""}
                 fill
                 className="object-cover"
                 priority
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 800px"
               />
             </motion.div>
 
@@ -130,7 +131,7 @@ export default function ArticlePageOpenned({ article = {}, latestArticles = [] }
           <aside className="lg:col-span-4 space-y-12">
             
             {/* Latest Articles Sidebar */}
-            <motion.div variants={itemVariants} className="bg-background/50 border border-neutral-5 rounded-[2.5rem] p-8">
+            <motion.div variants={itemVariants} className="bg-background/50 border border-neutral-1 rounded-2xl p-8 card-3d border-b-4">
               <h3 className="text-neutral-1 font-bold text-xl mb-8 flex items-center gap-3">
                 <span className="w-6 h-1 rounded-full bg-primary-1" />
                 Artikel Terbaru
@@ -143,8 +144,14 @@ export default function ArticlePageOpenned({ article = {}, latestArticles = [] }
                     href={`/article/${a.id}/${createSlug(a.title || "")}`}
                     className="group flex gap-4 items-start"
                   >
-                    <div className="relative w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0 shadow-sm">
-                      <Image src={a.image_heading || ""} alt="" fill className="object-cover group-hover:scale-110 transition-transform duration-500" />
+                    <div className="relative w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 shadow-sm">
+                      <Image 
+                        src={a.image_heading || ""} 
+                        alt="" 
+                        fill 
+                        className="object-cover group-hover:scale-110 transition-transform duration-500" 
+                        sizes="80px"
+                      />
                     </div>
                     <div className="flex flex-col">
                       <h4 className="text-neutral-1 font-bold text-sm line-clamp-2 leading-tight group-hover:text-primary-1 transition-colors mb-1">
@@ -170,7 +177,7 @@ export default function ArticlePageOpenned({ article = {}, latestArticles = [] }
             </motion.div>
 
             {/* Sidebar CTA */}
-            <motion.div variants={itemVariants} className="bg-neutral-1 rounded-[2.5rem] p-8 text-neutral-white overflow-hidden relative group">
+            <motion.div variants={itemVariants} className="bg-neutral-1 rounded-2xl p-8 text-neutral-white overflow-hidden relative group card-3d border-b-4 border-primary-1">
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary-1/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700" />
               <h4 className="text-xl font-bold mb-4 relative z-10">Mulai Langkahmu Bersama Kami!</h4>
               <p className="text-neutral-white/70 text-sm mb-6 relative z-10 leading-relaxed">Bergabung dalam ekosistem mentoring terbesar untuk masa depan yang lebih bermakna.</p>

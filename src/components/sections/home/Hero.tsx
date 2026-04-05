@@ -10,7 +10,7 @@ export default function Hero() {
   const router = useRouter();
   
   return (
-    <section className="bg-hero-bg bg-cover bg-center min-h-screen flex items-center pt-16 lg:pt-20 relative overflow-hidden">
+    <section className="bg-hero-bg bg-cover bg-center min-h-screen flex items-center pt-16 lg:pt-20 relative">
       <Container className="py-20 lg:py-32">
         <Reveal staggerChildren={0.2} delay={0.1} y={20}>
           <div className="max-w-3xl">
@@ -66,7 +66,7 @@ export default function Hero() {
                   backgroundColor="bg-primary-1"
                   textColor="text-neutral-white"
                 >
-                  <svg className="size-5 inline ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <svg className="size-5 inline ml-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                     <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
                   </svg>
                 </ButtonLink>
@@ -74,9 +74,9 @@ export default function Hero() {
                 <ButtonLink
                   to="/contactus"
                   caption="Konsultasi Gratis"
-                  backgroundColor="bg-neutral-white/10"
-                  textColor="text-neutral-white"
-                  className="border-2 border-neutral-white/70 hover:border-neutral-white backdrop-blur-sm shadow-none hover:shadow-none"
+                  backgroundColor="bg-neutral-white"
+                  textColor="text-neutral-1"
+                  className="btn-3d active:translate-x-[4px] active:translate-y-[4px] active:shadow-none"
                 />
               </div>
             </RevealItem>

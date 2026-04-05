@@ -69,10 +69,10 @@ export default function SsaCarousel() {
         >
           {carouselData.map((item, index) => (
             <SwiperSlide key={index}>
-              <div className="group bg-background border border-neutral-5 rounded-[2.5rem] p-8 lg:p-10 h-full flex flex-col items-center text-center shadow-sm hover:shadow-2xl transition-all duration-500 relative mt-8">
+              <div className="group bg-background border border-neutral-1 rounded-2xl p-8 lg:p-10 h-full flex flex-col items-center text-center shadow-sm hover:shadow-2xl transition-all duration-500 relative mt-8 card-3d border-b-4">
                 
                 {/* Floating Icon */}
-                <div className="absolute -top-8 left-1/2 -translate-x-1/2 size-16 rounded-3xl bg-secondary-1 text-neutral-white flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
+                <div className="absolute -top-8 left-1/2 -translate-x-1/2 size-16 rounded-2xl bg-secondary-1 text-neutral-white flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-all duration-500">
                   {item.icon}
                 </div>
 

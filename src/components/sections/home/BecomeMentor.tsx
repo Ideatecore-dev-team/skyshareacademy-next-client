@@ -45,7 +45,7 @@ function BecomeMentor() {
                     <div className="kelebihan-title flex lg:w-1/2 w-full flex-col lg:items-start items-center gap-4">
                         <div className="lg:flex lg:flex-row lg:items-center lg:gap-4">
                             <div className="mascot-container lg:flex size-[120px] justify-center items-center hover:-rotate-12 transition-transform hidden">
-                                <Image src="/images/mascot-icons/pose=1.webp" alt="Mascot" width={120} height={120} style={{ height: "auto" }} />
+                                <Image src="/images/mascot-icons/pose=1.webp" alt="Mascot" width={120} height={120} style={{ height: "auto" }} sizes="120px" />
                             </div>
                             <h2 className=" lg:w-[400px] text-2xl lg:text-4xl xs:text-center text-neutral-1 font-semibold tracking-[-0.48px] lg:tracking-[-0.72px]">
                                 Berminat mengikuti Mentor Academy Nusantara?
@@ -72,14 +72,14 @@ function BecomeMentor() {
                         </div>
                     </div>
 
-                    <div className="video-container flex flex-col items-start gap-4 lg:gap-6 self-stretch lg:w-[560px] w-[312px] h-full container lg:p-[20px] p-3">
+                    <div className="video-container flex flex-col items-center justify-center gap-4 lg:gap-6 self-stretch lg:w-[560px] w-[312px] h-full lg:p-4 p-2 bg-neutral-white border border-neutral-1 rounded-2xl shadow-xl card-3d border-b-4 mx-auto">
                         <iframe
                             src="https://www.youtube.com/embed/EPs6yyCQ85s?si=XpQS2YLE-ZmbMFv-"
                             title="YouTube video player"
                             frameBorder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             referrerPolicy="strict-origin-when-cross-origin"
-                            className="lg:rounded-xl rounded-md w-[285px] lg:w-[520px] lg:h-[315px]"
+                            className="rounded-xl w-full aspect-video"
                             allowFullScreen
                         ></iframe>
                     </div>

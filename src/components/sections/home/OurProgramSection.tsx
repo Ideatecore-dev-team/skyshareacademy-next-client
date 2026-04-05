@@ -57,14 +57,16 @@ const programs = [
 function ProgramCard({ program }: { program: (typeof programs)[0] }) {
   return (
     <RevealItem className="h-full">
-      <div className="group relative bg-neutral-white rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 flex flex-col h-full">
+      <div className="group relative bg-neutral-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 flex flex-col h-full card-3d border-b-4">
         {/* Card Header BG Image */}
-        <div className={`${program.bgClass} bg-cover bg-center h-52 relative flex flex-col justify-end p-6`}>
-          <span className={`absolute top-4 right-4 ${program.accentClass} text-neutral-white text-xs font-semibold px-3 py-1.5 rounded-full shadow`}>
-            {program.tagline}
-          </span>
-          <h3 className="text-neutral-white font-bold text-2xl drop-shadow-md">{program.title}</h3>
-          <p className={`${program.textAccent} text-xs font-semibold mt-1 drop-shadow`}>{program.highlight}</p>
+        <div className="overflow-hidden rounded-t-2xl">
+          <div className={`${program.bgClass} bg-cover bg-center h-52 relative flex flex-col justify-end p-6`}>
+            <span className={`absolute top-4 right-4 ${program.accentClass} text-neutral-white text-xs font-semibold px-3 py-1.5 rounded-full shadow`}>
+              {program.tagline}
+            </span>
+            <h3 className="text-neutral-white font-bold text-2xl drop-shadow-md">{program.title}</h3>
+            <p className={`${program.textAccent} text-xs font-semibold mt-1 drop-shadow`}>{program.highlight}</p>
+          </div>
         </div>
 
         {/* Card Body */}

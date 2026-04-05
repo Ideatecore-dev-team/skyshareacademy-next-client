@@ -67,20 +67,22 @@ export const About = () => {
 
           {/* Photo Slideshow */}
           <div className="relative">
-            <div className="relative bg-neutral-white rounded-3xl overflow-hidden shadow-xl border border-neutral-5">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={idx}
-                  src={photos[idx]}
-                  alt="Skyshare Academy"
-                  className="w-full h-64 md:h-80 lg:h-[400px] object-cover"
-                  variants={photoVariants}
-                  initial="initial"
-                  animate="animate"
-                  exit="exit"
-                  transition={{ duration: 0.7 }}
-                />
-              </AnimatePresence>
+            <div className="relative bg-neutral-white rounded-2xl shadow-xl border border-neutral-1 card-3d border-b-4">
+              <div className="overflow-hidden rounded-t-2xl">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={idx}
+                    src={photos[idx]}
+                    alt="Skyshare Academy"
+                    className="w-full h-64 md:h-80 lg:h-[400px] object-cover"
+                    variants={photoVariants}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    transition={{ duration: 0.7 }}
+                  />
+                </AnimatePresence>
+              </div>
             </div>
 
             {/* Dot Indicators */}

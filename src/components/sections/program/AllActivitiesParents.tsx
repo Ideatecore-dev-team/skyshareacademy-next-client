@@ -37,7 +37,7 @@ function AllActivitiesParents({ parents }: AllActivitiesParentsProps) {
                 height="17"
                 viewBox="0 0 17 17"
                 fill="none"
-                className="ml-2 transition-transform group-hover:translate-x-1"
+                className="ml-2"
               >
                 <path
                   fillRule="evenodd"
@@ -68,6 +68,7 @@ function AllActivitiesParents({ parents }: AllActivitiesParentsProps) {
             caption={data.link_cta || "Daftar Sekarang"}
             backgroundColor={"bg-primary-1"}
             textColor={"text-white"}
+            className="btn-3d"
           >
             <svg
               width="24"
@@ -75,7 +76,7 @@ function AllActivitiesParents({ parents }: AllActivitiesParentsProps) {
               viewBox="0 0 24 25"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="inline ml-2 transition-transform group-hover:translate-x-1"
+              className="inline ml-2"
             >
               <path
                 fillRule="evenodd"

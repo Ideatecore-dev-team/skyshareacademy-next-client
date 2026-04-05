@@ -52,6 +52,7 @@ export default function ArticleHero({ onSearch, articles }: ArticleHeroProps) {
               width={160} 
               height={160} 
               className="w-32 lg:w-40 drop-shadow-xl"
+              sizes="(max-width: 1024px) 128px, 160px"
             />
           </div>
 
@@ -72,21 +73,21 @@ export default function ArticleHero({ onSearch, articles }: ArticleHeroProps) {
             {/* Filter Toggle */}
             <button
               onClick={() => setIsFilterOpen(!isFilterOpen)}
-              className={`flex items-center gap-2 px-6 py-4 rounded-full border-2 transition-all duration-300 ${isFilterOpen ? "bg-neutral-1 border-neutral-1 text-neutral-white" : "bg-neutral-white border-neutral-5 text-neutral-1 hover:border-neutral-1"}`}
+              className={`flex items-center gap-2 px-6 py-4 rounded-xl border transition-all duration-300 btn-3d ${isFilterOpen ? "bg-neutral-1 text-neutral-white translate-x-[4px] translate-y-[4px] shadow-none" : "bg-neutral-white text-neutral-1"}`}
             >
-              <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
                 <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
                 <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
                 <line x1="2" y1="14" x2="6" y2="14" /><line x1="10" y1="8" x2="14" y2="8" /><line x1="18" y1="16" x2="22" y2="16" />
               </svg>
-              <span className="font-semibold text-sm">Filter</span>
+              <span className="font-bold text-sm">Filter</span>
             </button>
           </div>
 
           {/* Expandable Filter Panel */}
           {isFilterOpen && (
-            <div className="w-full mt-6 p-8 bg-neutral-white border border-neutral-5 rounded-3xl shadow-xl animate-in slide-in-from-top-4 duration-300 text-left">
+            <div className="w-full mt-6 p-8 bg-neutral-white border border-neutral-1 rounded-2xl shadow-xl animate-in slide-in-from-top-4 duration-300 text-left card-3d border-b-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                 
                 {/* Categories */}
@@ -95,23 +96,23 @@ export default function ArticleHero({ onSearch, articles }: ArticleHeroProps) {
                     <span className="w-1.5 h-1.5 rounded-full bg-primary-1" />
                     Kategori
                   </h4>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      onClick={() => updateFilters(null, sortOrder)}
-                      className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${!selectedCategory ? "bg-primary-1 text-neutral-white shadow-md" : "bg-background text-neutral-3 hover:bg-neutral-5"}`}
-                    >
-                      Semua
-                    </button>
-                    {categories.map((cat) => (
+                    <div className="flex flex-wrap gap-3">
                       <button
-                        key={cat.category_id}
-                        onClick={() => updateFilters(cat, sortOrder)}
-                        className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${selectedCategory?.category_id === cat.category_id ? "bg-primary-1 text-neutral-white shadow-md" : "bg-background text-neutral-3 hover:bg-neutral-5"}`}
+                        onClick={() => updateFilters(null, sortOrder)}
+                        className={`px-4 py-2 rounded-xl text-xs font-bold transition-all btn-3d ${!selectedCategory ? "bg-primary-1 text-neutral-white translate-x-[2px] translate-y-[2px] shadow-[2px_2px_0px_0px_#001125]" : "bg-neutral-white text-neutral-3 hover:text-primary-1"}`}
                       >
-                        {cat.category_name}
+                        Semua
                       </button>
-                    ))}
-                  </div>
+                      {categories.map((cat) => (
+                        <button
+                          key={cat.category_id}
+                          onClick={() => updateFilters(cat, sortOrder)}
+                          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all btn-3d ${selectedCategory?.category_id === cat.category_id ? "bg-primary-1 text-neutral-white translate-x-[2px] translate-y-[2px] shadow-[2px_2px_0px_0px_#001125]" : "bg-neutral-white text-neutral-3 hover:text-primary-1"}`}
+                        >
+                          {cat.category_name}
+                        </button>
+                      ))}
+                    </div>
                 </div>
 
                 {/* Sorting */}
@@ -120,20 +121,20 @@ export default function ArticleHero({ onSearch, articles }: ArticleHeroProps) {
                     <span className="w-1.5 h-1.5 rounded-full bg-secondary-1" />
                     Urutkan
                   </h4>
-                  <div className="flex gap-2">
-                    {[
-                      { id: "newest", label: "Terbaru" },
-                      { id: "oldest", label: "Terlama" },
-                    ].map((sort) => (
-                      <button
-                        key={sort.id}
-                        onClick={() => updateFilters(selectedCategory, sort.id)}
-                        className={`px-4 py-2 rounded-full text-xs font-semibold transition-all ${sortOrder === sort.id ? "bg-secondary-1 text-neutral-white shadow-md" : "bg-background text-neutral-3 hover:bg-neutral-5"}`}
-                      >
-                        {sort.label}
-                      </button>
-                    ))}
-                  </div>
+                    <div className="flex gap-3">
+                      {[
+                        { id: "newest", label: "Terbaru" },
+                        { id: "oldest", label: "Terlama" },
+                      ].map((sort) => (
+                        <button
+                          key={sort.id}
+                          onClick={() => updateFilters(selectedCategory, sort.id)}
+                          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all btn-3d ${sortOrder === sort.id ? "bg-secondary-1 text-neutral-white translate-x-[2px] translate-y-[2px] shadow-[2px_2px_0px_0px_#001125]" : "bg-neutral-white text-neutral-3 hover:text-secondary-1"}`}
+                        >
+                          {sort.label}
+                        </button>
+                      ))}
+                    </div>
                 </div>
 
               </div>

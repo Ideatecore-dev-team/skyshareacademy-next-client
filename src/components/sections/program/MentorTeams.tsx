@@ -14,11 +14,11 @@ const CustomDropdown = ({ categories, selectedCategory, onCategoryChange }: any)
   return (
     <div className="relative w-full max-w-xs lg:hidden">
       <button
-        className="flex items-center justify-between w-full px-6 py-4 bg-neutral-white border border-neutral-5 rounded-2xl shadow-sm hover:shadow-md transition-all active:scale-95"
+        className="flex items-center justify-between w-full px-6 py-4 bg-neutral-white border border-neutral-1 rounded-xl transition-all btn-3d"
         onClick={() => setIsOpen(!isOpen)}
       >
         <span className="font-bold text-neutral-1">{selectedCategory}</span>
-        <MdArrowDropDown className={`text-neutral-3 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} size={24} />
+        <MdArrowDropDown className={`text-neutral-1 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} size={24} />
       </button>
 
       <AnimatePresence>
@@ -27,7 +27,7 @@ const CustomDropdown = ({ categories, selectedCategory, onCategoryChange }: any)
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="absolute z-20 mt-2 w-full bg-neutral-white border border-neutral-5 rounded-2xl shadow-xl overflow-hidden"
+            className="absolute z-20 mt-2 w-full bg-neutral-white border border-neutral-1 rounded-xl shadow-xl overflow-hidden card-3d border-b-4"
           >
             {categories.map((cat: string, i: number) => (
               <button
@@ -101,12 +101,12 @@ export default function MentorTeams() {
 
         {/* Filter Desktop */}
         <Reveal width="100%" delay={0.2} y={20}>
-          <div className="hidden lg:flex flex-wrap justify-center gap-3 mb-12">
+          <div className="hidden lg:flex flex-wrap justify-center gap-4 mb-12">
             {categories.map((cat, i) => (
               <button
                 key={i}
                 onClick={() => handleCategoryChange(cat)}
-                className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 active:scale-95 ${selectedCategory === cat ? "bg-secondary-1 text-neutral-white shadow-lg scale-105" : "bg-neutral-white text-neutral-2 border border-neutral-5 hover:border-secondary-1 hover:text-secondary-1"}`}
+                className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 btn-3d ${selectedCategory === cat ? "bg-secondary-1 text-neutral-white translate-x-[4px] translate-y-[4px] shadow-none" : "bg-neutral-white text-neutral-2 hover:text-secondary-1"}`}
               >
                 {cat}
               </button>
@@ -141,13 +141,14 @@ export default function MentorTeams() {
                   transition={{ delay: index * 0.1, duration: 0.5 }}
                   className="group flex flex-col items-center"
                 >
-                  <div className="relative w-full aspect-[3/4] rounded-[2.5rem] overflow-hidden border border-neutral-5 shadow-sm group-hover:shadow-2xl transition-all duration-500">
+                  <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-neutral-1 shadow-sm group-hover:shadow-2xl transition-all duration-500 card-3d border-b-4">
                     <Link href={staff.link || "#"} target="_blank" className="block w-full h-full">
                       <Image
                         src={staff.image}
                         alt={staff.name}
                         fill
                         className="object-cover group-hover:scale-110 transition-transform duration-700"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       />
                     </Link>
                     <div className="absolute inset-0 bg-gradient-to-t from-neutral-1/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">

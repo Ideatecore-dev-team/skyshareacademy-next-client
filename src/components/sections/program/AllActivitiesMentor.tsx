@@ -27,6 +27,7 @@ function AllActivitiesMentor({ mentor }: AllActivitiesMentorProps) {
             caption={data.link_cta || "Daftar Mentor Sekarang"}
             backgroundColor={"bg-secondary-1"}
             textColor={"text-white"}
+            className="btn-3d"
           >
             <svg
               width="24"
@@ -34,7 +35,7 @@ function AllActivitiesMentor({ mentor }: AllActivitiesMentorProps) {
               viewBox="0 0 24 25"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="inline ml-2 transition-transform group-hover:translate-x-1"
+              className="inline ml-2"
             >
               <path
                 fillRule="evenodd"

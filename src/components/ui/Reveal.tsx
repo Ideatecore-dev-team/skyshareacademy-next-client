@@ -49,7 +49,7 @@ export const Reveal = ({
   };
 
   return (
-    <div ref={ref} style={{ width, position: "relative", overflow: "hidden" }} className={className}>
+    <div ref={ref} style={{ width, position: "relative" }} className={className}>
       <motion.div
         variants={variants}
         initial="hidden"

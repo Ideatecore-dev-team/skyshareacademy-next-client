@@ -20,8 +20,11 @@ export default function CurrentGroupTalent() {
       try {
         const response = await skyshareApi.get("/school");
         setGroups(response.data.data);
-      } catch (error) {
+      } catch (error : any) {
         console.error("Error fetching schools:", error);
+        if (error.code === 'ERR_NETWORK') {
+          console.warn("Network Error detected. Ensure api.skyshareacademy.id is reachable.");
+        }
       }
     };
     getGroupSchool();
@@ -87,17 +90,19 @@ export default function CurrentGroupTalent() {
               const isOpen = openGroupId === group.id;
               return (
                 <SwiperSlide key={group.id}>
-                  <div className="group bg-neutral-white border border-neutral-5 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 h-full flex flex-col">
+                  <div className="group bg-neutral-white border border-neutral-1 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 h-full flex flex-col card-3d border-b-4">
                     
                     {/* Map Section */}
-                    <div className="relative h-48 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-700">
-                      <iframe
-                        title={`Map of ${group.nama_sekolah}`}
-                        src={group.embed_map}
-                        className="w-full h-full border-none"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-neutral-white to-transparent" />
+                    <div className="overflow-hidden rounded-t-2xl">
+                      <div className="relative h-48 grayscale group-hover:grayscale-0 transition-all duration-700">
+                        <iframe
+                          title={`Map of ${group.nama_sekolah}`}
+                          src={group.embed_map}
+                          className="w-full h-full border-none"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-neutral-white to-transparent" />
+                      </div>
                     </div>
 
                     {/* Logo & Info */}
@@ -109,6 +114,7 @@ export default function CurrentGroupTalent() {
                           width={80}
                           height={80}
                           className="w-full h-full object-cover"
+                          sizes="80px"
                         />
                       </div>
                       

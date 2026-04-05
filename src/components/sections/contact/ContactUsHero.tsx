@@ -63,9 +63,9 @@ export default function ContactUsHero() {
               href={method.href}
               target="_blank"
               rel="noreferrer"
-              className="group bg-neutral-white border border-neutral-5 rounded-3xl p-8 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center"
+              className="group bg-neutral-white border border-neutral-1 rounded-2xl p-8 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 flex flex-col items-center text-center card-3d border-b-4"
             >
-              <div className={`w-16 h-16 rounded-2xl ${method.color} text-neutral-white flex items-center justify-center mb-6 shadow-lg transform group-hover:scale-110 transition-transform duration-300`}>
+              <div className={`w-16 h-16 rounded-xl ${method.color} text-neutral-white flex items-center justify-center mb-6 shadow-lg transform group-hover:scale-110 transition-transform duration-300`}>
                 {method.icon}
               </div>
               <h3 className="text-neutral-1 font-bold text-xl mb-2">{method.title}</h3>
@@ -87,6 +87,7 @@ export default function ContactUsHero() {
               width={180}
               height={180}
               className="drop-shadow-2xl"
+              sizes="180px"
             />
           </div>
         </div>

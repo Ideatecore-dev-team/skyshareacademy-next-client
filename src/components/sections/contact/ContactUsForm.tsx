@@ -17,7 +17,7 @@ export default function ContactUsForm() {
             </p>
           </div>
 
-          <div className="bg-neutral-white p-8 md:p-12 rounded-[2.5rem] shadow-xl border border-neutral-5">
+          <div className="bg-neutral-white p-8 md:p-12 rounded-2xl shadow-xl border border-neutral-1 card-3d border-b-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
               {/* Left Column: Form Fields */}
               <div className="space-y-6">
@@ -26,7 +26,7 @@ export default function ContactUsForm() {
                     Nama Depan <span className="text-red-500">*</span>
                   </label>
                   <input
-                    className="w-full px-5 py-4 rounded-2xl border-2 border-neutral-5 bg-background focus:border-primary-1 focus:ring-0 transition-all outline-none text-neutral-1 placeholder:text-neutral-4"
+                    className="w-full px-5 py-4 rounded-xl border-2 border-neutral-5 bg-background focus:border-primary-1 focus:ring-0 transition-all outline-none text-neutral-1 placeholder:text-neutral-4"
                     type="text"
                     id="firstname"
                     placeholder="Masukkan nama depan"
@@ -38,7 +38,7 @@ export default function ContactUsForm() {
                     Nama Belakang <span className="text-red-500">*</span>
                   </label>
                   <input
-                    className="w-full px-5 py-4 rounded-2xl border-2 border-neutral-5 bg-background focus:border-primary-1 focus:ring-0 transition-all outline-none text-neutral-1 placeholder:text-neutral-4"
+                    className="w-full px-5 py-4 rounded-xl border-2 border-neutral-5 bg-background focus:border-primary-1 focus:ring-0 transition-all outline-none text-neutral-1 placeholder:text-neutral-4"
                     type="text"
                     id="lastname"
                     placeholder="Masukkan nama belakang"
@@ -50,7 +50,7 @@ export default function ContactUsForm() {
                     Email <span className="text-red-500">*</span>
                   </label>
                   <input
-                    className="w-full px-5 py-4 rounded-2xl border-2 border-neutral-5 bg-background focus:border-primary-1 focus:ring-0 transition-all outline-none text-neutral-1 placeholder:text-neutral-4"
+                    className="w-full px-5 py-4 rounded-xl border-2 border-neutral-5 bg-background focus:border-primary-1 focus:ring-0 transition-all outline-none text-neutral-1 placeholder:text-neutral-4"
                     type="email"
                     id="email"
                     placeholder="e.g astronaut@email.com"
@@ -64,7 +64,7 @@ export default function ContactUsForm() {
                   Berikan Pesan atau Pertanyaan <span className="text-red-500">*</span>
                 </label>
                 <textarea
-                  className="flex-1 w-full px-5 py-4 rounded-2xl border-2 border-neutral-5 bg-background focus:border-primary-1 focus:ring-0 transition-all outline-none text-neutral-1 placeholder:text-neutral-4 resize-none min-h-[200px]"
+                  className="flex-1 w-full px-5 py-4 rounded-xl border-2 border-neutral-5 bg-background focus:border-primary-1 focus:ring-0 transition-all outline-none text-neutral-1 placeholder:text-neutral-4 resize-none min-h-[200px]"
                   id="message"
                   placeholder="Masukkan pesan atau pertanyaan anda"
                 />

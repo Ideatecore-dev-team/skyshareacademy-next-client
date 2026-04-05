@@ -80,7 +80,7 @@ export default function BenefitSection() {
             {benefits.map((b, i) => (
               <RevealItem key={i}>
                 <div
-                  className="group bg-neutral-white/10 backdrop-blur-sm border border-neutral-white/20 hover:bg-neutral-white/20 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl h-full"
+                  className="group bg-neutral-white/10 backdrop-blur-sm border border-neutral-white/20 hover:bg-neutral-white/20 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl h-full card-3d border-b-4"
                 >
                   <div className="w-12 h-12 rounded-xl bg-secondary-1/20 border border-secondary-1/30 flex items-center justify-center text-secondary-1 mb-4 group-hover:bg-secondary-1 group-hover:text-neutral-white transition-all duration-300">
                     {b.icon}

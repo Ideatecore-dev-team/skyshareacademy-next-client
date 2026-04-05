@@ -12,7 +12,7 @@ export default function ParentsCta({ parents }: ParentsCtaProps) {
   const data = parents;
 
   return (
-    <section className="relative min-h-screen flex items-center bg-parent-bg bg-cover bg-center pt-32 pb-20 overflow-hidden">
+    <section className="relative min-h-screen flex items-center bg-parent-bg bg-cover bg-center pt-32 pb-20">
       {/* Dark Overlay with blue tint to match Parents theme */}
       <div className="absolute inset-0 bg-neutral-1/70 backdrop-blur-[2px]" />
       
@@ -21,13 +21,14 @@ export default function ParentsCta({ parents }: ParentsCtaProps) {
           
           {/* Logo & Headline Container */}
           <div className="flex flex-col items-start gap-6 mb-8">
-            <div className="bg-neutral-white/10 backdrop-blur-md p-4 rounded-3xl border border-neutral-white/10 shadow-2xl">
+            <div className="bg-neutral-white/10 backdrop-blur-md p-4 rounded-2xl border border-neutral-white/10 shadow-2xl card-3d border-b-4">
               <Image 
                 src="/images/Parents-logo.png" 
                 alt="Parents Academy Logo" 
                 width={120} 
                 height={120} 
                 className="w-24 lg:w-32 h-auto drop-shadow-xl"
+                sizes="(max-width: 1024px) 96px, 128px"
               />
             </div>
             
@@ -52,6 +53,7 @@ export default function ParentsCta({ parents }: ParentsCtaProps) {
               caption={data.link_cta || "Daftar Sekarang"}
               backgroundColor={"bg-primary-1"}
               textColor={"text-white"}
+              className="px-8 btn-3d"
             >
               <svg
                 width="24"
@@ -59,7 +61,7 @@ export default function ParentsCta({ parents }: ParentsCtaProps) {
                 viewBox="0 0 24 25"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="inline ml-2 transition-transform group-hover:translate-x-1"
+                className="inline ml-2"
               >
                 <path
                   fillRule="evenodd"
@@ -85,9 +87,9 @@ export default function ParentsCta({ parents }: ParentsCtaProps) {
             <ButtonLink
               to={data.file_booklet}
               caption="Unduh Booklet"
-              backgroundColor={"bg-neutral-white/10"}
-              textColor={"text-neutral-white"}
-              className="backdrop-blur-md border border-neutral-white/20 hover:bg-neutral-white/20"
+              backgroundColor={"bg-neutral-white"}
+              textColor={"text-neutral-1"}
+              className="px-8 btn-3d"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

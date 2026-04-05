@@ -53,10 +53,10 @@ export default function SkyshareAbout() {
 
             <Link
               href="/ourprogram/talent/activities"
-              className="inline-flex items-center gap-2 bg-neutral-1 hover:bg-neutral-2 text-neutral-white font-bold text-sm px-8 py-4 rounded-full transition-all duration-300 shadow-md hover:shadow-lg"
+              className="inline-flex items-center gap-2 bg-neutral-1 text-neutral-white font-bold text-sm px-8 py-4 rounded-xl transition-all duration-300 btn-3d"
             >
               Lihat Seluruh Kegiatan
-              <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                 <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
               </svg>
             </Link>
@@ -67,9 +67,9 @@ export default function SkyshareAbout() {
             {advantages.map((item, i) => (
               <div 
                 key={i}
-                className="group bg-neutral-white border border-neutral-5 rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex items-start gap-5"
+                className="group bg-neutral-white border border-neutral-1 rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex items-start gap-5 card-3d border-b-4"
               >
-                <div className="w-14 h-14 rounded-2xl bg-primary-1 flex items-center justify-center text-neutral-white shadow-lg flex-shrink-0 group-hover:scale-110 transition-transform">
+                <div className="w-14 h-14 rounded-xl bg-primary-1 flex items-center justify-center text-neutral-white shadow-lg flex-shrink-0 group-hover:scale-110 transition-transform">
                   <item.icon className="size-7" />
                 </div>
                 <div>

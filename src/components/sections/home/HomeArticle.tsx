@@ -91,14 +91,14 @@ function HomeArticle({ initialArticles = [] }: { initialArticles?: any[] }) {
         {/* Content Area */}
         <div className="article-list">
           {isMobile ? (
-            <div className="-mx-6"> {/* Allow swiper to bleed to edge on mobile */}
+            <div className="-mx-4"> {/* Allow swiper to bleed to edge on mobile */}
               <Swiper
                 spaceBetween={20}
                 slidesPerView={"auto"}
                 centeredSlides={true}
                 pagination={{ clickable: true }}
                 modules={[Pagination]}
-                className="pb-12 !px-6"
+                className="pb-12 !px-4"
               >
                 {sortArticles.map((article) => (
                   <SwiperSlide key={article.id} className="!w-[280px]">
@@ -147,7 +147,7 @@ function ArticleCard({ article, scrollToTop, extractContent }: any) {
     <Link
       href={`/article/${article.id}/${createSlug(article.title)}`}
       onClick={scrollToTop}
-      className="group flex flex-col bg-neutral-white border border-neutral-5 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 h-full"
+      className="group flex flex-col bg-neutral-white border border-neutral-1 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 h-full card-3d border-b-4"
     >
       {/* Image Wrapper */}
       <div className="relative h-56 overflow-hidden">
@@ -156,6 +156,7 @@ function ArticleCard({ article, scrollToTop, extractContent }: any) {
           alt={article.title}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-110"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         <div className="absolute top-4 left-4">
           <span 

@@ -49,7 +49,7 @@ function StarRating({ count }: { count: number }) {
 
 function TestimonialCard({ t }: { t: (typeof testimonials)[0] }) {
   return (
-    <div className="bg-neutral-white border border-neutral-5 rounded-3xl p-6 flex flex-col gap-4 shadow-sm h-full hover:shadow-lg transition-shadow duration-300">
+    <div className="bg-neutral-white border border-neutral-1 rounded-2xl p-6 flex flex-col gap-4 shadow-sm h-full hover:shadow-xl transition-all duration-300 card-3d border-b-4">
       <StarRating count={t.rating} />
       <blockquote className="text-neutral-2 text-sm leading-relaxed italic flex-1">
         &ldquo;{t.quote}&rdquo;

@@ -39,7 +39,7 @@ const faqs = [
 
 function FaqItem({ faq, isOpen, toggle }: { faq: (typeof faqs)[0]; isOpen: boolean; toggle: () => void }) {
   return (
-    <div className={`group border rounded-3xl overflow-hidden transition-all duration-300 ${isOpen ? "border-primary-1 bg-white shadow-lg" : "border-neutral-5 bg-neutral-white/50 hover:bg-white"}`}>
+    <div className={`group border rounded-2xl overflow-hidden transition-all duration-300 card-3d border-b-4 ${isOpen ? "border-primary-1 bg-white shadow-lg" : "border-neutral-1 bg-neutral-white/50 hover:bg-white"}`}>
       <button
         onClick={toggle}
         className="w-full text-left px-6 py-5 flex items-center justify-between gap-4"
@@ -78,7 +78,7 @@ export default function ContactUsFaQ() {
     <section id="faq" className="py-20 lg:py-32 bg-background relative overflow-hidden">
       {/* Decorative Mascot */}
       <div className="absolute top-10 -left-10 opacity-10 pointer-events-none">
-        <Image src="/images/mascot-icons/pose=1.webp" alt="" width={300} height={300} />
+        <Image src="/images/mascot-icons/pose=1.webp" alt="" width={300} height={300} sizes="300px" />
       </div>
 
       <Container className="relative z-10">
@@ -107,6 +107,7 @@ export default function ContactUsFaQ() {
                 width={200} 
                 height={200}
                 className="drop-shadow-xl animate-float"
+                sizes="200px"
               />
             </div>
           </div>

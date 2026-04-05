@@ -23,20 +23,14 @@ function ButtonLink({ children, to, caption, backgroundColor, textColor, classNa
   };
 
   return (
-    <motion.div
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.95 }}
-      transition={{ type: "spring", stiffness: 400, damping: 10 }}
+    <Link
+      href={to || "#"}
+      className={`rounded-xl btn-3d flex p-4 px-8 justify-center items-center gap-2 ${backgroundColor} ${textColor} ${className} font-bold transition-all duration-300`}
+      onClick={scrollToTop}
     >
-      <Link
-        href={to || "#"}
-        className={`rounded-2xl shadow-sm hover:shadow-lg flex p-4 px-8 justify-center items-center gap-2 ${backgroundColor} ${textColor} ${className} font-bold transition-shadow duration-300`}
-        onClick={scrollToTop}
-      >
-        {caption && <p>{caption}</p>}
-        {children}
-      </Link>
-    </motion.div>
+      {caption && <p>{caption}</p>}
+      {children}
+    </Link>
   );
 }
 

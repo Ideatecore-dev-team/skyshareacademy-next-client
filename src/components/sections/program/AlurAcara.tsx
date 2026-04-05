@@ -34,7 +34,7 @@ export default function AlurAcara({ parents, talent, mentor }: AlurAcaraProps) {
         </div>
 
         {timelineImageSrc ? (
-          <div className="group relative bg-neutral-white border border-neutral-5 rounded-[2rem] lg:rounded-[3rem] p-4 lg:p-10 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden">
+          <div className="group relative bg-neutral-white border border-neutral-1 rounded-2xl p-4 lg:p-10 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden card-3d border-b-4">
             <div className="absolute inset-0 bg-gradient-to-br from-primary-4/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             
             <div className="relative flex flex-col lg:flex-row items-center gap-10">
@@ -67,7 +67,7 @@ export default function AlurAcara({ parents, talent, mentor }: AlurAcaraProps) {
             </div>
           </div>
         ) : (
-          <div className="py-20 text-center border-2 border-dashed border-neutral-5 rounded-3xl">
+          <div className="py-20 text-center border-2 border-dashed border-neutral-5 rounded-2xl">
             <p className="text-neutral-3">Informasi alur acara belum tersedia.</p>
           </div>
         )}
