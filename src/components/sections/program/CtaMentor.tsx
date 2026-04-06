@@ -10,7 +10,7 @@ interface MentorCtaProps {
 
 export default function MentorCta({ mentor }: MentorCtaProps) {
   return (
-    <section className="relative min-h-screen flex items-center bg-mentor-bg bg-cover bg-center pt-32 pb-20">
+    <section className="relative overflow-hidden min-h-screen flex items-center bg-mentor-bg bg-cover bg-center pt-32 pb-20">
       {/* Dark Overlay */}
       <div className="absolute inset-0 bg-neutral-1/65 backdrop-blur-[2px]" />
       
@@ -25,7 +25,7 @@ export default function MentorCta({ mentor }: MentorCtaProps) {
                 alt="Mentor Academy Logo" 
                 width={120} 
                 height={120} 
-                className="w-24 lg:w-32 h-auto drop-shadow-xl filter brightness-0 invert"
+                className="w-24 lg:w-32 h-auto drop-shadow-xl"
                 sizes="(max-width: 1024px) 96px, 128px"
               />
             </div>

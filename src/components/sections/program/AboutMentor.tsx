@@ -61,7 +61,7 @@ export default function MentorAbout() {
 
             <Link
               href="/ourprogram/mentor/activities"
-              className="inline-flex items-center gap-2 bg-neutral-1 text-neutral-white font-bold text-sm px-8 py-4 rounded-xl transition-all duration-300 btn-3d"
+              className="inline-flex items-center gap-2 bg-secondary-1 text-neutral-white font-bold text-sm px-8 py-4 rounded-xl transition-all duration-300 btn-3d"
             >
               Lihat Seluruh Kegiatan
               <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">

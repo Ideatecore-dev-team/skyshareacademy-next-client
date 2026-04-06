@@ -11,9 +11,9 @@ const photos = [
 ];
 
 const photoVariants = {
-  initial: { opacity: 0, x: 40 },
-  animate: { opacity: 1, x: 0 },
-  exit: { opacity: 0, x: -40 },
+  initial: { opacity: 0, scale: 1.05 },
+  animate: { opacity: 1, scale: 1 },
+  exit: { opacity: 0, scale: 0.95 },
 };
 
 export const About = () => {
@@ -25,7 +25,7 @@ export const About = () => {
   }, []);
 
   return (
-    <section className="py-20 lg:py-28 bg-neutral-white">
+    <section className="py-20 lg:py-32 bg-background">
       <Container>
 
         {/* Label */}
@@ -44,64 +44,108 @@ export const About = () => {
               Indonesia?
             </h2>
             <div className="space-y-6">
-              <p className="text-neutral-2 text-base md:text-lg leading-relaxed">
+              <p className="text-neutral-3 text-base md:text-lg leading-relaxed">
                 Skyshare Academy Indonesia merupakan lembaga pengembangan potensi diri dan kelas karakter minat bakat yang terinspirasi dari <strong>Mentoring Project di Harvard T.H. Chan School of Public Health</strong> Boston, Amerika Serikat sejak tahun 1997.
               </p>
-              <p className="text-neutral-2 text-base md:text-lg leading-relaxed">
+              <p className="text-neutral-3 text-base leading-relaxed">
                 Lembaga ini ditujukan untuk remaja dan pemuda (pelajar dan mahasiswa) yang ingin menjadikan dirinya lebih baik, berkualitas, dan berdaya bagi bangsa dan negara.
               </p>
-              <p className="text-neutral-2 text-base md:text-lg leading-relaxed">
-                Dikembangkan di Tangerang Selatan, Banten sejak tahun 2006, program ini telah menjadi salah satu alternatif kegiatan remaja dan pemuda masa kini yang terbukti efektif untuk membentuk citra diri positif, <strong>attitude</strong>, <strong>knowledge</strong>, dan <strong>spiritual</strong>.
+              <p className="text-neutral-3 text-base leading-relaxed">
+                Dikembangkan di Tangerang Selatan, Banten sejak tahun 2006, program ini telah menjadi salah satu alternatif kegiatan remaja dan pemuda masa kini yang terbukti efektif.
               </p>
             </div>
 
-            {/* Highlights */}
-            <div className="flex flex-wrap gap-3 mt-10">
-              {["Attitude", "Knowledge", "Spiritual", "Leadership"].map((tag) => (
-                <span key={tag} className="px-4 py-2 rounded-full bg-primary-4/60 text-primary-1 text-xs font-semibold border border-primary-3/30">
-                  {tag}
-                </span>
+            {/* Problem Points / Highlights as Checkmarks */}
+            <div className="flex flex-col gap-4 mt-8">
+              {[
+                "Membentuk citra diri positif & attitude terbaik",
+                "Memperdalam knowledge & wawasan luas",
+                "Menguatkan sisi spiritual & karakter Islami",
+                "Melatih leadership & kemandirian",
+              ].map((point) => (
+                <div key={point} className="flex items-start gap-3">
+                  <div className="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-primary-1 flex items-center justify-center">
+                    <svg className="size-3 text-neutral-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </div>
+                  <p className="text-neutral-2 text-sm md:text-base font-medium">{point}</p>
+                </div>
               ))}
             </div>
           </div>
 
-          {/* Photo Slideshow */}
-          <div className="relative">
-            <div className="relative bg-neutral-white rounded-2xl shadow-xl border border-neutral-1 card-3d border-b-4">
-              <div className="overflow-hidden rounded-t-2xl">
+          {/* Photo Slideshow Column */}
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="relative"
+          >
+            {/* Main Slideshow Card */}
+            <div className="relative bg-neutral-white rounded-3xl border border-neutral-1 shadow-xl overflow-hidden group">
+              <div className="aspect-[4/3] w-full bg-neutral-1 overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={idx}
                     src={photos[idx]}
-                    alt="Skyshare Academy"
-                    className="w-full h-64 md:h-80 lg:h-[400px] object-cover"
+                    alt="Skyshare Academy Activities"
+                    className="w-full h-full object-cover"
                     variants={photoVariants}
                     initial="initial"
                     animate="animate"
                     exit="exit"
-                    transition={{ duration: 0.7 }}
+                    transition={{ duration: 0.6, ease: "easeInOut" }}
                   />
                 </AnimatePresence>
               </div>
+              
+              {/* Bottom Info Area similar to Home */}
+              <div className="p-6 bg-neutral-white border-t border-neutral-1">
+                <div className="flex justify-between items-center mb-2">
+                  <h3 className="text-neutral-1 font-bold text-lg">Dokumentasi Kegiatan</h3>
+                  {/* Dot Indicators */}
+                  <div className="flex gap-1.5">
+                    {photos.map((_, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setIdx(i)}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${i === idx ? "w-6 bg-primary-1" : "w-1.5 bg-neutral-5"}`}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <p className="text-neutral-3 text-xs leading-relaxed">
+                  Suasana kebersamaan para Talents dan Mentor dalam berbagai program pengembangan karakter di Skyshare Academy.
+                </p>
+              </div>
             </div>
 
-            {/* Dot Indicators */}
-            <div className="flex justify-center gap-2 mt-4">
-              {photos.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setIdx(i)}
-                  aria-label={`Photo ${i + 1}`}
-                  className={`h-2 rounded-full transition-all duration-300 ${i === idx ? "w-6 bg-primary-1" : "w-2 bg-neutral-4"}`}
-                />
-              ))}
-            </div>
-
-            {/* Floating badge */}
-            <div className="absolute -top-4 -right-4 bg-secondary-1 text-neutral-white text-xs font-bold px-4 py-2 rounded-xl shadow-lg rotate-3 hidden md:block">
+            {/* Harvard Badge matching Home exactly */}
+            <div className="absolute -top-4 -right-2 bg-secondary-1 text-neutral-white text-xs font-bold px-4 py-2 rounded-xl shadow-lg rotate-3 z-30 border border-neutral-white/20">
               Harvard Inspired
             </div>
-          </div>
+
+            {/* Floating Stat Card matching Home exactly */}
+            <div className="absolute -bottom-6 -left-4 bg-neutral-white rounded-2xl shadow-xl p-4 flex items-center gap-3 border border-neutral-5 z-30">
+              <div className="w-10 h-10 rounded-xl bg-primary-4 flex items-center justify-center text-primary-1">
+                <svg xmlns="http://www.w3.org/2000/svg" className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <div>
+                <p className="text-neutral-1 font-bold text-lg leading-none">3000+</p>
+                <p className="text-neutral-3 text-[10px] mt-1 font-semibold uppercase tracking-wider">Alumni Aktif</p>
+              </div>
+            </div>
+
+            {/* Decorative dots grid from Home */}
+            <div className="absolute top-1/2 -right-8 grid grid-cols-3 gap-2 hidden lg:grid -z-10">
+              {Array.from({ length: 9 }).map((_, i) => (
+                <div key={i} className="w-2 h-2 rounded-full bg-primary-3/30" />
+              ))}
+            </div>
+          </motion.div>
         </div>
       </Container>
     </section>

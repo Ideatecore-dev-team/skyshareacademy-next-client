@@ -101,7 +101,7 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
                   className="group bg-neutral-white border border-neutral-1 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 h-full flex flex-col card-3d border-b-4"
                 >
                   {/* Image Container */}
-                  <div className="relative h-56 overflow-hidden">
+                  <div className="relative h-56 overflow-hidden rounded-t-[15px]">
                     <Image
                       src={article.image_heading}
                       alt={article.title}
@@ -147,7 +147,7 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
 
         {/* Load More */}
         {hasMore && (
-          <Reveal width="100%" className="mt-16 text-center" delay={0.2}>
+          <Reveal width="100%" className="mt-10 text-center" delay={0.2}>
             <button
               onClick={() => setCurrentPage(currentPage + 1)}
               className="inline-flex items-center gap-3 bg-neutral-white border-2 border-primary-1 text-primary-1 font-bold px-10 py-4 rounded-xl transition-all duration-300 btn-3d"

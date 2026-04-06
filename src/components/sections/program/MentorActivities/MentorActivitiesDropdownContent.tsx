@@ -54,9 +54,9 @@ export const MentorActivitiesDropdownContent = ({ programId }) => {
             height={250}
           />
           <div className="program-header-content flex flex-col items-start gap-4 self-stretch w-full">
-            <p className="font-bold text-sm text-primary">Mentor Activities</p>
+            <p className="font-bold text-sm text-neutral-1">Mentor Activities</p>
             <div className="program-heading-desc flex flex-col gap-3 items-start self-stretch ">
-              <h2 className=" text-2xl lg:text-[32px] font-bold text-primary">
+              <h2 className=" text-2xl lg:text-[32px] font-bold text-neutral-1">
                 {name}
               </h2>
               <p className="text-base text-neutral-2 text-justify">

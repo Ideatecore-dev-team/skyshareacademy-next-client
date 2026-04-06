@@ -98,7 +98,7 @@ function HomeArticle({ initialArticles = [] }: { initialArticles?: any[] }) {
                 centeredSlides={true}
                 pagination={{ clickable: true }}
                 modules={[Pagination]}
-                className="pb-12 !px-4"
+                className="pb-8 !px-4"
               >
                 {sortArticles.map((article) => (
                   <SwiperSlide key={article.id} className="!w-[280px]">
@@ -150,7 +150,7 @@ function ArticleCard({ article, scrollToTop, extractContent }: any) {
       className="group flex flex-col bg-neutral-white border border-neutral-1 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-2 h-full card-3d border-b-4"
     >
       {/* Image Wrapper */}
-      <div className="relative h-56 overflow-hidden">
+      <div className="relative h-56 overflow-hidden rounded-t-[15px]">
         <Image
           src={article.image_heading}
           alt={article.title}

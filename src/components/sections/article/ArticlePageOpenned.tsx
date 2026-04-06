@@ -63,14 +63,15 @@ export default function ArticlePageOpenned({ article = {}, latestArticles = [] }
           <div className="lg:col-span-8">
             
             {/* Main Featured Image */}
-            <motion.div variants={itemVariants} className="relative aspect-[16/9] md:aspect-[21/9] rounded-2xl overflow-hidden shadow-2xl mb-12 card-3d border-b-4">
+            <motion.div variants={itemVariants} className="relative rounded-2xl overflow-hidden shadow-2xl mb-12 card-3d border-b-4">
               <Image
                 src={article.image_heading || ""}
                 alt={article.title || ""}
-                fill
-                className="object-cover"
+                width={1200}
+                height={675}
+                className="w-full h-auto"
                 priority
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 800px"
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 70vw, 1200px"
               />
             </motion.div>
 

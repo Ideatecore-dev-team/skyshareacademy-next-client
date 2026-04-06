@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Image from "next/image";
 import Container from "@/components/ui/Container";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
 
@@ -93,19 +94,44 @@ export default function BenefitSection() {
           </div>
         </Reveal>
 
-        {/* Stats Row */}
-        <Reveal width="100%" staggerChildren={0.1} delay={0.6} y={20}>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 border-t border-neutral-white/10 pt-12">
-            {stats.map((stat, i) => (
-              <RevealItem key={i}>
-                <div className={`text-center ${i < stats.length - 1 ? "lg:border-r border-neutral-white/10" : ""} px-4`}>
-                  <p className="text-primary-1 font-bold text-4xl md:text-5xl leading-none">{stat.num}</p>
-                  <p className="text-neutral-4 text-sm mt-2">{stat.label}</p>
+        {/* Stats & Illustration Row */}
+        <div className="border-t border-neutral-white/10 pt-16 mt-8">
+          <Reveal width="100%" y={30} delay={0.4}>
+            <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+              {/* Map Illustration */}
+              <div className="w-full lg:w-3/5">
+                <div className="text-center lg:text-left mb-8">
+                  <h3 className="text-neutral-white font-bold text-2xl md:text-3xl mb-3">Jangkauan Kami</h3>
+                  <p className="text-neutral-4 text-sm md:text-base">Membangun ekosistem kepemimpinan dari ujung barat hingga timur Nusantara.</p>
                 </div>
-              </RevealItem>
-            ))}
-          </div>
-        </Reveal>
+                <div className="relative w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[5/3]">
+                  <Image 
+                    src="/images/idmap.svg" 
+                    alt="Peta Jangkauan di Indonesia" 
+                    fill 
+                    className="object-contain opacity-90 drop-shadow-2xl"
+                  />
+                </div>
+              </div>
+
+              {/* Stats Grid */}
+              <div className="w-full lg:w-2/5">
+                <div className="grid grid-cols-2 gap-8 md:gap-12">
+                  {stats.map((stat, i) => (
+                    <div key={i} className="flex flex-col text-center lg:text-left">
+                      <p className="text-primary-1 font-bold text-4xl md:text-5xl lg:text-[56px] leading-none mb-3 drop-shadow-md">
+                        {stat.num}
+                      </p>
+                      <p className="text-neutral-4 text-sm md:text-base font-medium border-t-2 border-secondary-1/30 pt-3 inline-block w-full text-center lg:text-left">
+                        {stat.label}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </Container>
     </section>
   );

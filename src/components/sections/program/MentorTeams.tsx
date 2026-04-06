@@ -50,11 +50,11 @@ const CustomDropdown = ({ categories, selectedCategory, onCategoryChange }: any)
 
 export default function MentorTeams() {
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(4);
+  const [itemsPerPage, setItemsPerPage] = useState(5);
   const [selectedCategory, setSelectedCategory] = useState("Semua");
 
   useEffect(() => {
-    const handleResize = () => setItemsPerPage(window.innerWidth >= 1024 ? 4 : 6);
+    const handleResize = () => setItemsPerPage(window.innerWidth >= 1024 ? 5 : 6);
     handleResize();
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
@@ -75,129 +75,159 @@ export default function MentorTeams() {
     setCurrentPage(1);
   };
 
+  const primaryButton = "bg-primary-1 text-neutral-white hover:bg-secondary-2";
+  const secondaryButton = "bg-neutral-white border border-neutral-3 text-neutral-1 hover:bg-neutral-50 hover:font-bold font-normal";
+  
+  const getBtnClass = (disabled: boolean) => 
+    disabled 
+      ? "bg-secondary-1 text-neutral-white opacity-60 cursor-not-allowed shadow-[2px_2px_0_0_#001125]" 
+      : "bg-primary-1 text-neutral-white hover:-translate-y-1 shadow-[4px_4px_0_0_#001125] hover:shadow-[6px_6px_0_0_#001125] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none";
+
   return (
-    <section className="py-20 lg:py-32 bg-blue-bg bg-cover bg-center relative overflow-hidden">
-      <div className="absolute inset-0 bg-neutral-white/95" />
-      
-      <Container className="relative z-10">
-        
-        {/* Header */}
-        <Reveal width="100%" className="relative flex flex-col items-center text-center mb-16" delay={0.1}>
-          <div className="absolute -top-10 flex justify-between w-full max-w-lg opacity-20 pointer-events-none">
-            <Image src="/images/mascot-icons/pose=3.webp" alt="" width={100} height={100} className="animate-float" />
-            <Image src="/images/mascot-icons/pose=4.webp" alt="" width={100} height={100} className="scale-x-[-1] animate-float-delayed" />
-          </div>
+    <section className="bg-[#b3ecff] relative overflow-hidden flex justify-center pt-[100px] lg:pt-[120px] pb-10 lg:pb-12">
+      <Container className="our-team-section flex justify-center items-start lg:items-center mx-auto gap-2.5 relative z-10 px-4 lg:px-0">
+        <div className="our-team-container flex lg:w-full w-full flex-col items-center gap-4 lg:gap-6 flex-shrink-0">
           
-          <div className="inline-flex items-center gap-2 bg-secondary-4/60 text-secondary-1 text-xs font-bold px-4 py-2 rounded-full mb-6 relative">
-            OUR TEAM
-          </div>
-          <h2 className="text-neutral-1 font-bold text-3xl md:text-5xl lg:text-6xl mb-4 relative z-10">
-            Generasi <span className="text-secondary-1">Penerus</span>
-          </h2>
-          <p className="text-neutral-3 text-base max-w-xl">
-            Bertemu dengan para mentor berdedikasi yang siap membimbingmu menjadi pemimpin masa depan.
-          </p>
-        </Reveal>
+          {/* Header */}
+          <div className="our-team-heading w-full max-w-[312px] lg:max-w-[520px] flex flex-col items-center text-center gap-1 lg:gap-2 relative mx-auto">
+            {/* Mobile Mascots */}
+            <div className="flex absolute w-[312px] lg:w-[520px] justify-between items-center lg:hidden mt-[4px]">
+              <Image src="/images/mascot-icons/pose=3.webp" alt="Mascot" width={70} height={70} className="w-[70px]" />
+              <Image src="/images/mascot-icons/pose=4.webp" alt="Mascot" width={70} height={70} className="w-[70px] scale-x-[-1]" />
+            </div>
 
-        {/* Filter Desktop */}
-        <Reveal width="100%" delay={0.2} y={20}>
-          <div className="hidden lg:flex flex-wrap justify-center gap-4 mb-12">
-            {categories.map((cat, i) => (
-              <button
-                key={i}
-                onClick={() => handleCategoryChange(cat)}
-                className={`px-6 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 btn-3d ${selectedCategory === cat ? "bg-secondary-1 text-neutral-white translate-x-[4px] translate-y-[4px] shadow-none" : "bg-neutral-white text-neutral-2 hover:text-secondary-1"}`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-        </Reveal>
+            <h5 className="text-neutral-1 text-sm lg:text-[14px] font-lato font-bold z-10">
+              OUR TEAM
+            </h5>
 
-        {/* Filter Mobile */}
-        <Reveal width="100%" delay={0.2} y={20} className="lg:hidden">
-          <div className="flex justify-center mb-12">
-            <CustomDropdown categories={categories} selectedCategory={selectedCategory} onCategoryChange={handleCategoryChange} />
-          </div>
-        </Reveal>
+            {/* Desktop Mascots */}
+            <div className="hidden lg:flex absolute w-full lg:w-[520px] justify-between items-center z-[1] top-1/2 -translate-y-1/2">
+              <Image src="/images/mascot-icons/pose=3.webp" alt="Mascot" width={90} height={90} className="w-[90px] hover:translate-x-4 transition-transform" />
+              <Image src="/images/mascot-icons/pose=4.webp" alt="Mascot" width={90} height={90} className="w-[90px] hover:-translate-x-4 transition-transform scale-x-[-1]" />
+            </div>
 
-        {/* Members Grid with Staggered Reveal */}
-        <div className="min-h-[500px]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              layout
-              key={`${selectedCategory}-${currentPage}`}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
-            >
-              {currentMembers.map((staff, index) => (
-                <motion.div
-                  key={staff.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1, duration: 0.5 }}
-                  className="group flex flex-col items-center"
+            <h2 className="self-stretch text-neutral-1 text-[20px] lg:text-[28px] font-lato font-bold z-10">
+              MANS SEASON 1
+            </h2>
+          </div>
+
+          <div className="our-team-ctg-and-staff w-full flex flex-col items-center gap-4 lg:gap-6 self-stretch">
+            
+            {/* Filter Desktop & Mobile */}
+            <div className="hidden lg:flex items-center gap-[10px]">
+              {categories.map((cat, i) => (
+                <button
+                  key={i}
+                  onClick={() => handleCategoryChange(cat)}
+                  className={`w-max h-[30px] py-1 px-4 flex justify-center items-center rounded-md font-lato font-bold text-[13px] transition-colors duration-300 ${selectedCategory === cat ? primaryButton : secondaryButton}`}
                 >
-                  <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-neutral-1 shadow-sm group-hover:shadow-2xl transition-all duration-500 card-3d border-b-4">
-                    <Link href={staff.link || "#"} target="_blank" className="block w-full h-full">
-                      <Image
-                        src={staff.image}
-                        alt={staff.name}
-                        fill
-                        className="object-cover group-hover:scale-110 transition-transform duration-700"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                      />
-                    </Link>
-                    <div className="absolute inset-0 bg-gradient-to-t from-neutral-1/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
-                      <h4 className="text-neutral-white font-bold text-xl">{staff.name}</h4>
-                      <p className="text-neutral-white/70 text-sm font-medium">{staff.position || "Mentor"}</p>
-                    </div>
-                  </div>
-                </motion.div>
+                  {cat}
+                </button>
               ))}
-            </motion.div>
-          </AnimatePresence>
-        </div>
+            </div>
+            
+            <div className="w-full flex justify-center mb-2 lg:hidden">
+              <CustomDropdown categories={categories} selectedCategory={selectedCategory} onCategoryChange={handleCategoryChange} />
+            </div>
 
-        {/* Pagination Reveal */}
-        {totalPages > 1 && (
-          <Reveal width="100%" delay={0.5} y={20}>
-            <div className="mt-16 flex items-center justify-between border-t border-neutral-5 pt-8">
+            {/* Pagination Mobile Top */}
+            <div className="our-team-btn-container w-full lg:hidden flex justify-between items-center mb-2">
               <button
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
-                className="flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm text-neutral-2 hover:text-secondary-1 disabled:opacity-30 transition-all border border-transparent hover:border-secondary-1 active:scale-95"
+                className={`flex p-2 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === 1)}`}
               >
-                <MdKeyboardArrowLeft size={24} />
-                <span className="hidden md:inline">Sebelumnya</span>
+                <MdKeyboardArrowLeft size={20} className="flex-shrink-0" />
               </button>
-              
-              <div className="flex gap-4">
+              <div className="numbers flex items-center gap-3">
                 {Array.from({ length: totalPages }, (_, i) => (
-                  <button
+                  <p
                     key={i}
+                    className={`text-sm font-lato cursor-pointer transition-colors duration-200 ${currentPage === i + 1 ? "text-primary-1 font-bold scale-110" : "text-neutral-2"} hover:text-primary-1`}
                     onClick={() => setCurrentPage(i + 1)}
-                    className={`size-10 rounded-full text-sm font-bold transition-all active:scale-95 ${currentPage === i + 1 ? "bg-secondary-1 text-neutral-white shadow-md transform scale-110" : "text-neutral-3 hover:text-secondary-1"}`}
                   >
                     {i + 1}
-                  </button>
+                  </p>
+                ))}
+              </div>
+              <button
+                onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
+                disabled={currentPage === totalPages}
+                className={`flex p-2 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === totalPages)}`}
+              >
+                <MdKeyboardArrowRight size={20} className="flex-shrink-0" />
+              </button>
+            </div>
+
+            {/* Members Grid */}
+            <div className="our-team-all-staff flex flex-col items-center self-stretch min-h-[360px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  layout
+                  key={`${selectedCategory}-${currentPage}`}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 20 }}
+                  transition={{ duration: 0.4 }}
+                  className="cards-container flex justify-center items-start content-start self-stretch flex-wrap gap-y-6 gap-x-4"
+                >
+                  {currentMembers.map((staff, index) => (
+                    <motion.div
+                      key={staff.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: index * 0.1, duration: 0.4 }}
+                      className="staff-card flex w-[210px] flex-col items-start gap-[12px]"
+                    >
+                      <Link href={staff.link || "#"} target="_blank" className="block w-full">
+                        <Image
+                          src={staff.image}
+                          alt={staff.name}
+                          width={210}
+                          height={349}
+                          className="w-[210px] h-[349px] object-cover rounded-[14px] shadow-[4px_4px_0_0_#001125] border-2 border-neutral-1 hover:-translate-y-2 hover:shadow-[6px_6px_0_0_#001125] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all duration-300 ease-in-out"
+                        />
+                      </Link>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Pagination Desktop Bottom */}
+            <div className="our-team-btn-container w-full hidden lg:flex justify-between items-center mt-2">
+              <button
+                onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
+                disabled={currentPage === 1}
+                className={`flex p-2 px-5 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === 1)}`}
+              >
+                <MdKeyboardArrowLeft size={20} className="flex-shrink-0" />
+                <p className="text-[14px] font-lato font-bold">Sebelumnya</p>
+              </button>
+              
+              <div className="numbers flex items-center gap-[24px]">
+                {Array.from({ length: totalPages || 1 }, (_, i) => (
+                  <p
+                    key={i}
+                    className={`text-sm font-lato cursor-pointer transition-colors duration-200 ${currentPage === i + 1 ? "text-primary-1 font-extrabold text-[16px]" : "text-neutral-2 font-normal"} hover:text-primary-1`}
+                    onClick={() => setCurrentPage(i + 1)}
+                  >
+                    {i + 1}
+                  </p>
                 ))}
               </div>
 
               <button
                 onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-                disabled={currentPage === totalPages}
-                className="flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm text-neutral-2 hover:text-secondary-1 disabled:opacity-30 transition-all border border-transparent hover:border-secondary-1 active:scale-95"
+                disabled={currentPage === totalPages || totalPages === 0}
+                className={`flex p-2 px-5 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === totalPages || totalPages === 0)}`}
               >
-                <span className="hidden md:inline">Berikutnya</span>
-                <MdKeyboardArrowRight size={24} />
+                <p className="text-[14px] font-lato font-bold">Selanjutnya</p>
+                <MdKeyboardArrowRight size={20} className="flex-shrink-0" />
               </button>
             </div>
-          </Reveal>
-        )}
+          </div>
+        </div>
       </Container>
     </section>
   );

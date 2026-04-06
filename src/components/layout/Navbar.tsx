@@ -17,6 +17,13 @@ function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [programOpen, setProgramOpen] = useState(false);
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setIsOpen(false);
+    setProgramOpen(false);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -35,20 +42,15 @@ function Navbar() {
     };
   }, [isOpen]);
 
-  useEffect(() => {
-    setIsOpen(false);
-    setProgramOpen(false);
-  }, [pathname]);
-
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 pointer-events-none lg:pt-4"
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 pointer-events-none lg:pt-6"
     >
       <div
-        className={`mx-auto transition-all duration-500 pointer-events-auto lg:w-[95%] lg:max-w-[1224px] lg:rounded-2xl border border-neutral-1 lg:border-b-4 lg:shadow-[4px_4px_0px_0px_rgba(0,17,37,1)] ${
+        className={`mx-auto transition-all duration-500 pointer-events-auto lg:w-[95%] lg:max-w-[1224px] lg:rounded-2xl border-2 border-neutral-1 lg:shadow-[8px_8px_0px_0px_rgba(0,17,37,1)] ${
           scrolled
-            ? "bg-neutral-white/80 backdrop-blur-lg shadow-xl"
-            : "bg-neutral-white/95 backdrop-blur-md shadow-sm"
+            ? "bg-neutral-white/95 backdrop-blur-lg shadow-xl"
+            : "bg-neutral-white/90 backdrop-blur-md"
         }`}
       >
         <Container className="flex items-center justify-between h-16 lg:h-20">
@@ -69,14 +71,7 @@ function Navbar() {
 
           {/* ── Desktop Links ── */}
           <ul className="hidden lg:flex items-center gap-8">
-            <li>
-              <Link
-                href="/"
-                className={`text-sm font-medium transition-colors ${pathname === "/" ? "text-primary-1 font-semibold" : "text-neutral-2 hover:text-neutral-1"}`}
-              >
-                Beranda
-              </Link>
-            </li>
+
 
             {/* Program Dropdown */}
             <li className="relative group">
@@ -172,13 +167,7 @@ function Navbar() {
               className="fixed top-0 left-0 right-0 bg-neutral-white z-[56] lg:hidden pt-20 pb-10 px-6 shadow-2xl border-b-[3px] border-neutral-1 rounded-b-[2rem] pointer-events-auto"
             >
               <nav className="flex flex-col gap-2">
-                <Link 
-                  href="/" 
-                  className={`flex items-center justify-between p-4 rounded-xl font-bold text-lg transition-all ${pathname === "/" ? "bg-primary-4 text-primary-1 border-2 border-primary-1" : "text-neutral-2 hover:bg-background"}`}
-                >
-                  Beranda
-                  {pathname === "/" && <span className="w-2 h-2 rounded-full bg-primary-1" />}
-                </Link>
+
 
                 {/* Mobile Program Accordion */}
                 <div className="flex flex-col">

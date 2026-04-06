@@ -41,26 +41,27 @@ export default function Visi() {
         </p>
 
         {/* Values — Swiper carousel */}
-        <div className="relative pt-10">
+        <div className="relative pt-12">
           <Swiper
             spaceBetween={24}
             autoplay={{ delay: 0, disableOnInteraction: false }}
             loop={true}
-            speed={3000}
+            speed={4000}
             modules={[Autoplay]}
+            className="!overflow-visible"
             breakpoints={{
               320: { slidesPerView: 2, spaceBetween: 12 },
               640: { slidesPerView: 3, spaceBetween: 16 },
-              1024: { slidesPerView: 5, spaceBetween: 24 },
+              1024: { slidesPerView: 5, spaceBetween: 32 },
             }}
           >
             {values.map((v, i) => (
-              <SwiperSlide key={i}>
-                <div className="bg-neutral-white rounded-2xl py-8 pt-12 flex flex-col items-center text-center gap-3 shadow-sm border border-neutral-5 relative h-full">
-                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 flex items-center justify-center w-14 h-14 rounded-xl bg-primary-1 shadow-md border border-primary-2">
+              <SwiperSlide key={i} className="!h-auto py-8">
+                <div className="group bg-neutral-white rounded-2xl py-8 pt-12 flex flex-col items-center text-center gap-4 border-2 border-neutral-1 shadow-[6px_6px_0px_0px_#001125] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0px_0px_#001125] transition-all duration-300 relative h-full">
+                  <div className="absolute -top-7 left-1/2 -track-x-1/2 -translate-x-1/2 flex items-center justify-center w-16 h-16 rounded-2xl bg-primary-1 shadow-[4px_4px_0px_0px_#001125] border-2 border-neutral-1 group-hover:scale-110 transition-transform duration-500">
                     {v.icon}
                   </div>
-                  <h4 className="text-neutral-1 font-bold text-sm px-4">{v.program}</h4>
+                  <h4 className="text-neutral-1 font-bold text-sm lg:text-base px-4 mt-2">{v.program}</h4>
                 </div>
               </SwiperSlide>
             ))}

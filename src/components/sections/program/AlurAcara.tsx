@@ -34,7 +34,7 @@ export default function AlurAcara({ parents, talent, mentor }: AlurAcaraProps) {
         </div>
 
         {timelineImageSrc ? (
-          <div className="group relative bg-neutral-white border border-neutral-1 rounded-2xl p-4 lg:p-10 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden card-3d border-b-4">
+          <div className="group relative bg-neutral-white border border-neutral-1 rounded-xl p-4 lg:p-10 shadow-sm hover:shadow-2xl transition-all duration-500 overflow-hidden card-3d border-b-4">
             <div className="absolute inset-0 bg-gradient-to-br from-primary-4/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             
             <div className="relative flex flex-col lg:flex-row items-center gap-10">
@@ -45,7 +45,7 @@ export default function AlurAcara({ parents, talent, mentor }: AlurAcaraProps) {
                   alt="Alur Acara"
                   width={1152}
                   height={600}
-                  className="w-full h-auto rounded-2xl lg:rounded-[2rem] shadow-lg transform group-hover:scale-[1.02] transition-transform duration-700"
+                  className="w-full h-auto rounded-xl border-[1.5px] border-neutral-1 shadow-lg transform group-hover:scale-[1.02] transition-all duration-500"
                 />
               </div>
 

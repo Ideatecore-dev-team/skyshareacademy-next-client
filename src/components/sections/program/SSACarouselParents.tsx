@@ -65,7 +65,7 @@ export default function SsaCarousel() {
             640: { slidesPerView: 2 },
             1024: { slidesPerView: 3 },
           }}
-          className="pb-16"
+          className="pb-10"
         >
           {carouselData.map((item, index) => (
             <SwiperSlide key={index}>

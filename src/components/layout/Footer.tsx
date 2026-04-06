@@ -17,29 +17,6 @@ const quickLinks = [
 function Footer() {
   return (
     <footer className="bg-neutral-1">
-      {/* Top CTA Banner */}
-      <div className="bg-primary-1">
-        <Container className="py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <h3 className="text-neutral-white font-bold text-xl md:text-2xl">
-              Siap Memulai Perjalananmu?
-            </h3>
-            <p className="text-neutral-white/80 text-sm mt-1">
-              Daftar sekarang dan dapatkan konsultasi gratis bersama tim kami.
-            </p>
-          </div>
-          <Link
-            href="/contactus"
-            className="flex-shrink-0 inline-flex items-center gap-2 bg-neutral-white hover:bg-neutral-5 text-primary-1 font-bold text-sm px-7 py-3.5 rounded-full transition-all duration-300 shadow hover:shadow-lg"
-          >
-            Daftar Program
-            <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
-            </svg>
-          </Link>
-        </Container>
-      </div>
-
       {/* Main Footer Grid */}
       <Container className="py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">

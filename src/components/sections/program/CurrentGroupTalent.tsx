@@ -79,7 +79,7 @@ export default function CurrentGroupTalent() {
               disableOnInteraction: false,
             }}
             pagination={{ clickable: true }}
-            className="pb-16"
+            className="pb-10"
             breakpoints={{
               320: { slidesPerView: 1 },
               768: { slidesPerView: 2 },

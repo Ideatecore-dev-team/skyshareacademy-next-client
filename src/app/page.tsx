@@ -4,7 +4,6 @@ import OurProgramSection from "@/components/sections/home/OurProgramSection";
 import BenefitSection from "@/components/sections/home/BenefitSection";
 import Testimoni from "@/components/sections/home/Testimoni";
 import HomeArticle from "@/components/sections/home/HomeArticle";
-import OurImpact from "@/components/sections/home/OurImpact";
 import Partner from "@/components/sections/home/Partner";
 import skyshareApi from "@/lib/skyshareApi";
 
@@ -34,7 +33,6 @@ export default async function Home() {
       <BenefitSection />
       <Testimoni />
       <HomeArticle initialArticles={latestArticles} />
-      <OurImpact />
       <Partner />
     </div>
   );
