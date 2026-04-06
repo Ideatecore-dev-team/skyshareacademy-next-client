@@ -29,8 +29,8 @@ function Footer() {
                 alt="Skyshare Academy"
                 width={140}
                 height={44}
-                style={{ objectFit: "contain", height: "auto", filter: "brightness(0) invert(1)" }}
-                className="w-[120px] opacity-90"
+                style={{ objectFit: "contain", height: "auto" }}
+                className="w-[120px]"
               />
             </Link>
             <p className="text-neutral-4 text-sm leading-relaxed mb-6 max-w-xs">

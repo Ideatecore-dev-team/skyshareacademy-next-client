@@ -103,7 +103,7 @@ function ProgramCard({ program }: { program: (typeof programs)[0] }) {
 
 export default function OurProgram() {
   return (
-    <section id="program" className="py-20 lg:py-32 bg-neutral-white">
+    <section id="program" className="py-20 lg:py-32 bg-neutral-white overflow-hidden">
       <Container>
 
         {/* Header */}
@@ -136,9 +136,9 @@ export default function OurProgram() {
           <ButtonLink
             to="/contactus"
             caption="Konsultasi Gratis dengan Tim Kami"
-            backgroundColor="bg-neutral-1"
+            backgroundColor="bg-primary-1"
             textColor="text-neutral-white"
-            className="px-8 shadow hover:shadow-lg"
+            className="px-10 shadow-lg hover:shadow-xl btn-3d"
           >
             <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />

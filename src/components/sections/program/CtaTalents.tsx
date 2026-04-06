@@ -11,7 +11,7 @@ interface SkyshareCtaProps {
 
 export default function SkyshareCta({ talent }: SkyshareCtaProps) {
   return (
-    <section className="relative min-h-screen flex items-center bg-talent-bg bg-cover bg-center pt-32 pb-20">
+    <section className="relative min-h-screen flex items-center bg-talent-bg bg-cover bg-center pt-32 pb-20 overflow-hidden">
       {/* Dark Overlay */}
       <div className="absolute inset-0 bg-neutral-1/60 backdrop-blur-[2px]" />
       
@@ -97,8 +97,17 @@ export default function SkyshareCta({ talent }: SkyshareCtaProps) {
         </Reveal>
       </Container>
 
-      {/* Background Decoration */}
-      <div className="absolute bottom-0 right-0 w-1/2 h-1/2 bg-gradient-to-t from-neutral-1/80 to-transparent pointer-events-none" />
+      {/* Decorative Mascot */}
+      <div className="absolute -bottom-10 -right-10 opacity-30 pointer-events-none hidden lg:block group">
+        <Image 
+          src="/images/mascot-icons/pose=7.webp" 
+          alt="Mascot" 
+          width={400} 
+          height={400} 
+          className="group-hover:rotate-6 transition-transform duration-700"
+          sizes="400px"
+        />
+      </div>
     </section>
   );
 }

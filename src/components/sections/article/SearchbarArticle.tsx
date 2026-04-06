@@ -17,7 +17,7 @@ export default function SearchbarArticle({ onSearch }: SearchbarArticleProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="group relative w-full flex items-center bg-neutral-white border border-neutral-1 rounded-xl px-2 py-2 shadow-sm focus-within:shadow-xl focus-within:border-primary-1 transition-all duration-500"
+      className="group relative w-full flex items-center bg-neutral-white border border-neutral-1 border-b-4 rounded-xl px-2 py-2 shadow-[4px_4px_0_0_#001125] transition-all duration-300"
     >
       <div className="pl-6 flex items-center text-neutral-4 group-focus-within:text-primary-1 transition-colors">
         <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">

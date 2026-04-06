@@ -3,6 +3,7 @@ import React, { useState, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { createSlug } from "@/lib/slugify";
 import Container from "@/components/ui/Container";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
@@ -16,8 +17,20 @@ interface ArticleListProps {
 
 export default function ArticleList({ searchTerm, articles, sortOrder, selectedCategories }: ArticleListProps) {
   const [currentPage, setCurrentPage] = useState(1);
-  const articlesPerPage = 12;
+  const articlesPerPage = 6;
   const listRef = useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    // Reset to page 1 on filter/search change
+    setCurrentPage(1);
+  }, [searchTerm, selectedCategories]);
+
+  const handlePageChange = (newPage) => {
+    setCurrentPage(newPage);
+    if (listRef.current) {
+        listRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const filteredArticles = React.useMemo(() => {
     let result = [...articles];
@@ -41,8 +54,14 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
     return result;
   }, [articles, searchTerm, selectedCategories, sortOrder]);
 
-  const displayedArticles = filteredArticles.slice(0, currentPage * articlesPerPage);
-  const hasMore = displayedArticles.length < filteredArticles.length;
+  const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
+  const displayedArticles = filteredArticles.slice((currentPage - 1) * articlesPerPage, currentPage * articlesPerPage);
+  
+  const getBtnClass = (disabled: boolean) => 
+    disabled 
+      ? "bg-secondary-1 text-neutral-white opacity-60 cursor-not-allowed shadow-[2px_2px_0_0_#001125]" 
+      : "bg-primary-1 text-neutral-white hover:-translate-y-1 shadow-[4px_4px_0_0_#001125] hover:shadow-[6px_6px_0_0_#001125] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none";
+
 
   const extractExcerpt = (html: string, limit: number) => {
     const stripped = html.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
@@ -84,23 +103,23 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
         )}
 
         {/* Grid with Layout Animation */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <AnimatePresence mode="popLayout">
-            {displayedArticles.map((article, i) => (
-              <motion.div
-                layout
-                key={article.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4, delay: (i % 6) * 0.1 }}
-                className="h-full"
-              >
-                <Link
-                  href={`/article/${article.id}/${createSlug(article.title)}`}
-                  className="group bg-neutral-white border border-neutral-1 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 h-full flex flex-col card-3d border-b-4"
+        <div className="min-h-[400px] lg:min-h-[600px]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <AnimatePresence mode="popLayout">
+              {displayedArticles.map((article, i) => (
+                <motion.div
+                  layout
+                  key={article.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.4, delay: (i % 6) * 0.1 }}
                 >
-                  {/* Image Container */}
+                  <Link
+                    href={`/article/${article.id}/${createSlug(article.title)}`}
+                    className="group bg-neutral-white border border-neutral-1 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 flex flex-col card-3d border-b-4 h-full"
+                  >
+                    {/* Image Container */}
                   <div className="relative h-56 overflow-hidden rounded-t-[15px]">
                     <Image
                       src={article.image_heading}
@@ -144,19 +163,49 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
             ))}
           </AnimatePresence>
         </div>
+      </div>
 
-        {/* Load More */}
-        {hasMore && (
-          <Reveal width="100%" className="mt-10 text-center" delay={0.2}>
-            <button
-              onClick={() => setCurrentPage(currentPage + 1)}
-              className="inline-flex items-center gap-3 bg-neutral-white border-2 border-primary-1 text-primary-1 font-bold px-10 py-4 rounded-xl transition-all duration-300 btn-3d"
-            >
-              Lihat Artikel Lainnya
-              <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
-                <path d="M7 13l5 5 5-5M7 6l5 5 5-5" />
-              </svg>
-            </button>
+        {/* Pagination Controls */}
+        {totalPages > 1 && (
+          <Reveal width="100%" className="mt-16 border-t border-neutral-5 pt-10" delay={0.2}>
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
+              {/* Previous Button */}
+              <button
+                onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
+                disabled={currentPage === 1}
+                className={`flex p-2 px-5 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === 1)}`}
+              >
+                <MdKeyboardArrowLeft size={24} className="flex-shrink-0" />
+                <span className="hidden sm:inline font-bold">Sebelumnya</span>
+              </button>
+
+              {/* Page Numbers */}
+              <div className="flex items-center gap-6">
+                {Array.from({ length: totalPages }, (_, i) => (
+                  <p
+                    key={i}
+                    onClick={() => handlePageChange(i + 1)}
+                    className={`text-sm font-lato cursor-pointer transition-all duration-200 
+                                ${currentPage === i + 1 
+                                  ? "text-primary-1 font-extrabold text-[16px] scale-110" 
+                                  : "text-neutral-3 font-normal"
+                                } hover:text-primary-1`}
+                  >
+                    {i + 1}
+                  </p>
+                ))}
+              </div>
+
+              {/* Next Button */}
+              <button
+                onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
+                disabled={currentPage === totalPages}
+                className={`flex p-2 px-5 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === totalPages)}`}
+              >
+                <span className="hidden sm:inline font-bold">Selanjutnya</span>
+                <MdKeyboardArrowRight size={24} className="flex-shrink-0" />
+              </button>
+            </div>
           </Reveal>
         )}
       </Container>

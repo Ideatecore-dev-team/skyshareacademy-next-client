@@ -94,14 +94,14 @@
     return (
         <div className="our-program-section flex items-start justify-center lg:pt-[120px] pt-[60px] bg-background">
         <Container className="flex flex-col items-center border-b-[1px] border-neutral-3 ">
-            <div className="desc flex lg:w-[550px] pt-12 flex-col items-start gap-4 self-stretch">
-            <h5 className="text-sm lg:text-base font-bold">TALENTS ACTIVITIES</h5>
+            <div className="desc flex lg:w-[550px] pt-12 flex-col items-start gap-4 self-stretch text-neutral-1">
+            <h5 className="text-sm lg:text-base font-bold text-neutral-1 uppercase tracking-widest">TALENTS ACTIVITIES</h5>
             <div className="heading-desc flex flex-col items-start gap-3 self-stretch">
-                <h2 className="text-2xl lg:text-[32px] text-left font-bold">
+                <h2 className="text-2xl lg:text-[32px] text-left font-bold text-neutral-1">
                 Menghubungkan Para Pemimpin Muda untuk Berkreasi, Berkolaborasi,
                 dan Mempersiapkan Diri.
                 </h2>
-                <p className="text-base text-justify">
+                <p className="text-base text-justify text-neutral-2">
                 Skyshare Academy Indonesia adalah lembaga pengembangan potensi diri
                 dan kelas karakter minat bakat yang berfokus pada remaja dan
                 pemuda (pelajar dan mahasiswa) untuk membentuk diri yang lebih
@@ -121,27 +121,25 @@
 
             </div>
 
-            <div className="programs w-full overflow-hidden lg:pt-[52px] pt-[40px]">
+            <div className="programs w-full overflow-hidden lg:pt-[52px] pt-[40px] [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
             <Swiper
                 spaceBetween={30}
                 autoplay={{
                 delay: 0, 
                 disableOnInteraction: true,
-                // Hapus pauseOnMouseEnter agar tidak berhenti saat kursor di atas
-                // pauseOnMouseEnter: true,
                 reverseDirection: false, 
                 }}
                 loop={true}
                 speed={3000} 
                 modules={[Autoplay, Pagination, Navigation]}
-                className="mySwiper !pb-[24px]"
+                className="mySwiper !pb-[24px] !overflow-visible pt-12"
                 breakpoints={{
                 320: {
-                    slidesPerView: 2, // Mungkin perlu lebih dari 1 untuk efek continuous
+                    slidesPerView: 2,
                     spaceBetween: 10,
                 },
                 640: {
-                    slidesPerView: 2, // Sesuaikan jumlah slide yang terlihat untuk efek continuous
+                    slidesPerView: 2,
                     spaceBetween: 10,
                 },
                 768: {
@@ -156,17 +154,14 @@
             >
                 {OurProgramData.map((programData, index) => (
                 <SwiperSlide key={index}>
-                    <div className="program-card bg-white rounded-lg py-2 pt-[24px] flex flex-col items-center text-center gap-4 h-full border border-neutral-900 relative lg:w-[250px] mx-auto xs:h-[100px]">
+                    <div className="program-card bg-neutral-white rounded-2xl py-6 pt-10 flex flex-col items-center text-center gap-4 h-full border-2 border-neutral-1 shadow-[6px_6px_0px_0px_#001125] relative mx-auto">
                     {/* Icon di tengah atas */}
-                    <div className="icon-container absolute -top-8 left-1/2 -translate-x-1/2 flex p-3 items-center justify-center rounded-lg bg-primary-1 w-16 h-16  border border-neutral-900">
+                    <div className="icon-container absolute -top-8 left-1/2 -translate-x-1/2 flex p-3 items-center justify-center rounded-lg bg-primary-1 w-16 h-16 border-2 border-neutral-1 shadow-[4px_4px_0px_0px_#001125]">
                         {programData.icon}
                     </div>
-                    <h4 className="text-[14px] leading-[24px] font-bold text-neutral-1 mt-4">
+                    <h4 className="text-sm lg:text-base leading-tight font-bold text-neutral-1 mt-4 px-2">
                         {programData.program}
                     </h4>
-                    {/* <p className="text-base text-gray-600">
-                        {programData.desc}
-                    </p> */}
                     </div>
                 </SwiperSlide>
                 ))}

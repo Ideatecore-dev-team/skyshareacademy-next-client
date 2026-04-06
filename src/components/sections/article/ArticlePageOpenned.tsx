@@ -122,9 +122,9 @@ export default function ArticlePageOpenned({ article = {}, latestArticles = [] }
             </motion.div>
 
             {/* Bottom Decoration */}
-            <div className="mt-20 pt-10 border-t border-neutral-5 flex justify-between items-center opacity-40 grayscale group-hover:grayscale-0 transition-all">
+            <div className="mt-20 pt-10 border-t border-neutral-5 flex justify-between items-center opacity-40 grayscale hover:opacity-100 transition-all">
               <Image src="/images/mascot-icons/pose=5.webp" alt="" width={100} height={100} className="w-24 animate-float" />
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-right">Happy Reading!</p>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-right text-neutral-1">Happy Reading!</p>
             </div>
           </div>
 
@@ -178,13 +178,13 @@ export default function ArticlePageOpenned({ article = {}, latestArticles = [] }
             </motion.div>
 
             {/* Sidebar CTA */}
-            <motion.div variants={itemVariants} className="bg-neutral-1 rounded-2xl p-8 text-neutral-white overflow-hidden relative group card-3d border-b-4 border-primary-1">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary-1/10 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700" />
-              <h4 className="text-xl font-bold mb-4 relative z-10">Mulai Langkahmu Bersama Kami!</h4>
-              <p className="text-neutral-white/70 text-sm mb-6 relative z-10 leading-relaxed">Bergabung dalam ekosistem mentoring terbesar untuk masa depan yang lebih bermakna.</p>
+            <motion.div variants={itemVariants} className="bg-neutral-white border border-neutral-1 rounded-2xl p-8 text-neutral-1 overflow-hidden relative group card-3d border-b-8 border-primary-1">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-primary-1/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700" />
+              <h4 className="text-xl font-extrabold mb-4 relative z-10">Mulai Langkahmu Bersama Kami!</h4>
+              <p className="text-neutral-2 text-sm mb-8 relative z-10 leading-relaxed font-medium">Bergabung dalam ekosistem mentoring terbesar untuk masa depan yang lebih bermakna.</p>
               <Link 
                 href="/contactus"
-                className="w-full inline-flex items-center justify-center bg-primary-1 hover:bg-primary-2 py-4 rounded-2xl font-bold text-sm transition-all shadow-lg active:scale-95"
+                className="w-full inline-flex items-center justify-center bg-primary-1 hover:bg-primary-2 py-4 rounded-xl font-bold text-sm transition-all btn-3d text-neutral-white relative z-10"
               >
                 Konsultasi Sekarang
               </Link>

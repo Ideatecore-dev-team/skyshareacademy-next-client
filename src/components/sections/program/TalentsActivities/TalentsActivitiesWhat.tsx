@@ -5,10 +5,11 @@ import { motion, AnimatePresence } from "framer-motion"; // Import motion and An
 import ButtonLink from "@/components/ui/ButtonLink";
 import Container from "@/components/ui/Container";
 
+import { OurProgramDropdownContent } from "./TalentsActivitiesDropdownContent";
+
 export const TalentsActivitiesWhat = () => {
   const [selectedProgram, setSelectedProgram] = useState("Circle Time");
   const [isOpen, setIsOpen] = useState(false); // State untuk mengontrol visibilitas dropdown
-  const { OurProgramDropdownContent } = require("./TalentsActivitiesDropdownContent");
 
   const programOptions = [
     { id: "Circle Time", name: "Circle Time" },
@@ -59,8 +60,8 @@ export const TalentsActivitiesWhat = () => {
       <Container className="flex py-12 flex-col items-start">
         <div className="title flex lg:w-[550px] flex-col items-start gap-4 xs:self-stretch">
           <div className="title-desc flex flex-col gap-3 items-start self-stretch lg:w-[550px] w-full">
-            <h2 className="text-2xl lg:text-[32px] font-bold">What We Do?</h2>
-            <p className="text-base">
+            <h2 className="text-2xl lg:text-[32px] font-bold text-neutral-1">What We Do?</h2>
+            <p className="text-base text-neutral-2">
               Pelajari lebih lanjut tentang kegiatan yang kami lakukan di Talents Academy.
             </p>
           </div>
