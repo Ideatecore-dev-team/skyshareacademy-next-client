@@ -82,13 +82,13 @@ function ProgramCard({ program }: { program: (typeof programs)[0] }) {
             ))}
           </div>
 
-          <div className="mt-auto">
+          <div className="mt-auto flex justify-center">
             <ButtonLink
               to={program.href}
               caption="Pelajari Lebih Lanjut"
               backgroundColor="bg-neutral-white"
               textColor={program.textAccent}
-              className={`border-2 ${program.borderAccent} hover:bg-neutral-white/5 shadow-none hover:shadow-md`}
+              className={`border-2 ${program.borderAccent} hover:bg-neutral-white/5 shadow-none hover:shadow-md w-fit`}
             >
               <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
@@ -133,17 +133,19 @@ export default function OurProgram() {
         {/* Bottom CTA */}
         <Reveal width="100%" className="text-center mt-12" delay={0.6}>
           <p className="text-neutral-3 text-sm mb-4">Butuh bantuan memilih program yang tepat?</p>
-          <ButtonLink
-            to="/contactus"
-            caption="Konsultasi Gratis dengan Tim Kami"
-            backgroundColor="bg-primary-1"
-            textColor="text-neutral-white"
-            className="px-10 shadow-lg hover:shadow-xl btn-3d"
-          >
-            <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
-            </svg>
-          </ButtonLink>
+          <div className="flex justify-center">
+            <ButtonLink
+              to="/contactus"
+              caption="Konsultasi Gratis dengan Tim Kami"
+              backgroundColor="bg-primary-1"
+              textColor="text-neutral-white"
+              className="px-10 shadow-lg hover:shadow-xl btn-3d w-fit"
+            >
+              <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+              </svg>
+            </ButtonLink>
+          </div>
         </Reveal>
       </Container>
     </section>

@@ -25,7 +25,7 @@ function ButtonLink({ children, to, caption, backgroundColor, textColor, classNa
   return (
     <Link
       href={to || "#"}
-      className={`rounded-xl btn-3d flex p-4 px-8 justify-center items-center gap-2 ${backgroundColor} ${textColor} ${className} font-bold transition-all duration-300`}
+      className={`rounded-xl btn-3d inline-flex p-4 px-10 justify-center items-center gap-2 ${backgroundColor} ${textColor} ${className} font-bold transition-all duration-300 w-auto`}
       onClick={scrollToTop}
     >
       {caption && <p>{caption}</p>}
