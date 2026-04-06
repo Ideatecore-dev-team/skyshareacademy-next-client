@@ -10,27 +10,27 @@ import "swiper/css/pagination";
 
 const testimonials = [
   {
-    name: "Nailah Farah Fadhilah",
-    role: "Member Group New Orbit · Talents Academy",
+    name: "Bunda Annisa Rahmawati",
+    role: "Istri Dubes Venezuela · Orang tua Ananda Mecca",
+    avatar: "/images/mascot-icons/Char-2.png",
+    quote:
+      "Percaya banget deh pokoknya sama Skyshare Academy. Percaya diri anak kami jadi bertambah didukung dengan lingkungan pertemanannya yang sholih membuat kami tenang. Orang tuanya juga kompak mendukung untuk perkembangan kebaikan anaknya.",
+    rating: 5,
+  },
+  {
+    name: "dr. Faturrachman",
+    role: "Fakultas Kedokteran Univ. Airlangga",
     avatar: "/images/mascot-icons/Char-1.png",
     quote:
-      "Aku sangat senang, seru banget bisa kenal sama kakak-kakak di Skyshare Academy dan dapet mentor yang alhamdulillah cocok dan bisa main bareng teman-teman sefrekuensi, nambah ilmu, dan buat aku tetap menjaga apa yang harus dijaga.",
+      "Selalu dapat banyak pelajaran dan keseruan selama ikut Skyshare Academy. Gak hanya cuma mengaji aja, tapi juga kita bisa sharing dan saling bertukar pendapat serta refreshing bareng. Pokoknya seru!",
     rating: 5,
   },
   {
-    name: "Bunda Annisa Rahmawati",
-    role: "Orang Tua Ananda Mecca · Parents Academy",
-    avatar: "/images/mascot-icons/Char-2.png",
+    name: "Umar Langit",
+    role: "Fakultas Seni Rupa DKV UPI Bandung",
+    avatar: "/images/mascot-icons/Char-1.png",
     quote:
-      "Percaya banget sama Skyshare Academy. Anak saya berubah jauh — lebih mandiri, lebih hormat, dan punya tujuan yang jelas. Investasi terbaik yang pernah kami buat untuk keluarga.",
-    rating: 5,
-  },
-  {
-    name: "Muhammad Naufal Laksita",
-    role: "Member Group Legacy · Talents Academy",
-    avatar: "/images/mascot-icons/Char-2.png",
-    quote:
-      "Setelah ikut Skyshare Academy, saya merasa punya teman yang satu frekuensi. Mereka bukan cuma partner berbagi cerita tapi juga penjaga keimanan dan kesadaran saya sebagai manusia.",
+      "Sampe akhirnya join Skyshare Academy, mulai sadar tuh ternyata gambarku bisa seluas ini jangkauannya... Kukira skill yang kumiliki ini hanya bisa dinikmati diriku sendiri. Setelah join, aku sadar kalau setiap potensi kita itu layak bersinar terang!",
     rating: 5,
   },
 ];

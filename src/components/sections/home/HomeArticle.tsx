@@ -71,7 +71,8 @@ function HomeArticle({ initialArticles = [] }: { initialArticles?: any[] }) {
               router.push("/article");
               scrollToTop();
             }}
-            className="group hidden md:flex items-center gap-2 bg-primary-1 hover:bg-primary-2 text-white px-6 py-3 rounded-xl font-semibold transition-all duration-300 shadow-sm hover:shadow-md active:scale-95"
+            className="group hidden md:flex items-center gap-2 border-[1.5px] border-primary-1 bg-primary-1 text-white text-sm px-6 py-3 rounded-xl font-bold transition-all duration-300 btn-3d active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#001125]"
+            style={{ boxShadow: `4px 4px 0px 0px #001125` }}
           >
             Lihat Semua
             <svg
@@ -80,8 +81,8 @@ function HomeArticle({ initialArticles = [] }: { initialArticles?: any[] }) {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2.5"
-              className="transition-transform duration-300 group-hover:translate-x-1"
+              strokeWidth="3"
+              className="transition-transform duration-300"
             >
               <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
             </svg>
@@ -132,7 +133,8 @@ function HomeArticle({ initialArticles = [] }: { initialArticles?: any[] }) {
               router.push("/article");
               scrollToTop();
             }}
-            className="flex items-center gap-2 bg-primary-1 hover:bg-primary-2 text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 active:scale-95"
+            className="flex items-center justify-center gap-2 border-[1.5px] border-primary-1 bg-primary-1 text-white font-bold text-sm px-8 py-3.5 rounded-xl transition-all duration-300 btn-3d active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#001125] w-full max-w-[280px]"
+            style={{ boxShadow: `4px 4px 0px 0px #001125` }}
           >
             Lihat Semua Artikel
           </button>

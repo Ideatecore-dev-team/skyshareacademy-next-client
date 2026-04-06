@@ -10,7 +10,7 @@ const programs = [
     logo: "/images/Talent-logo.png",
     title: "Talents Academy",
     description:
-      "Talents Academy berfokus pada pengembangan potensi dan karakter diri anggota, didasarkan pada pendekatan teman sebaya.",
+      "Ditujukan untuk pengembangan potensi dan karakter member, didasarkan pada pendekatan teman sebaya.",
     path: "/ourprogram/talent",
     bgClass: "bg-talent-bg",
     accentClass: "bg-primary-1",
@@ -24,7 +24,7 @@ const programs = [
     logo: "/images/Mentor-logo.png",
     title: "Mentor Academy",
     description:
-      "Mentor Academy bertujuan untuk meningkatkan kapabilitas pembimbing agar selaras dengan generasi Z, Alpha, & Beta.",
+      "Ditujukan untuk mengupgrade pembimbing agar selaras dengan generasi Z, Alpha, & Beta.",
     path: "/ourprogram/mentor",
     bgClass: "bg-mentor-bg",
     accentClass: "bg-secondary-1",
@@ -38,7 +38,7 @@ const programs = [
     logo: "/images/Parents-logo.png",
     title: "Parents Academy",
     description:
-      "Parents Academy dirancang untuk orang tua anggota Talents Academy, memastikan kesamaan visi dalam pembentukan karakter dan pengembangan potensi.",
+      "Ditujukan untuk menyamakan 'frekuensi' orang tua member yang bertindak sebagai pendukung utama program (support system).",
     path: null,
     bgClass: "bg-parent-bg",
     accentClass: "bg-primary-1",

@@ -10,8 +10,7 @@ const partners = [
   { id: 3, src: "/images/partner/partner3.webp" },
   { id: 4, src: "/images/partner/partner4.webp" },
   { id: 5, src: "/images/partner/partner5.webp" },
-  { id: 6, src: "/images/partner/partner6.webp" }, // Added some variety or duplicates if needed
-  { id: 7, src: "/images/partner/partner1.webp" },
+  { id: 6, src: "/images/partner/partner3.webp" },
   { id: 8, src: "/images/partner/partner2.webp" },
 ];
 

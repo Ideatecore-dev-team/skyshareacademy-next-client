@@ -25,7 +25,7 @@ export const About = () => {
   }, []);
 
   return (
-    <section className="py-20 lg:py-32 bg-background">
+    <section className="pt-32 pb-20 lg:pt-48 lg:pb-32 bg-background relative z-0">
       <Container>
 
         {/* Label */}
@@ -44,14 +44,14 @@ export const About = () => {
               Indonesia?
             </h2>
             <div className="space-y-6">
-              <p className="text-neutral-3 text-base md:text-lg leading-relaxed">
-                Skyshare Academy Indonesia merupakan lembaga pengembangan potensi diri dan kelas karakter minat bakat yang terinspirasi dari <strong>Mentoring Project di Harvard T.H. Chan School of Public Health</strong> Boston, Amerika Serikat sejak tahun 1997.
+              <p className="text-neutral-3 text-sm md:text-base leading-relaxed text-justify">
+                Skyshare Academy memiliki ekosistem pembinaan komprehensif yang dirancang untuk mengoptimalkan potensi dan karakter generasi muda melalui program unggulannya: <span className="font-semibold text-primary-1">Talents Academy</span>, <span className="font-semibold text-primary-1">Mentor Academy</span>, dan <span className="font-semibold text-primary-1">Parents Academy</span>. Melalui metode yang seru dan menyenangkan, program ini membimbing member untuk mengembangkan <strong>Multiple Intelligences</strong> dan <strong>The 7 Essential Life Skills</strong> guna meraih keunggulan masa depan.
               </p>
-              <p className="text-neutral-3 text-base leading-relaxed">
+              <p className="text-neutral-3 text-base leading-relaxed text-justify">
                 Lembaga ini ditujukan untuk remaja dan pemuda (pelajar dan mahasiswa) yang ingin menjadikan dirinya lebih baik, berkualitas, dan berdaya bagi bangsa dan negara.
               </p>
-              <p className="text-neutral-3 text-base leading-relaxed">
-                Dikembangkan di Tangerang Selatan, Banten sejak tahun 2006, program ini telah menjadi salah satu alternatif kegiatan remaja dan pemuda masa kini yang terbukti efektif.
+              <p className="text-neutral-3 text-base md:text-lg leading-relaxed text-justify mb-8">
+                Berada di bawah naungan Yayasan Bangun Karakter Bangsa. Sebuah yayasan yang bergerak di bidang pendidikan, sosial dan kemanusiaan terutama membina generasi muda yang berkarakter sejak tahun 2011.
               </p>
             </div>
 
@@ -101,7 +101,7 @@ export const About = () => {
               </div>
               
               {/* Bottom Info Area similar to Home */}
-              <div className="p-6 bg-neutral-white border-t border-neutral-1">
+              <div className="p-6 pb-12 lg:pb-16 bg-neutral-white border-t border-neutral-1">
                 <div className="flex justify-between items-center mb-2">
                   <h3 className="text-neutral-1 font-bold text-lg">Dokumentasi Kegiatan</h3>
                   {/* Dot Indicators */}
