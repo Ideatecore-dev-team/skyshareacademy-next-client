@@ -10,10 +10,10 @@ export default function Hero() {
   const router = useRouter();
   
   return (
-    <section className="bg-hero-bg bg-cover bg-center min-h-screen flex items-center pt-16 lg:pt-20 relative">
+    <section className="bg-hero-bg bg-cover bg-center min-h-screen flex items-center pt-16 lg:pt-20 relative overflow-hidden">
       <Container className="py-20 lg:py-32">
-        <Reveal staggerChildren={0.2} delay={0.1} y={20}>
-          <div className="max-w-3xl">
+        <Reveal width="100%" staggerChildren={0.2} delay={0.1} y={20}>
+          <div className="max-w-3xl w-full overflow-hidden">
 
             {/* Badge */}
             <RevealItem>
@@ -25,9 +25,9 @@ export default function Hero() {
 
             {/* H1 */}
             <RevealItem>
-              <h1 className="text-neutral-white font-bold text-[2rem] md:text-5xl lg:text-[3.5rem] leading-tight mb-6">
+              <h1 className="text-neutral-white font-bold text-2xl sm:text-3xl md:text-5xl lg:text-[3.5rem] leading-tight mb-6">
                 Berkembang Seorang Diri Itu{" "}
-                <span className="text-primary-1">Melelahkan,</span>{" "}
+                <span className="text-primary-1 block sm:inline">Melelahkan,</span>{" "}
                 <br className="hidden md:block" />
                 Mari Berkembang{" "}
                 <span className="text-primary-2">Bersama.</span>

@@ -31,9 +31,9 @@ export default async function Home() {
       <AboutSection />
       <OurProgramSection />
       <BenefitSection />
-      <Testimoni />
-      <HomeArticle initialArticles={latestArticles} />
       <Partner />
+      <HomeArticle initialArticles={latestArticles} />
+      <Testimoni />
     </div>
   );
 }

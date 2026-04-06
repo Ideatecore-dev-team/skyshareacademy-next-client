@@ -3,6 +3,7 @@ import React from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
 import "swiper/css";
@@ -77,11 +78,11 @@ function TestimonialCard({ t }: { t: (typeof testimonials)[0] }) {
 export default function Testimoni() {
   return (
     <section id="testimoni" className="bg-orange-bg bg-cover bg-center py-20 lg:py-32 relative">
-      <div className="absolute inset-0 bg-neutral-white/90" />
+      <div className="absolute inset-0 bg-neutral-white/90 backdrop-blur-sm" />
       <Container className="relative z-10">
 
         {/* Header */}
-        <Reveal width="100%" className="text-center mb-12" delay={0.1}>
+        <Reveal width="100%" className="text-center mb-16" delay={0.1}>
           <div className="inline-flex items-center gap-2 bg-primary-4/60 text-primary-1 text-xs font-semibold px-4 py-2 rounded-full mb-4">
             <svg className="size-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
@@ -96,9 +97,9 @@ export default function Testimoni() {
           </p>
         </Reveal>
 
-        {/* Desktop Grid with Staggered Reveal */}
-        <Reveal width="100%" staggerChildren={0.2} delay={0.3}>
-          <div className="hidden lg:grid grid-cols-3 gap-6">
+        {/* Desktop Grid */}
+        <Reveal width="100%" staggerChildren={0.2} delay={0.2}>
+          <div className="hidden lg:grid grid-cols-3 gap-8">
             {testimonials.map((t, i) => (
               <RevealItem key={i} className="h-full">
                 <TestimonialCard t={t} />
@@ -107,35 +108,44 @@ export default function Testimoni() {
           </div>
         </Reveal>
 
-        {/* Mobile / Tablet Swiper Reveal */}
-        <Reveal width="100%" className="lg:hidden pb-10" delay={0.3}>
-          <div className="pb-10">
-            <Swiper
-              modules={[Autoplay, Pagination]}
-              autoplay={{ delay: 3500, disableOnInteraction: false }}
-              pagination={{ clickable: true }}
-              loop={true}
-              breakpoints={{
-                320: { slidesPerView: 1, spaceBetween: 16 },
-                640: { slidesPerView: 2, spaceBetween: 20 },
-              }}
-              className="testimonial-swiper"
-            >
-              {testimonials.map((t, i) => (
-                <SwiperSlide key={i} className="pb-2 h-auto">
-                  <TestimonialCard t={t} />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </div>
-        </Reveal>
+        {/* Mobile / Tablet Swiper */}
+        <div className="lg:hidden">
+          <Swiper
+            modules={[Autoplay, Pagination]}
+            autoplay={{ delay: 3500, disableOnInteraction: false }}
+            pagination={{ clickable: true }}
+            loop={true}
+            breakpoints={{
+              320: { slidesPerView: 1, spaceBetween: 16 },
+              640: { slidesPerView: 2, spaceBetween: 24 },
+            }}
+            className="testimonial-swiper pb-12"
+          >
+            {testimonials.map((t, i) => (
+              <SwiperSlide key={i} className="h-auto">
+                <TestimonialCard t={t} />
+              </SwiperSlide>
+            ))}
+          </Swiper>
+        </div>
 
-        <Reveal width="100%" className="text-center mt-6" delay={0.6}>
-          <p className="text-neutral-3 text-sm">
-            Bergabunglah bersama{" "}
-            <span className="text-neutral-1 font-semibold">3000+ alumni</span>{" "}
-            yang telah merasakan manfaatnya.
-          </p>
+        {/* CTA Button */}
+        <Reveal width="100%" className="text-center mt-12 md:mt-16" delay={0.4}>
+          <div className="flex flex-col items-center gap-6">
+            <Link 
+              href="/aboutus"
+              className="inline-flex items-center gap-3 bg-primary-1 text-neutral-white font-black text-sm md:text-base px-8 py-4 rounded-2xl border-2 border-neutral-1 shadow-[6px_6px_0px_0px_#001125] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0px_0px_#001125] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none transition-all"
+            >
+              Kenali Kami Lebih Dekat
+              <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+              </svg>
+            </Link>
+            
+            <p className="text-neutral-3 text-xs md:text-sm font-medium">
+              Bekerja & Berkontribusi untuk Bangsa Sejak <span className="text-neutral-1 font-bold">2006</span>
+            </p>
+          </div>
         </Reveal>
       </Container>
     </section>
