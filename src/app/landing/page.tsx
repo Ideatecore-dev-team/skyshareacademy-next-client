@@ -168,7 +168,7 @@ const testimonials = [
   {
     name: "Nailah Farah Fadhilah",
     role: "Member Group New Orbit · Talents Academy",
-    avatar: "/images/mascot-icons/Char-1.png",
+    avatar: "/images/mascot-icons/Char-1.webp",
     quote:
       "Aku sangat senang, seru banget bisa kenal sama kakak-kakak di Skyshare Academy dan dapet mentor yang alhamdulillah cocok dan bisa main bareng teman-teman sefrekuensi, nambah ilmu, dan buat aku tetap menjaga apa yang harus dijaga.",
     rating: 5,
@@ -176,7 +176,7 @@ const testimonials = [
   {
     name: "Bunda Annisa Rahmawati",
     role: "Orang Tua Ananda Mecca · Parents Academy",
-    avatar: "/images/mascot-icons/Char-2.png",
+    avatar: "/images/mascot-icons/Char-2.webp",
     quote:
       "Percaya banget sama Skyshare Academy. Anak saya berubah jauh — lebih mandiri, lebih hormat, dan punya tujuan yang jelas. Investasi terbaik yang pernah kami buat untuk keluarga.",
     rating: 5,
@@ -184,7 +184,7 @@ const testimonials = [
   {
     name: "Muhammad Naufal Laksita",
     role: "Member Group Legacy · Talents Academy",
-    avatar: "/images/mascot-icons/Char-2.png",
+    avatar: "/images/mascot-icons/Char-2.webp",
     quote:
       "Setelah ikut Skyshare Academy, saya merasa punya teman yang satu frekuensi. Mereka bukan cuma partner berbagi cerita tapi juga penjaga keimanan dan kesadaran saya sebagai manusia.",
     rating: 5,

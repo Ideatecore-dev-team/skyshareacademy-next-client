@@ -23,7 +23,7 @@ export default function ParentsCta({ parents }: ParentsCtaProps) {
           <div className="flex flex-col items-start gap-6 mb-8">
             <div className="bg-neutral-white/10 backdrop-blur-md p-4 rounded-2xl border border-neutral-white/10 shadow-2xl card-3d border-b-4">
               <Image 
-                src="/images/Parents-logo.png" 
+                src="/images/Parents-logo.webp" 
                 alt="Parents Academy Logo" 
                 width={120} 
                 height={120} 

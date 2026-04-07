@@ -7,17 +7,17 @@ const benefits = [
   {
     title: "Supportive Community",
     description: "Bergabung dengan jaringan orang tua yang memiliki visi sama dalam mendidik anak dengan nilai-nilai karakter yang kuat.",
-    icon: "/images/mascot-icons/circle.png",
+    icon: "/images/mascot-icons/circle.webp",
   },
   {
     title: "Expert Insights",
     description: "Akses eksklusif ke materi parenting, seminar, dan workshop dari para pakar pengembangan karakter dan psikologi remaja.",
-    icon: "/images/mascot-icons/circle.png",
+    icon: "/images/mascot-icons/circle.webp",
   },
   {
     title: "Aligned Growth",
     description: "Memastikan pertumbuhan anak di lembaga selaras dengan pola asuh di rumah untuk hasil pengembangan potensi yang optimal.",
-    icon: "/images/mascot-icons/circle.png",
+    icon: "/images/mascot-icons/circle.webp",
   },
 ];
 
@@ -31,7 +31,7 @@ export default function BenefitParents() {
         <div className="text-center mb-20">
           <div className="inline-flex items-center gap-3 mb-6">
             <Image 
-              src="/images/mascot-icons/Vector1.png" 
+              src="/images/mascot-icons/Vector1.webp" 
               alt="stars" 
               width={48} 
               height={48} 

@@ -35,7 +35,7 @@ function Carousel() {
                 <div className="rounded-full w-16 h-16 -mt-9 ml-5">
                   <Image
                     className="w-16 h-16 border-2 border-black rounded-full"
-                    src="/images/mascot-icons/Char-1.png"
+                    src="/images/mascot-icons/Char-1.webp"
                     alt="Testimonial User"
                     width={64}
                     height={64}
@@ -62,7 +62,7 @@ function Carousel() {
                 <div className="rounded-full w-16 h-16 -mt-9 ml-5">
                   <Image
                     className="w-16 h-16 border-2 border-black rounded-full"
-                    src="/images/mascot-icons/Char-3.png"
+                    src="/images/mascot-icons/Char-3.webp"
                     alt="Testimonial User"
                     width={64}
                     height={64}
@@ -86,7 +86,7 @@ function Carousel() {
                 <div className="rounded-full w-16 h-16 -mt-9 ml-5">
                   <Image
                     className="w-16 h-16 border-2 border-black rounded-full"
-                    src="/images/mascot-icons/Char-2.png"
+                    src="/images/mascot-icons/Char-2.webp"
                     alt="Testimonial User"
                     width={64}
                     height={64}

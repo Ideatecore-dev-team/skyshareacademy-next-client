@@ -13,7 +13,7 @@ const testimonials = [
   {
     name: "Bunda Annisa Rahmawati",
     role: "Istri Dubes Venezuela · Orang tua Ananda Mecca",
-    avatar: "/images/mascot-icons/Char-2.png",
+    avatar: "/images/mascot-icons/Char-2.webp",
     quote:
       "Percaya banget deh pokoknya sama Skyshare Academy. Percaya diri anak kami jadi bertambah didukung dengan lingkungan pertemanannya yang sholih membuat kami tenang. Orang tuanya juga kompak mendukung untuk perkembangan kebaikan anaknya.",
     rating: 5,
@@ -21,7 +21,7 @@ const testimonials = [
   {
     name: "dr. Faturrachman",
     role: "Fakultas Kedokteran Univ. Airlangga",
-    avatar: "/images/mascot-icons/Char-1.png",
+    avatar: "/images/mascot-icons/Char-1.webp",
     quote:
       "Selalu dapat banyak pelajaran dan keseruan selama ikut Skyshare Academy. Gak hanya cuma mengaji aja, tapi juga kita bisa sharing dan saling bertukar pendapat serta refreshing bareng. Pokoknya seru!",
     rating: 5,
@@ -29,7 +29,7 @@ const testimonials = [
   {
     name: "Umar Langit",
     role: "Fakultas Seni Rupa DKV UPI Bandung",
-    avatar: "/images/mascot-icons/Char-1.png",
+    avatar: "/images/mascot-icons/Char-1.webp",
     quote:
       "Sampe akhirnya join Skyshare Academy, mulai sadar tuh ternyata gambarku bisa seluas ini jangkauannya... Kukira skill yang kumiliki ini hanya bisa dinikmati diriku sendiri. Setelah join, aku sadar kalau setiap potensi kita itu layak bersinar terang!",
     rating: 5,

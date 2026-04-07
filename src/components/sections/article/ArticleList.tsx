@@ -95,7 +95,7 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
         {filteredArticles.length === 0 && (
           <Reveal width="100%" delay={0.2}>
             <div className="flex flex-col items-center text-center py-20 bg-neutral-white rounded-2xl border border-dashed border-neutral-5">
-              <Image src="/images/mascot-icons/mascot-404.png" alt="Not Found" width={240} height={240} className="mb-6 opacity-80" />
+              <Image src="/images/mascot-icons/mascot-404.webp" alt="Not Found" width={240} height={240} className="mb-6 opacity-80" />
               <h3 className="text-neutral-1 font-bold text-xl mb-2">Artikel Tidak Ditemukan</h3>
               <p className="text-neutral-3 text-sm max-w-sm">Coba gunakan kata kunci lain atau hapus filter untuk melihat semua artikel kami.</p>
             </div>

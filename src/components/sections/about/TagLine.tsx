@@ -30,7 +30,7 @@ export default function TagLine() {
         >
           <div className="absolute inset-0 bg-neutral-white/20 blur-3xl rounded-full scale-150 group-hover:bg-neutral-white/40 transition-colors duration-1000" />
           <Image
-            src="/images/logo SkyshareAcademy.png"
+            src="/images/logo SkyshareAcademy.webp"
             alt="Skyshare Academy"
             width={240}
             height={240}

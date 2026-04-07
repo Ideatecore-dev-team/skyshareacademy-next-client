@@ -12,7 +12,7 @@ function TestimoniCarousel() {
     <Container className="flex items-start lg:items-end justify-end relative lg:pb-4 w-full">
       <div className="h-[420px] xs:h-[310px] w-full flex items-start lg:items-end justify-end relative">
         <Image 
-        src="/images/hero-vector-1.png" 
+        src="/images/hero-vector-1.webp" 
         alt="" 
         width={200} 
         height={200} 
@@ -42,7 +42,7 @@ function TestimoniCarousel() {
           <div className="w-[294px] h-[360px] border border-[#001125] shadow-[0px_1px_6px_0px_rgba(0,0,0,0.3)] xs:w-[225px] xs:h-[280px] flex flex-col items-start pb-6 pt-8 lg:pt-11 px-4 lg:px-6 gap-4 relative bg-white rounded-2xl">
             <div className="main-card-content flex flex-col items-start self-stretch ">
               <Image 
-                src="/images/mascot-icons/Char-1.png" 
+                src="/images/mascot-icons/Char-1.webp" 
                 alt="" 
                 width={56} 
                 height={56} 
@@ -69,7 +69,7 @@ function TestimoniCarousel() {
           <div className="w-[294px] h-[360px] border border-[#001125] shadow-[0px_1px_6px_0px_rgba(0,0,0,0.3)] xs:w-[225px] xs:h-[280px] flex flex-col items-start pb-6 pt-8 lg:pt-11 px-4 lg:px-6 gap-4 relative bg-white rounded-2xl">
             <div className="main-card-content flex flex-col items-start self-stretch ">
               <Image 
-                src="/images/mascot-icons/Char-2.png" 
+                src="/images/mascot-icons/Char-2.webp" 
                 alt="" 
                 width={56} 
                 height={56} 
@@ -93,7 +93,7 @@ function TestimoniCarousel() {
           <div className="w-[294px] h-[360px] border border-[#001125] shadow-[0px_1px_6px_0px_rgba(0,0,0,0.3)] xs:w-[225px] xs:h-[280px] flex flex-col items-start pb-6 pt-8 lg:pt-11 px-4 lg:px-6 gap-4 relative bg-white rounded-2xl">
             <div className="main-card-content flex flex-col items-start self-stretch ">
               <Image 
-                src="/images/mascot-icons/Char-2.png" 
+                src="/images/mascot-icons/Char-2.webp" 
                 alt="" 
                 width={56} 
                 height={56} 
@@ -117,7 +117,7 @@ function TestimoniCarousel() {
         </SwiperSlide>
       </Swiper>
       <Image 
-        src="/images/hero-vector-2.png" 
+        src="/images/hero-vector-2.webp" 
         alt="" 
         width={200} 
         height={200} 

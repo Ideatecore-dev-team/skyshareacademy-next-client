@@ -12,7 +12,7 @@ function ParentsActivitiesHero() {
             <div className="flex flex-col items-center">
               <Image
                 className="w-[218px] h-[165.442px] xs:w-[109px] xs:h-[82.721px] -mt-24 lg:-mt-44"
-                src="/images/Parents-logo.png"
+                src="/images/Parents-logo.webp"
                 alt="logo"
                 width={218}
                 height={165}
@@ -22,7 +22,7 @@ function ParentsActivitiesHero() {
                 Parents Activites
               </h1>
               <div className="flex items-center mt-5 justify-center gap-2">
-                <Image className="size-4 lg:size-6" src="/images/mascot-icons/Vector.png" alt="tas" width={24} height={24} />
+                <Image className="size-4 lg:size-6" src="/images/mascot-icons/Vector.webp" alt="tas" width={24} height={24} />
                 <p className="paragraph text-neutral-2">
                   Ada kegiatan apa aja sih di Parents Academy?
                 </p>

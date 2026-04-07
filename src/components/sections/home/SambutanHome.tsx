@@ -27,7 +27,7 @@ const ReligiousUnderstandingSection = () => {
 
                     {/* Tanda tangan */}
                     <div className="mb-6">
-                        <Image src="/signature.png" alt="signature" className="w-32 mb-2" width={128} height={64} style={{ height: "auto" }} />
+                        <Image src="/signature.webp" alt="signature" className="w-32 mb-2" width={128} height={64} style={{ height: "auto" }} />
                         <p className="font-semibold text-neutral-1">
                             Prof Bahlil
                         </p>

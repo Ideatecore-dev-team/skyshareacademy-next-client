@@ -25,7 +25,7 @@ function Footer() {
           <div>
             <Link href="/" className="inline-block mb-5">
               <Image
-                src="/images/logo placeholder.png"
+                src="/images/logo placeholder.webp"
                 alt="Skyshare Academy"
                 width={140}
                 height={44}

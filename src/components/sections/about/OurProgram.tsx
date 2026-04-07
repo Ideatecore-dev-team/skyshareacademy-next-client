@@ -7,7 +7,7 @@ import Container from "@/components/ui/Container";
 const programs = [
   {
     id: "talent",
-    logo: "/images/Talent-logo.png",
+    logo: "/images/Talent-logo.webp",
     title: "Talents Academy",
     description:
       "Ditujukan untuk pengembangan potensi dan karakter member, didasarkan pada pendekatan teman sebaya.",
@@ -21,7 +21,7 @@ const programs = [
   },
   {
     id: "mentor",
-    logo: "/images/Mentor-logo.png",
+    logo: "/images/Mentor-logo.webp",
     title: "Mentor Academy",
     description:
       "Ditujukan untuk mengupgrade pembimbing agar selaras dengan generasi Z, Alpha, & Beta.",
@@ -35,7 +35,7 @@ const programs = [
   },
   {
     id: "parents",
-    logo: "/images/Parents-logo.png",
+    logo: "/images/Parents-logo.webp",
     title: "Parents Academy",
     description:
       "Ditujukan untuk menyamakan 'frekuensi' orang tua member yang bertindak sebagai pendukung utama program (support system).",

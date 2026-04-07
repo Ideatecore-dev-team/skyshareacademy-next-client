@@ -24,7 +24,7 @@ export default function SkyshareCta({ talent }: SkyshareCtaProps) {
               <RevealItem>
                 <div className="bg-neutral-white/10 backdrop-blur-md p-4 rounded-2xl border border-neutral-white/10 shadow-2xl card-3d border-b-4">
                   <Image 
-                    src="/images/Talent-logo.png" 
+                    src="/images/Talent-logo.webp" 
                     alt="Talents Academy Logo" 
                     width={120} 
                     height={120} 
