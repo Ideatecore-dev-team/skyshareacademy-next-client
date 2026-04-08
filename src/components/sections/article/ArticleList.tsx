@@ -110,7 +110,7 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
               disabled={currentPage === 1}
               className={`flex p-2 justify-center items-center rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === 1)}`}
             >
-              <MdKeyboardArrowLeft size={20} className="flex-shrink-0" />
+              <MdKeyboardArrowLeft size={20} className="shrink-0" />
             </button>
             <div className="flex items-center gap-4">
               {Array.from({ length: totalPages }, (_, i) => (
@@ -132,13 +132,13 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
               disabled={currentPage === totalPages}
               className={`flex p-2 justify-center items-center rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === totalPages)}`}
             >
-              <MdKeyboardArrowRight size={20} className="flex-shrink-0" />
+              <MdKeyboardArrowRight size={20} className="shrink-0" />
             </button>
           </div>
         )}
  
         {/* Grid with Layout Animation */}
-        <div className="min-h-[400px] lg:min-h-[600px]">
+        <div className="min-h-100 lg:min-h-150">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <AnimatePresence mode="popLayout">
               {displayedArticles.map((article, i) => (
@@ -175,7 +175,7 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
  
                   {/* Content */}
                   <div className="p-6 flex flex-col flex-1">
-                    <h3 className="text-neutral-1 font-bold text-lg mb-3 line-clamp-2 min-h-[3.5rem] group-hover:text-primary-1 transition-colors">
+                    <h3 className="text-neutral-1 font-bold text-lg mb-3 line-clamp-2 min-h-14 group-hover:text-primary-1 transition-colors">
                       {article.title}
                     </h3>
                     <p className="text-neutral-3 text-sm leading-relaxed mb-6 flex-1 line-clamp-3">
@@ -210,12 +210,12 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
                 disabled={currentPage === 1}
                 className={`flex p-2 px-5 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === 1)}`}
               >
-                <MdKeyboardArrowLeft size={20} className="flex-shrink-0" />
+                <MdKeyboardArrowLeft size={20} className="shrink-0" />
                 <span className="text-[14px] font-lato font-bold">Sebelumnya</span>
               </button>
  
               {/* Page Numbers */}
-              <div className="flex items-center gap-[24px]">
+              <div className="flex items-center gap-6">
                 {Array.from({ length: totalPages }, (_, i) => (
                   <p
                     key={i}
@@ -238,7 +238,7 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
                 className={`flex p-2 px-5 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === totalPages)}`}
               >
                 <span className="text-[14px] font-lato font-bold">Selanjutnya</span>
-                <MdKeyboardArrowRight size={20} className="flex-shrink-0" />
+                <MdKeyboardArrowRight size={20} className="shrink-0" />
               </button>
             </div>
           </Reveal>

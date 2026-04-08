@@ -47,7 +47,7 @@ function Navbar() {
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-500 pointer-events-none lg:pt-6"
     >
       <div
-        className={`mx-auto transition-all duration-500 pointer-events-auto lg:w-[95%] lg:max-w-[1224px] lg:rounded-2xl border-2 border-neutral-1 lg:shadow-[8px_8px_0px_0px_rgba(0,17,37,1)] ${
+        className={`mx-auto transition-all duration-500 pointer-events-auto lg:w-[95%] lg:max-w-306 lg:rounded-2xl border-2 border-neutral-1 lg:shadow-[8px_8px_0px_0px_rgba(0,17,37,1)] ${
           scrolled
             ? "bg-neutral-white/95 backdrop-blur-lg shadow-xl"
             : "bg-neutral-white/90 backdrop-blur-md"
@@ -56,7 +56,7 @@ function Navbar() {
         <Container className="flex items-center justify-between h-16 lg:h-20">
 
           {/* ── Logo ── */}
-          <Link href="/" className="flex items-center gap-3 flex-shrink-0">
+          <Link href="/" className="flex items-center gap-3 shrink-0">
             <Image
               src="/images/logo placeholder.webp"
               alt="Skyshare Academy"
@@ -64,7 +64,7 @@ function Navbar() {
               height={44}
               priority
               style={{ objectFit: "contain", height: "auto" }}
-              className="w-[120px] lg:w-[140px]"
+              className="w-120 lg:w-35"
               sizes="(max-width: 1024px) 120px, 140px"
             />
           </Link>
@@ -93,14 +93,14 @@ function Navbar() {
                 </svg>
               </button>
               <div className="absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200">
-                <div className="bg-neutral-white border border-neutral-1 rounded-2xl shadow-xl p-2 min-w-[200px] border-b-4">
+                <div className="bg-neutral-white border border-neutral-1 rounded-2xl shadow-xl p-2 min-w-50 border-b-4">
                   {programs.map((p) => (
                     <Link
                       key={p.href}
                       href={p.href}
                       className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-neutral-2 hover:text-neutral-1 hover:bg-background text-sm transition-colors"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-primary-1 flex-shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-primary-1 shrink-0" />
                       {p.label}
                     </Link>
                   ))}
@@ -129,7 +129,7 @@ function Navbar() {
               id="mobile-menu-button"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
-              className={`lg:hidden p-2 rounded-xl text-neutral-2 hover:text-neutral-1 bg-neutral-white border border-neutral-1 shadow-[3px_3px_0px_0px_#001125] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all z-[60] ${isOpen ? "translate-x-[1px] translate-y-[1px] shadow-none" : ""}`}
+              className={`lg:hidden p-2 rounded-xl text-neutral-2 hover:text-neutral-1 bg-neutral-white border border-neutral-1 shadow-[3px_3px_0px_0px_#001125] active:translate-x-px active:translate-y-px active:shadow-none transition-all z-60 ${isOpen ? "translate-x-px translate-y-px shadow-none" : ""}`}
             >
               {isOpen ? (
                 <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -155,7 +155,7 @@ function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-neutral-1/40 backdrop-blur-sm z-[55] lg:hidden pointer-events-auto"
+              className="fixed inset-0 bg-neutral-1/40 backdrop-blur-sm z-55 lg:hidden pointer-events-auto"
             />
             
             {/* Menu Panel */}
@@ -164,7 +164,7 @@ function Navbar() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -20, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed top-0 left-0 right-0 bg-neutral-white z-[56] lg:hidden pt-20 pb-10 px-6 shadow-2xl border-b-[3px] border-neutral-1 rounded-b-[2rem] pointer-events-auto"
+              className="fixed top-0 left-0 right-0 bg-neutral-white z-56 lg:hidden pt-20 pb-10 px-6 shadow-2xl border-b-[3px] border-neutral-1 rounded-b-4xl pointer-events-auto"
             >
               <nav className="flex flex-col gap-2">
 
@@ -228,7 +228,7 @@ function Navbar() {
                 <div className="mt-6 pt-6 border-t border-neutral-5">
                   <Link
                     href="/contactus"
-                    className="w-full flex justify-center bg-primary-1 text-neutral-white font-bold text-lg px-8 py-4 rounded-xl shadow-[4px_4px_0px_0px_#001125] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+                    className="w-full flex justify-center bg-primary-1 text-neutral-white font-bold text-lg px-8 py-4 rounded-xl shadow-[4px_4px_0px_0px_#001125] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all"
                   >
                     Hubungi Kami
                   </Link>

@@ -30,7 +30,7 @@ function Footer() {
                 width={140}
                 height={44}
                 style={{ objectFit: "contain", height: "auto" }}
-                className="w-[120px]"
+                className="w-120"
               />
             </Link>
             <p className="text-neutral-4 text-sm leading-relaxed mb-6 max-w-xs">
@@ -39,20 +39,20 @@ function Footer() {
 
             <div className="flex flex-col gap-3">
               <a href="tel:+628954139286" className="flex items-center gap-3 text-neutral-4 hover:text-neutral-white text-sm transition-colors group">
-                <svg className="size-4 text-primary-1 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg className="size-4 text-primary-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.09 6.09l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
                 </svg>
                 (+62) 8954-1392-8653
               </a>
               <a href="mailto:msimbusiness@org.com" className="flex items-center gap-3 text-neutral-4 hover:text-neutral-white text-sm transition-colors group">
-                <svg className="size-4 text-primary-1 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg className="size-4 text-primary-1 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
                   <polyline points="22,6 12,13 2,6"/>
                 </svg>
                 msimbusiness@org.com
               </a>
               <div className="flex items-start gap-3 text-neutral-4 text-sm">
-                <svg className="size-4 text-primary-1 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg className="size-4 text-primary-1 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                   <circle cx="12" cy="10" r="3"/>
                 </svg>
@@ -74,7 +74,7 @@ function Footer() {
                     href={link.href}
                     className="flex items-center gap-2 text-neutral-4 hover:text-neutral-white text-sm transition-colors group"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary-1/50 group-hover:bg-primary-1 transition-colors flex-shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary-1/50 group-hover:bg-primary-1 transition-colors shrink-0" />
                     {link.label}
                   </Link>
                 </li>
