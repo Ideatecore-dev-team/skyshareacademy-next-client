@@ -73,6 +73,15 @@ function Navbar() {
           <ul className="hidden lg:flex items-center gap-8">
 
 
+            <li>
+              <Link
+                href="/aboutus"
+                className={`text-sm font-medium transition-colors ${pathname === "/aboutus" ? "text-primary-1 font-semibold" : "text-neutral-2 hover:text-neutral-1"}`}
+              >
+                Tentang Kami
+              </Link>
+            </li>
+
             {/* Program Dropdown */}
             <li className="relative group">
               <button
@@ -97,15 +106,6 @@ function Navbar() {
                   ))}
                 </div>
               </div>
-            </li>
-
-            <li>
-              <Link
-                href="/aboutus"
-                className={`text-sm font-medium transition-colors ${pathname === "/aboutus" ? "text-primary-1 font-semibold" : "text-neutral-2 hover:text-neutral-1"}`}
-              >
-                Tentang Kami
-              </Link>
             </li>
             <li>
               <Link
@@ -169,6 +169,14 @@ function Navbar() {
               <nav className="flex flex-col gap-2">
 
 
+                <Link 
+                  href="/aboutus" 
+                  className={`flex items-center justify-between p-4 rounded-xl font-bold text-lg transition-all ${pathname === "/aboutus" ? "bg-primary-4 text-primary-1 border-2 border-primary-1" : "text-neutral-2 hover:bg-background"}`}
+                >
+                  Tentang Kami
+                  {pathname === "/aboutus" && <span className="w-2 h-2 rounded-full bg-primary-1" />}
+                </Link>
+
                 {/* Mobile Program Accordion */}
                 <div className="flex flex-col">
                   <button
@@ -208,14 +216,6 @@ function Navbar() {
                     )}
                   </AnimatePresence>
                 </div>
-
-                <Link 
-                  href="/aboutus" 
-                  className={`flex items-center justify-between p-4 rounded-xl font-bold text-lg transition-all ${pathname === "/aboutus" ? "bg-primary-4 text-primary-1 border-2 border-primary-1" : "text-neutral-2 hover:bg-background"}`}
-                >
-                  Tentang Kami
-                  {pathname === "/aboutus" && <span className="w-2 h-2 rounded-full bg-primary-1" />}
-                </Link>
                 
                 <Link 
                   href="/article" 

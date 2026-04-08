@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MdArrowDropDown } from "react-icons/md";
 import Container from "@/components/ui/Container";
 import { Reveal, RevealItem } from "@/components/ui/Reveal";
+import { image } from "framer-motion/client";
 
 const orgData = [
   // Executive Board
@@ -17,9 +18,9 @@ const orgData = [
 
   // Central Leaders
   { id: 8, category: "Central Leaders", name: "A. Malik, SEI., MBA., C.IP.", role: "CEO", image: "/images/id-card/KaMalique.webp" },
-  { id: 9, category: "Central Leaders", name: "dr. Andika Indra.P", role: "Vice CEO" },
+  { id: 9, category: "Central Leaders", name: "dr. Andika Indra.P", role: "Vice CEO", image: "/images/id-card/dr. Andika Indra Purwantoro_Sumut.webp" },
   { id: 10, category: "Central Leaders", name: "Saniyyah M., S.I.Kom.", role: "Secretary", image: "/images/id-card/saniyyah.webp" },
-  { id: 11, category: "Central Leaders", name: "Ika Aprilia, SEI.", role: "Treasurer" },
+  { id: 11, category: "Central Leaders", name: "Ika Aprilia, SEI.", role: "Treasurer", image: "/images/id-card/Ika Aprilia.webp" },
   { id: 12, category: "Central Leaders", name: "Habiburrahman, Lc., Al Hafidz", role: "Leader SkyStars" },
   { id: 13, category: "Central Leaders", name: "Syahidan Arief", role: "Leader SkyGen", image: "/images/id-card/Syahidan arief.webp" },
   { id: 14, category: "Central Leaders", name: "Apt. Sri Wahyuni", role: "Leader SkyWave", image: "/images/id-card/Nuni.webp" },
@@ -27,15 +28,15 @@ const orgData = [
 
   // SkyGen Team
   { id: 16, category: "SkyGen Team", name: "Syahidan Arief", role: "Leader SkyGen", image: "/images/id-card/Syahidan arief.webp" },
-  { id: 17, category: "SkyGen Team", name: "Anna Amania Khusnayaini, S.TP, M.Si", role: "Crew" },
-  { id: 18, category: "SkyGen Team", name: "Ahmad Fadhil, S.Si.", role: "Crew" },
+  { id: 17, category: "SkyGen Team", name: "Anna Amania Khusnayaini, S.TP, M.Si", role: "Crew", image: "/images/id-card/Anna Amania Khusnayaini.webp" },
+  { id: 18, category: "SkyGen Team", name: "Ahmad Fadhil, S.Si.", role: "Crew", image: "/images/id-card/Ahmad Fadhil.webp" },
   { id: 19, category: "SkyGen Team", name: "dr. Nakhwah Hunaifi", role: "Crew" },
 
   // SkyWave Team
   { id: 20, category: "SkyWave Team", name: "Apt. Sri Wahyuni", role: "Leader SkyWave", image: "/images/id-card/Nuni.webp" },
   { id: 21, category: "SkyWave Team", name: "Masyuni Hutasahut, M.S.Kom.", role: "Crew" },
-  { id: 22, category: "SkyWave Team", name: "Rita Septiani, M.Pd.", role: "Crew" },
-  { id: 23, category: "SkyWave Team", name: "M. Farhan Ramadhan, S.Kom.", role: "Crew" },
+  { id: 22, category: "SkyWave Team", name: "Rita Septiani, M.Pd.", role: "Crew", image: "/images/id-card/Rita.webp" },
+  { id: 23, category: "SkyWave Team", name: "M. Farhan Ramadhan, S.Kom.", role: "Crew", image: "/images/id-card/Farhan Ramadhan.webp" },
   { id: 24, category: "SkyWave Team", name: "Fathi Ahmad", role: "Crew", image: "/images/id-card/fathi ahmad.webp" },
   { id: 25, category: "SkyWave Team", name: "Umar", role: "Crew" },
   { id: 26, category: "SkyWave Team", name: "Maulana", role: "Crew", image: "/images/id-card/Maulana.webp" },
@@ -44,7 +45,7 @@ const orgData = [
   { id: 27, category: "SkyStars Team", name: "Habiburrahman, Lc., Al Hafidz", role: "Leader SkyStars" },
   { id: 28, category: "SkyStars Team", name: "Yusuf Al Hafidz", role: "Crew" },
   { id: 29, category: "SkyStars Team", name: "Iklil Al Hafidz", role: "Crew" },
-  { id: 30, category: "SkyStars Team", name: "Etika Fitriasih, SE.", role: "Crew" },
+  { id: 30, category: "SkyStars Team", name: "Etika Fitriasih, SE.", role: "Crew", image: "/images/id-card/Etika Fitriasih.webp" },
 ];
 
 const categories = ["Executive Board", "Central Leaders", "SkyGen Team", "SkyWave Team", "SkyStars Team"];

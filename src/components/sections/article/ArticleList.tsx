@@ -102,6 +102,41 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
           </Reveal>
         )}
 
+        {/* Pagination Mobile Top */}
+        {totalPages > 1 && (
+          <div className="flex lg:hidden justify-between items-center mb-8 px-2">
+            <button
+              onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
+              disabled={currentPage === 1}
+              className={`flex p-2 justify-center items-center rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === 1)}`}
+            >
+              <MdKeyboardArrowLeft size={20} className="flex-shrink-0" />
+            </button>
+            <div className="flex items-center gap-4">
+              {Array.from({ length: totalPages }, (_, i) => (
+                <p
+                  key={i}
+                  onClick={() => handlePageChange(i + 1)}
+                  className={`text-sm font-lato cursor-pointer transition-all duration-200 
+                              ${currentPage === i + 1 
+                                ? "text-primary-1 font-bold scale-110" 
+                                : "text-neutral-3"
+                              } hover:text-primary-1`}
+                >
+                  {i + 1}
+                </p>
+              ))}
+            </div>
+            <button
+              onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
+              disabled={currentPage === totalPages}
+              className={`flex p-2 justify-center items-center rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === totalPages)}`}
+            >
+              <MdKeyboardArrowRight size={20} className="flex-shrink-0" />
+            </button>
+          </div>
+        )}
+ 
         {/* Grid with Layout Animation */}
         <div className="min-h-[400px] lg:min-h-[600px]">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -137,7 +172,7 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
                       </span>
                     </div>
                   </div>
-
+ 
                   {/* Content */}
                   <div className="p-6 flex flex-col flex-1">
                     <h3 className="text-neutral-1 font-bold text-lg mb-3 line-clamp-2 min-h-[3.5rem] group-hover:text-primary-1 transition-colors">
@@ -164,23 +199,23 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
           </AnimatePresence>
         </div>
       </div>
-
-        {/* Pagination Controls */}
+ 
+        {/* Pagination Desktop Bottom */}
         {totalPages > 1 && (
-          <Reveal width="100%" className="mt-16 border-t border-neutral-5 pt-10" delay={0.2}>
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-6">
+          <Reveal width="100%" className="mt-16 border-t border-neutral-5 pt-10 hidden lg:block" delay={0.2}>
+            <div className="flex justify-between items-center">
               {/* Previous Button */}
               <button
                 onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
                 className={`flex p-2 px-5 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === 1)}`}
               >
-                <MdKeyboardArrowLeft size={24} className="flex-shrink-0" />
-                <span className="hidden sm:inline font-bold">Sebelumnya</span>
+                <MdKeyboardArrowLeft size={20} className="flex-shrink-0" />
+                <span className="text-[14px] font-lato font-bold">Sebelumnya</span>
               </button>
-
+ 
               {/* Page Numbers */}
-              <div className="flex items-center gap-6">
+              <div className="flex items-center gap-[24px]">
                 {Array.from({ length: totalPages }, (_, i) => (
                   <p
                     key={i}
@@ -195,15 +230,15 @@ export default function ArticleList({ searchTerm, articles, sortOrder, selectedC
                   </p>
                 ))}
               </div>
-
+ 
               {/* Next Button */}
               <button
                 onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage === totalPages}
                 className={`flex p-2 px-5 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === totalPages)}`}
               >
-                <span className="hidden sm:inline font-bold">Selanjutnya</span>
-                <MdKeyboardArrowRight size={24} className="flex-shrink-0" />
+                <span className="text-[14px] font-lato font-bold">Selanjutnya</span>
+                <MdKeyboardArrowRight size={20} className="flex-shrink-0" />
               </button>
             </div>
           </Reveal>
