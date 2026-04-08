@@ -82,24 +82,24 @@ export default function MentorParticipants() {
       : "bg-primary-1 text-neutral-white hover:-translate-y-1 shadow-[4px_4px_0_0_#001125] hover:shadow-[6px_6px_0_0_#001125] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none";
 
   return (
-    <section className="bg-[#b3ecff] relative overflow-hidden flex justify-center pt-[100px] lg:pt-[120px] pb-10 lg:pb-12">
+    <section className="bg-[#b3ecff] relative overflow-hidden flex justify-center pt-25 lg:pt-30 pb-10 lg:pb-12">
       <Container className="flex justify-center items-start lg:items-center mx-auto gap-2.5 relative z-10 px-4 lg:px-0">
-        <div className="flex lg:w-full w-full flex-col items-center gap-6 lg:gap-8 flex-shrink-0">
+        <div className="flex lg:w-full w-full flex-col items-center gap-6 lg:gap-8 shrink-0">
           
           {/* Header */}
-          <div className="w-full max-w-[312px] lg:max-w-[520px] flex flex-col items-center text-center gap-2 relative mx-auto">
-            <div className="flex absolute w-[312px] lg:w-[520px] justify-between items-center lg:hidden -top-12">
-              <Image src="/images/mascot-icons/pose=3.webp" alt="Mascot" width={70} height={70} className="w-[70px]" />
-              <Image src="/images/mascot-icons/pose=4.webp" alt="Mascot" width={70} height={70} className="w-[70px] scale-x-[-1]" />
+          <div className="w-full max-w-78 lg:max-w-130 flex flex-col items-center text-center gap-2 relative mx-auto">
+            <div className="flex absolute w-312 lg:w-130 justify-between items-center lg:hidden -top-12">
+              <Image src="/images/mascot-icons/pose=3.webp" alt="Mascot" width={70} height={70} className="w-17.5" />
+              <Image src="/images/mascot-icons/pose=4.webp" alt="Mascot" width={70} height={70} className="w-17.5 scale-x-[-1]" />
             </div>
 
             <h5 className="text-neutral-1 text-sm lg:text-[14px] font-lato font-bold z-10">
               MENTOR ACADEMY NUSANTARA
             </h5>
 
-            <div className="hidden lg:flex absolute w-full lg:w-[600px] justify-between items-center z-[1] top-1/2 -translate-y-1/2">
-              <Image src="/images/mascot-icons/pose=3.webp" alt="Mascot" width={100} height={100} className="w-[100px] hover:translate-x-4 transition-transform" />
-              <Image src="/images/mascot-icons/pose=4.webp" alt="Mascot" width={100} height={100} className="w-[100px] hover:-translate-x-4 transition-transform scale-x-[-1]" />
+            <div className="hidden lg:flex absolute w-full lg:w-150 justify-between items-center z-1 top-1/2 -translate-y-1/2">
+              <Image src="/images/mascot-icons/pose=3.webp" alt="Mascot" width={100} height={100} className="w-25 hover:translate-x-4 transition-transform" />
+              <Image src="/images/mascot-icons/pose=4.webp" alt="Mascot" width={100} height={100} className="w-25 hover:-translate-x-4 transition-transform scale-x-[-1]" />
             </div>
 
             <h2 className="self-stretch text-neutral-1 text-[24px] lg:text-[36px] font-lato font-black z-10 uppercase tracking-tight">
@@ -131,7 +131,7 @@ export default function MentorParticipants() {
                 disabled={currentPage === 1}
                 className={`flex p-2 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === 1)}`}
               >
-                <MdKeyboardArrowLeft size={20} className="flex-shrink-0" />
+                <MdKeyboardArrowLeft size={20} className="shrink-0" />
               </button>
               <div className="numbers flex items-center gap-3">
                 {paginationRange.map((page, i) => (
@@ -151,12 +151,12 @@ export default function MentorParticipants() {
                 disabled={currentPage === totalPages}
                 className={`flex p-2 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === totalPages)}`}
               >
-                <MdKeyboardArrowRight size={20} className="flex-shrink-0" />
+                <MdKeyboardArrowRight size={20} className="shrink-0" />
               </button>
             </div>
 
             {/* Members Grid */}
-            <div className="w-full flex flex-col items-center self-stretch min-h-[400px]">
+            <div className="w-full flex flex-col items-center self-stretch min-h-100">
               <AnimatePresence mode="wait">
                 <motion.div
                   layout
@@ -176,7 +176,7 @@ export default function MentorParticipants() {
                       className="group relative"
                     >
                       <Link href={staff.link || "#"} target="_blank" className="block relative">
-                        <div className="relative w-[210px] h-[349px] rounded-2xl overflow-hidden border-2 border-neutral-1 shadow-[6px_6px_0_0_#001125] transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-[10px_10px_0_0_#001125] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none">
+                        <div className="relative w-52.5 h-87.25 rounded-2xl overflow-hidden border-2 border-neutral-1 shadow-[6px_6px_0_0_#001125] transition-all duration-300 group-hover:-translate-y-2 group-hover:shadow-[10px_10px_0_0_#001125] active:translate-x-1 active:translate-y-1 active:shadow-none">
                           <Image
                             src={staff.image}
                             alt={staff.name}
@@ -194,13 +194,13 @@ export default function MentorParticipants() {
 
             {/* Pagination Desktop Bottom */}
             {totalPages > 1 && (
-              <div className="w-full max-w-[1146px] hidden lg:flex justify-between items-center">
+              <div className="w-full max-w-286.5 hidden lg:flex justify-between items-center">
                 <button
                   onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                   disabled={currentPage === 1}
                   className={`flex p-2 px-6 justify-center items-center gap-2 rounded-xl transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === 1)}`}
                 >
-                  <MdKeyboardArrowLeft size={24} className="flex-shrink-0" />
+                  <MdKeyboardArrowLeft size={24} className="shrink-0" />
                   <span className="text-sm font-bold">Sebelumnya</span>
                 </button>
                 
@@ -229,7 +229,7 @@ export default function MentorParticipants() {
                   className={`flex p-2 px-6 justify-center items-center gap-2 rounded-xl transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === totalPages || totalPages === 0)}`}
                 >
                   <span className="text-sm font-bold">Selanjutnya</span>
-                  <MdKeyboardArrowRight size={24} className="flex-shrink-0" />
+                  <MdKeyboardArrowRight size={24} className="shrink-0" />
                 </button>
               </div>
             )}

@@ -14,13 +14,13 @@ function TestimoniCarousel() {
 
   return (
     <Container className="flex items-start lg:items-end justify-end relative lg:pb-4 w-full">
-      <div className="h-[420px] xs:h-[310px] w-full flex items-start lg:items-end justify-end relative">
+      <div className="h-105 xs:h-77.5 w-full flex items-start lg:items-end justify-end relative">
         <Image 
         src="/images/hero-vector-1.webp" 
         alt="" 
         width={200} 
         height={200} 
-        className="left-0 bottom-0 xs:top-0 xs:h-[310px] absolute" 
+        className="left-0 bottom-0 xs:top-0 xs:h-77.5 absolute" 
         style={{ height: "auto" }} 
       />
       <Swiper
@@ -29,7 +29,7 @@ function TestimoniCarousel() {
           delay: 2500,
           disableOnInteraction: false,
         }}
-        className="w-full lg:w-[760px] overflow-visible! xs:mt-[21px] lg:pl-12"
+        className="w-full lg:w-190 overflow-visible! xs:mt-5.25 lg:pl-12"
         loop={true}
         breakpoints={{
           375: {
@@ -44,14 +44,14 @@ function TestimoniCarousel() {
       >
         {testimonials.map((t) => (
           <SwiperSlide key={t.id}>
-            <div className="w-[294px] h-[360px] border border-[#001125] shadow-[0px_1px_6px_0px_rgba(0,0,0,0.3)] xs:w-[225px] xs:h-[280px] flex flex-col items-start pb-6 pt-8 lg:pt-11 px-4 lg:px-6 gap-4 relative bg-white rounded-2xl">
+            <div className="w-73.5 h-90 border border-neutral-1 shadow-3d xs:w-56.25 xs:h-70 flex flex-col items-start pb-6 pt-8 lg:pt-11 px-4 lg:px-6 gap-4 relative bg-white rounded-2xl">
               <div className="main-card-content flex flex-col items-start self-stretch ">
                 <Image 
                   src={t.avatar} 
                   alt="" 
                   width={56} 
                   height={56} 
-                  className="size-10 lg:size-14 -mt-[75px] mb-[15px] xs:-mt-[50px] xs:mb-[8px]" 
+                  className="size-10 lg:size-14 -mt-18.75 mb-3.75 xs:-mt-12.5 xs:mb-2" 
                   style={{ height: "auto" }} 
                 />
                 <h4 className="headline-4 text-neutral-1">
@@ -74,7 +74,7 @@ function TestimoniCarousel() {
         alt="" 
         width={200} 
         height={200} 
-        className="right-0 bottom-0 xs:top-0 xs:h-[310px] absolute" 
+        className="right-0 bottom-0 xs:top-0 xs:h-77.5 absolute" 
         style={{ height: "auto" }} 
       />
       </div>
