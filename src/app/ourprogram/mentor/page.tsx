@@ -2,7 +2,7 @@ import React from "react";
 import skyshareApi from "@/lib/skyshareApi";
 import MentorCta from "@/components/sections/program/CtaMentor";
 import Mentorabout from "@/components/sections/program/AboutMentor";
-import MentorTeams from "@/components/sections/program/MentorTeams";
+import MentorParticipants from "@/components/sections/program/MentorParticipants";
 import AllActivitiesMentorAcademy from "@/components/sections/program/AllActivitiesMentor";
 import TimelineSkyshare from "@/components/sections/program/TimelineSkyshare";
 import AlurAcara from "@/components/sections/program/AlurAcara";
@@ -31,8 +31,8 @@ export default async function MentorPage() {
       <Mentorabout />
       <AlurAcara mentor={mentorData} />
       <TimelineSkyshare mentor={mentorData} />
+      <MentorParticipants />
       <AllActivitiesMentorAcademy mentor={mentorData} />
-      <MentorTeams />
     </div>
   );
 }
