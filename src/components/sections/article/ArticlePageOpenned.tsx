@@ -135,11 +135,15 @@ export default function ArticlePageOpenned({ article = {}, latestArticles = [] }
             <motion.div variants={itemVariants} className="bg-background/50 border border-neutral-1 rounded-2xl p-8 card-3d border-b-4">
               <h3 className="text-neutral-1 font-bold text-xl mb-8 flex items-center gap-3">
                 <span className="w-6 h-1 rounded-full bg-primary-1" />
-                Artikel Terbaru
+                Artikel Terkait
               </h3>
               
               <div className="space-y-6">
-                {latestArticles.slice(0, 4).filter(a => a.id !== article.id).map((a) => (
+                {(
+                  latestArticles.filter(a => a.id !== article.id && a.category_name === article.category_name).length > 0
+                  ? latestArticles.filter(a => a.id !== article.id && a.category_name === article.category_name)
+                  : latestArticles.filter(a => a.id !== article.id)
+                ).slice(0, 4).map((a) => (
                   <Link 
                     key={a.id} 
                     href={`/article/${a.id}/${createSlug(a.title || "")}`}

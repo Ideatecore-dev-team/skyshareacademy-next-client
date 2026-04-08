@@ -478,3 +478,23 @@ h1 {
   box-shadow: 2px 2px 0px 0px rgba(0, 17, 37, 0.1);
 }
 
+/* Swiper Pagination Premium Styling */
+.swiper-pagination {
+  bottom: 0px !important;
+}
+
+.swiper-pagination-bullet {
+  background: var(--color-neutral-1) !important;
+  opacity: 0.2 !important;
+  width: 8px !important;
+  height: 8px !important;
+  transition: all 0.3s ease-in-out !important;
+  margin: 0 4px !important;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 0.9 !important;
+  background: var(--color-primary-1) !important;
+  width: 24px !important;
+  border-radius: 4px !important;
+}

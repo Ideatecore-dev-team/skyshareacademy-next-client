@@ -62,8 +62,8 @@ function HomeArticle({ initialArticles = [] }: { initialArticles?: any[] }) {
     <section className="bg-background py-16 lg:py-24">
       <Container>
         {/* Header Row */}
-        <div className="flex items-center justify-between mb-12">
-          <h2 className="font-bold text-2xl md:text-3xl lg:text-4xl text-neutral-1">
+        <div className="flex flex-col md:flex-row items-center md:justify-between mb-8 lg:mb-12">
+          <h2 className="font-bold text-2xl md:text-3xl lg:text-4xl text-neutral-1 text-center md:text-left w-full md:w-auto">
             Artikel Terbaru
           </h2>
           <button
@@ -99,10 +99,10 @@ function HomeArticle({ initialArticles = [] }: { initialArticles?: any[] }) {
                 centeredSlides={true}
                 pagination={{ clickable: true }}
                 modules={[Pagination]}
-                className="pb-8 !px-4"
+                className="pb-[72px] !px-4"
               >
                 {sortArticles.map((article) => (
-                  <SwiperSlide key={article.id} className="!w-[280px]">
+                  <SwiperSlide key={article.id} className="!w-[280px] !h-auto pb-16">
                     <ArticleCard 
                       article={article} 
                       scrollToTop={scrollToTop} 
@@ -133,7 +133,7 @@ function HomeArticle({ initialArticles = [] }: { initialArticles?: any[] }) {
               router.push("/article");
               scrollToTop();
             }}
-            className="flex items-center justify-center gap-2 border-[1.5px] border-primary-1 bg-primary-1 text-white font-bold text-sm px-8 py-3.5 rounded-xl transition-all duration-300 btn-3d active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#001125] w-full max-w-[280px]"
+            className="flex items-center justify-center gap-2 border-[1.5px] border-primary-1 bg-primary-1 text-white font-bold text-sm px-10 py-3.5 rounded-xl transition-all duration-300 btn-3d active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_0px_#001125] w-max"
             style={{ boxShadow: `4px 4px 0px 0px #001125` }}
           >
             Lihat Semua Artikel
