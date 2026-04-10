@@ -114,7 +114,7 @@ export default function CooperationSection() {
                     <ul className="space-y-3 mb-6 flex-1">
                       {coop.points.map((pt, idx) => (
                         <li key={idx} className="flex items-start gap-3">
-                          <div className="mt-1 flex-shrink-0 w-4 h-4 rounded-full bg-primary-1/20 flex items-center justify-center">
+                          <div className="mt-1 shrink-0 w-4 h-4 rounded-full bg-primary-1/20 flex items-center justify-center">
                             <span className="w-2 h-2 rounded-full bg-primary-1"></span>
                           </div>
                           <p className="text-base text-neutral-2 leading-relaxed text-justify">{pt}</p>

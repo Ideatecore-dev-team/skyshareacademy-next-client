@@ -70,7 +70,7 @@ export default function AboutSection() {
               ].map((point, index) => (
                 <RevealItem key={point}>
                   <div className="flex items-start gap-3">
-                    <div className="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-primary-1 flex items-center justify-center">
+                    <div className="mt-1 shrink-0 w-5 h-5 rounded-full bg-primary-1 flex items-center justify-center">
                       <svg className="size-3 text-neutral-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
@@ -164,7 +164,7 @@ export default function AboutSection() {
               </motion.div>
 
               {/* Decorative dot grid */}
-              <div className="absolute top-1/2 -right-8 grid grid-cols-3 gap-2 hidden xl:grid">
+              <div className="absolute top-1/2 -right-8 hidden xl:grid grid-cols-3 gap-2">
                 {Array.from({ length: 9 }).map((_, i) => (
                   <div key={i} className="w-2 h-2 rounded-full bg-primary-3/50" />
                 ))}

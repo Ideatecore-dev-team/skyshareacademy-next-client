@@ -64,7 +64,7 @@ export const About = () => {
                 "Melatih leadership & kemandirian",
               ].map((point) => (
                 <div key={point} className="flex items-start gap-3">
-                  <div className="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-primary-1 flex items-center justify-center">
+                  <div className="mt-1 shrink-0 w-5 h-5 rounded-full bg-primary-1 flex items-center justify-center">
                     <svg className="size-3 text-neutral-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
                       <polyline points="20 6 9 17 4 12" />
                     </svg>
@@ -84,7 +84,7 @@ export const About = () => {
           >
             {/* Main Slideshow Card */}
             <div className="relative bg-neutral-white rounded-3xl border border-neutral-1 shadow-xl overflow-hidden group">
-              <div className="aspect-[4/3] w-full bg-neutral-1 overflow-hidden">
+              <div className="aspect-4/3 w-full bg-neutral-1 overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={idx}
@@ -140,7 +140,7 @@ export const About = () => {
             </div>
 
             {/* Decorative dots grid from Home */}
-            <div className="absolute top-1/2 -right-8 grid grid-cols-3 gap-2 hidden lg:grid -z-10">
+            <div className="absolute top-1/2 -right-8 hidden lg:grid grid-cols-3 gap-2 -z-10">
               {Array.from({ length: 9 }).map((_, i) => (
                 <div key={i} className="w-2 h-2 rounded-full bg-primary-3/30" />
               ))}

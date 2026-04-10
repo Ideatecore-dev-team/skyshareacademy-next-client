@@ -53,7 +53,7 @@ export default function Misi() {
                 <div
                   className="group flex items-start gap-6 p-8 rounded-2xl border-2 border-neutral-1 bg-neutral-white shadow-[6px_6px_0px_0px_#34BCEE] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0px_0px_#34BCEE] transition-all duration-300 h-full"
                 >
-                  <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-secondary-1 group-hover:bg-primary-1 flex items-center justify-center shadow-[4px_4px_0px_0px_#001125] border-2 border-neutral-1 transition-all duration-500 group-hover:rotate-6">
+                  <div className="shrink-0 w-16 h-16 rounded-2xl bg-secondary-1 group-hover:bg-primary-1 flex items-center justify-center shadow-[4px_4px_0px_0px_#001125] border-2 border-neutral-1 transition-all duration-500 group-hover:rotate-6">
                     {item.icon}
                   </div>
                   <div>
