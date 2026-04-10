@@ -61,7 +61,7 @@ export default async function ArticleOpennedPage({ params }) {
   return (
     <>
       <ArticleHeroOpenned article={article} />
-      <ArticlePageOpenned article={article} />
+      <ArticlePageOpenned article={article} latestArticles={latestArticles} />
       <HomeArticle initialArticles={latestArticles} />
     </>
   );

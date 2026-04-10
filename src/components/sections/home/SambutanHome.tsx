@@ -3,30 +3,31 @@ import React from "react";
 import Image from "next/image";
 
 import ButtonLink from "@/components/ui/ButtonLink";
+import Container from "@/components/ui/Container";
 
 const ReligiousUnderstandingSection = () => {
     return (
         <section className="w-full bg-background" >
             {/* Kiri - Teks */}
-            <div className="flex flex-col lg:flex-row items-center justify-between lg:w-[1152px] w-full mx-auto py-16 gap-10">
+            <Container className="flex flex-col lg:flex-row items-center justify-between py-16 gap-10">
                 <div className="flex flex-col max-w-xl">
                     <h2 className="text-2xl lg:text-3xl font-bold text-neutral-1 leading-snug mb-6">
                         Kefahaman Agama Yang Sempit Atau Ekstrem Boleh Menyebabkan Salah Faham
                         dan Konflik Antara Masyarakat
                     </h2>
 
-                    <p className="text-neutral-2 mb-4">
+                    <p className="text-neutral-2 text-base leading-relaxed text-justify mb-4">
                         Skyshare Academy Indonesia berusaha untuk memberikan kefahaman Islam yang syumul dengan
                         pendekatan wasatiyyah (keseimbangan, keadilan dan kecemerlangan).
                     </p>
 
-                    <p className="text-neutral-2 mb-6">
+                    <p className="text-neutral-2 text-base leading-relaxed text-justify mb-6">
                         Skyshare Academy Indonesia 
                     </p>
 
                     {/* Tanda tangan */}
                     <div className="mb-6">
-                        <Image src="/signature.png" alt="signature" className="w-32 mb-2" width={128} height={64} style={{ height: "auto" }} />
+                        <Image src="/signature.webp" alt="signature" className="w-32 mb-2" width={128} height={64} style={{ height: "auto" }} />
                         <p className="font-semibold text-neutral-1">
                             Prof Bahlil
                         </p>
@@ -82,7 +83,7 @@ const ReligiousUnderstandingSection = () => {
                         height={320}
                     />
                 </div>
-            </div>
+            </Container>
         </section>
     );
 };

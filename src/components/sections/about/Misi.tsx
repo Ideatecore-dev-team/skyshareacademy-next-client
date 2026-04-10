@@ -1,80 +1,71 @@
 "use client";
-import React from "react"; 
-import Image from "next/image";// Hapus import gambar ikon yang lama
-// import Icon1 from "../../public/images/mascot-icons/circle-1.png"; 
-// import Icon2 from "../../public/images/mascot-icons/circle-2.png"; 
-// import Icon3 from "../../public/images/mascot-icons/circle.png"; 
+import React from "react";
+import { FaGraduationCap, FaHandshake, FaLightbulb, FaBookOpen } from "react-icons/fa";
+import Container from "@/components/ui/Container";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
 
-// Import ikon dari React Icons (misalnya dari Font Awesome)
-import { FaGraduationCap, FaHandshake, FaLightbulb, FaBookOpen } from "react-icons/fa"; 
-// Anda bisa mencari dan memilih ikon lain di situs React Icons: https://react-icons.github.io/react-icons/
+const missions = [
+  {
+    icon: <FaGraduationCap className="text-neutral-white" size={28} />,
+    title: "Mendorong Pengembangan Potensi Diri Remaja",
+    description: "Melalui program-program pendidikan dan pelatihan yang inovatif dan berkelanjutan untuk membentuk generasi yang unggul.",
+  },
+  {
+    icon: <FaHandshake className="text-neutral-white" size={28} />,
+    title: "Membangun Kerja Sama yang Erat",
+    description: "Dengan orang tua, pemerintah, dan berbagai pihak terkait untuk menciptakan ekosistem pembinaan karakter yang holistik dan inklusif.",
+  },
+  {
+    icon: <FaLightbulb className="text-neutral-white" size={28} />,
+    title: "Memfasilitasi Kegiatan yang Menginspirasi",
+    description: "Menginspirasi kreativitas, terbangunnya integritas, kemandirian, dan leadership di kalangan remaja Indonesia.",
+  },
+  {
+    icon: <FaBookOpen className="text-neutral-white" size={28} />,
+    title: "Menanamkan Nilai-nilai Moral dan Etika",
+    description: "Melalui pendekatan yang relevan dan adaptif terhadap perkembangan zaman dan kebutuhan generasi Z.",
+  },
+];
 
-function Misi() { 
-  const cardContent = [ 
-    { 
-      // Gunakan komponen ikon langsung
-      icon: <FaGraduationCap className="text-white" size={32} />, // Ukuran dan warna bisa disesuaikan
-      title: "Mendorong Pengembangan Potensi Diri Remaja", 
-      description: "Melalui program-program pendidikan dan pelatihan yang inovatif dan berkelanjutan.", 
-    }, 
-    { 
-      icon: <FaHandshake className="text-white" size={32} />, 
-      title: "Membangun Kerja Sama yang Erat", 
-      description: "Dengan orang tua, pemerintah, dan berbagai pihak terkait untuk menciptakan ekosistem pembinaan karakter yang holistik dan inklusif.", 
-    }, 
-    { 
-      icon: <FaLightbulb className="text-white" size={32} />, 
-      title: "Memfasilitasi Kegiatan yang Menginspirasi", 
-      description: "Menginspirasi kreativitas, terbangunnya integritas, kemandirian, dan leadership di kalangan remaja.", 
-    }, 
-    { 
-      icon: <FaBookOpen className="text-white" size={32} />, 
-      title: "Menanamkan Nilai-nilai Moral dan Etika Kuat", 
-      description: "Melalui pendekatan yang relevan dan adaptif terhadap perkembangan zaman.", 
-    }, 
-  ]; 
+export default function Misi() {
+  return (
+    <section className="py-20 lg:py-24 bg-neutral-white border-b border-neutral-5">
+      <Container>
 
-  return ( 
-    <> 
-      <div className="misi pt-14 lg:py-14 flex flex-col items-center self-stretch lg:w-[1152px] w-[312px] mx-auto lg:border-b-[1px] border-neutral-3 "> 
-        <div className="misi-content flex flex-col gap-[24px] lg:w-[1152px] xs:w-[312px]"> 
-          <h1 className="headline-1 text-center text-neutral-1 font-bold">Misi</h1> 
-          <div className="mascot-container absolute"> 
-            <Image 
-              className="relative size-24 lg:size-[300px] left-[852px] top-[128px] lg:block hidden hover:rotate-12 transition-transform" 
-              src="/images/mascot-icons/pose=5.webp" 
-              alt="mascot1"
-              width={300}
-              height={300}
-              style={{ height: "auto" }}
-            /> 
-          </div> 
-          {cardContent.map((item, index) => ( 
-            <div 
-              className="misi-point lg:w-[800px] lg:h-full w-[312px] h-[100%] flex gap-6 items-center container p-5 " 
-              key={index} 
-            > 
-              {/* Render langsung komponen ikon */}
-              <div className="icon size-[64px] flex items-center justify-center rounded-lg bg-primary-1 p-3">
-                  {item.icon} 
-              </div>
-              
-              <div className="misi-paragraph flex flex-col items-start gap-2 lg:gap-4 w-full"> 
-                <h4 className=" text-base lg:text-lg font-semibold text-neutral-1"> 
-                  {" "}
-                  {item.title}{" "} 
-                </h4> 
-                <p className="text-sm lg:text-base font-normal text-neutral-2"> 
-                  {" "}
-                  {item.description}{" "} 
-                </p> 
-              </div> 
-            </div> 
-          ))} 
-        </div> 
-      </div> 
-    </> 
-  ); 
-} 
+        {/* Section label */}
+        <Reveal width="100%" className="text-center" delay={0.1}>
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="h-1 w-8 rounded-full bg-secondary-1" />
+            <span className="text-secondary-1 font-semibold text-sm uppercase tracking-widest">Misi</span>
+            <div className="h-1 w-8 rounded-full bg-secondary-1" />
+          </div>
 
-export default Misi;
+          <h2 className="text-neutral-1 font-bold text-3xl md:text-4xl lg:text-[42px] leading-tight mb-16">
+            Misi Kami
+          </h2>
+        </Reveal>
+
+        {/* Mission Grid with Staggered Reveal */}
+        <Reveal width="100%" staggerChildren={0.15} delay={0.3}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {missions.map((item, i) => (
+              <RevealItem key={i}>
+                <div
+                  className="group flex items-start gap-6 p-8 rounded-2xl border-2 border-neutral-1 bg-neutral-white shadow-[6px_6px_0px_0px_#34BCEE] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0px_0px_#34BCEE] transition-all duration-300 h-full"
+                >
+                  <div className="shrink-0 w-16 h-16 rounded-2xl bg-secondary-1 group-hover:bg-primary-1 flex items-center justify-center shadow-[4px_4px_0px_0px_#001125] border-2 border-neutral-1 transition-all duration-500 group-hover:rotate-6">
+                    {item.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-neutral-1 font-bold text-lg lg:text-xl mb-3 group-hover:text-secondary-1 transition-colors">{item.title}</h3>
+                    <p className="text-neutral-2 text-base leading-relaxed text-justify opacity-80">{item.description}</p>
+                  </div>
+                </div>
+              </RevealItem>
+            ))}
+          </div>
+        </Reveal>
+      </Container>
+    </section>
+  );
+}

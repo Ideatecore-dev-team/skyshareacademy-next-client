@@ -1,14 +1,15 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
-function SearchbarArticle({ onSearch }) {
+
+interface SearchbarArticleProps {
+  onSearch: (term: string) => void;
+}
+
+export default function SearchbarArticle({ onSearch }: SearchbarArticleProps) {
   const [searchTerm, setSearchTerm] = useState("");
 
-  const handleChange = (event) => {
-    setSearchTerm(event.target.value);
-  };
-
-  const handleSubmit = (event) => {
+  const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     onSearch(searchTerm);
   };
@@ -16,27 +17,33 @@ function SearchbarArticle({ onSearch }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="border border-[#001125] shadow-[0px_0px_3px_0px_rgba(0,0,0,0.25)] pl-[20px] w-full flex justify-between bg-white rounded-lg"
+      className="group relative w-full flex items-center bg-neutral-white border border-neutral-1 border-b-4 rounded-xl px-2 py-2 shadow-[4px_4px_0_0_#001125] transition-all duration-300"
     >
+      <div className="pl-6 flex items-center text-neutral-4 group-focus-within:text-primary-1 transition-colors">
+        <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+      
       <input
         type="text"
         name="article"
         id="article-search"
-        autoFocus={true}
-        placeholder="Masukkan judul artikel"
-        className="w-full outline-none"
+        placeholder="Masukkan judul artikel..."
+        className="w-full bg-transparent border-none outline-none px-4 text-neutral-1 font-medium placeholder:text-neutral-4"
         value={searchTerm}
-        onChange={handleChange}
+        onChange={(e) => setSearchTerm(e.target.value)}
       />
+      
       <button
         type="submit"
-        className="xs:w-[41px] xs:h-[40px] bg-primary-1 hover:bg-primary-2 flex justify-center items-center gap-2 rounded-lg p-3 lg:px-5 lg:py-4"
+        className="bg-primary-1 text-neutral-white px-8 py-3 rounded-xl font-bold text-sm transition-all btn-3d flex items-center gap-2"
       >
-        <p className="text-base text-white font-bold hidden lg:block">Search</p>
-        <Image className="w-5" src="/images/mascot-icons/search.png" alt="Search" width={20} height={20} />
+        <span>Cari</span>
+        <svg className="size-4 hidden sm:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+          <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+        </svg>
       </button>
     </form>
   );
 }
-
-export default SearchbarArticle;

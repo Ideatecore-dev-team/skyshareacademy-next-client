@@ -18,7 +18,7 @@ export default function NotFound() {
         </div>
         <div className="flex justify-center">
           <Image 
-            src="/images/mascot-icons/Danger Triangle.png" 
+            src="/images/mascot-icons/Danger Triangle.webp" 
             alt="Danger Icon" 
             width={80} 
             height={80} 

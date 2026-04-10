@@ -1,108 +1,105 @@
 "use client";
 import React from "react";
-
-import { 
-  GiInjustice,
-  GiSmart,
-  GiProgression,
-} from "react-icons/gi";
-
-import { HiOutlineLightBulb } from "react-icons/hi";
-import { FaHandshake } from "react-icons/fa";
-
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay } from "swiper/modules";
+import Container from "@/components/ui/Container";
 import "swiper/css";
 import "swiper/css/autoplay";
-import { Autoplay } from "swiper/modules";
 
-function Visi() {
-  const OurValueData = [
-    {
-      program: "Integritas",
-      icon: <GiInjustice size={32} className="text-white" />,
-    },
-    {
-      program: "Berdaya Saing Tinggi",
-      icon: <GiSmart size={32} className="text-white" />,
-    },
-    {
-      program: "Progresif",
-      icon: <GiProgression size={32} className="text-white" />,
-    },
-    {
-      program: "Inovatif",
-      icon: <HiOutlineLightBulb size={32} className="text-white" />,
-    },
-    {
-      program: "Kolaborasi",
-      icon: <FaHandshake size={32} className="text-white" />,
-    },
-  ];
+const benefits = [
+  {
+    id: "01",
+    title: "Knowledge",
+    desc: "Memperluas ilmu selain dari materi di kelas.",
+    bgColor: "bg-[#34BCEE]",
+  },
+  {
+    id: "02",
+    title: "Experience",
+    desc: "Pengalaman terbaik melalui beragam aktivitas.",
+    bgColor: "bg-primary-1",
+  },
+  {
+    id: "03",
+    title: "Soft & Hard Skills",
+    desc: "Keterampilan diasah sebagai bekal berinteraksi.",
+    bgColor: "bg-[#34BCEE]",
+  },
+  {
+    id: "04",
+    title: "Basic Manner",
+    desc: "Melatih kemandirian, kedisiplinan dan adaptasi.",
+    bgColor: "bg-primary-1",
+  },
+  {
+    id: "05",
+    title: "Insight & Motivasi",
+    desc: "Inspirasi dari para tokoh di berbagai program.",
+    bgColor: "bg-[#34BCEE]",
+  },
+  {
+    id: "06",
+    title: "Networking",
+    desc: "Membangun jaringan antar member yang luas.",
+    bgColor: "bg-primary-1",
+  },
+  {
+    id: "07",
+    title: "Support System",
+    desc: "Dukungan moril penting dari berbagi relasi.",
+    bgColor: "bg-[#34BCEE]",
+  }
+];
 
+export default function Visi() {
   return (
-    <>
-      <div className="visi flex flex-col items-center self-stretch pt-14 px-6 lg:px-0 lg:pt-14">
-        <div className="visi-content lg:w-[1152px] w-[312px] flex flex-col items-center gap-7 lg:gap-10">
-          <h1 className="headline-1 text-center text-neutral-1">Visi</h1>
-          <p className=" text-sm lg:text-base font-normal text-center text-neutral-2">
-          Menjadi lembaga pengembangan diri dan karakter remaja yang <strong> progresif, inovatif </strong>, bersinergi mendukung pemerintah untuk menciptakan generasi penerus bangsa yang <strong> berintegritas</strong> dan <strong>berdaya saing tinggi</strong>.
-          </p>
+    <section className="py-20 lg:py-28 bg-background">
+      <Container>
+
+        {/* Section label */}
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <div className="h-1 w-8 rounded-full bg-primary-1" />
+          <span className="text-primary-1 font-semibold text-sm uppercase tracking-widest">Visi & Benefit</span>
+          <div className="h-1 w-8 rounded-full bg-primary-1" />
         </div>
-        <div className="programs lg:w-[1152px] w-[312px] overflow-hidden lg:pt-[52px] pt-[40px]">
 
+        <h2 className="text-neutral-1 font-bold text-3xl md:text-4xl lg:text-[42px] text-center leading-tight mb-6">
+          Visi Kami
+        </h2>
+        <p className="text-neutral-2 text-base md:text-lg text-center max-w-3xl mx-auto leading-relaxed mb-16 px-4">
+          Menjadi lembaga pengembangan diri dan karakter remaja yang <strong>progresif, inovatif</strong>, bersinergi mendukung pemerintah untuk menciptakan generasi penerus bangsa yang <strong>berintegritas</strong> dan <strong>berdaya saing tinggi</strong>.
+        </p>
 
-          
+        {/* Benefits — Swiper carousel */}
+        <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
           <Swiper
-            spaceBetween={30}
-            autoplay={{
-              delay: 0,
-              disableOnInteraction: true,
-              reverseDirection: false,
-            }}
+            spaceBetween={24}
+            autoplay={{ delay: 0, disableOnInteraction: false }}
             loop={true}
-            speed={3000}
+            speed={4000}
             modules={[Autoplay]}
-            className="mySwiper !pb-[24px]"
+            className="!pb-6 !overflow-visible pt-12 [&_.swiper-wrapper]:!ease-linear"
             breakpoints={{
-              320: {
-                slidesPerView: 2,
-                spaceBetween: 10,
-              },
-              640: {
-                slidesPerView: 2,
-                spaceBetween: 10,
-              },
-              768: {
-                slidesPerView: 2,
-                spaceBetween: 10,
-              },
-              1024: {
-                slidesPerView: 4,
-                spaceBetween: 0,
-              },
+              320: { slidesPerView: 1.5, spaceBetween: 16 },
+              640: { slidesPerView: 2.5, spaceBetween: 20 },
+              1024: { slidesPerView: 3.5, spaceBetween: 32 },
+              1280: { slidesPerView: 4.5, spaceBetween: 32 },
             }}
           >
-            {OurValueData.map((programData, index) => (
-              <SwiperSlide key={index}>
-                <div className="program-card bg-white rounded-lg py-2 pt-[24px] flex flex-col items-center text-center gap-4 h-full border border-neutral-900 relative lg:w-[250px] mx-auto xs:h-[100px]">
-                  <div className="icon-container absolute -top-8 left-1/2 -translate-x-1/2 flex p-3 items-center justify-center rounded-lg bg-primary-1 w-16 h-16  border border-neutral-900">
-                    {programData.icon}
+            {benefits.map((b, i) => (
+              <SwiperSlide key={i} className="!h-auto py-8">
+                <div className="group bg-neutral-white rounded-2xl p-6 pt-10 flex flex-col items-center text-center gap-3 border-2 border-neutral-1 shadow-[6px_6px_0px_0px_#001125] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0px_0px_#001125] transition-all duration-300 relative h-full">
+                  <div className={`absolute -top-7 left-1/2 -translate-x-1/2 flex items-center justify-center w-14 h-14 rounded-2xl ${b.bgColor} text-white font-bold text-xl shadow-[4px_4px_0px_0px_#001125] border-2 border-neutral-1 group-hover:scale-110 transition-transform duration-500`}>
+                    {b.id}
                   </div>
-                  <h4 className="text-[14px] leading-[24px] font-bold text-neutral-1 mt-4">
-                    {programData.program}
-                  </h4>
-                  {/* <p className="text-base text-gray-600">
-                    {programData.desc}
-                  </p> */}
+                  <h4 className="text-neutral-1 font-bold text-lg px-2 mt-2 group-hover:text-primary-1 transition-colors">{b.title}</h4>
+                  <p className="text-neutral-3 text-base leading-relaxed text-justify">{b.desc}</p>
                 </div>
               </SwiperSlide>
             ))}
           </Swiper>
-
         </div>
-      </div>
-    </>
+      </Container>
+    </section>
   );
 }
-
-export default Visi;

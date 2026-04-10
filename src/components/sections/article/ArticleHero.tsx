@@ -1,15 +1,19 @@
-"use client";
-import React, { useEffect, useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 import SearchbarArticle from "@/components/sections/article/SearchbarArticle";
-function ArticleHero({ onSearch, articles }) {
-  // ... (useMemo and state hooks remain the same)
-  const categories = React.useMemo(() => {
-    const uniqueCategories = [];
+import Container from "@/components/ui/Container";
+
+interface ArticleHeroProps {
+  onSearch: (term: string, categories: any | null, sortOrder: string) => void;
+  articles: any[];
+}
+
+export default function ArticleHero({ onSearch, articles }: ArticleHeroProps) {
+  const categories = useMemo(() => {
+    const uniqueCategories: any[] = [];
     articles.forEach((article) => {
-      if (
-        !uniqueCategories.some((cat) => cat.category_id === article.category_id)
-      ) {
+      if (!uniqueCategories.some((cat) => cat.category_id === article.category_id)) {
         uniqueCategories.push({
           category_id: article.category_id,
           category_name: article.category_name,
@@ -20,206 +24,180 @@ function ArticleHero({ onSearch, articles }) {
     return uniqueCategories;
   }, [articles]);
 
-  const [selectedCategories, setSelectedCategories] = useState(null);
-  const [isCategoryDropdownVisible, setIsCategoryDropdownVisible] =
-    useState(false);
-
+  const [selectedCategory, setSelectedCategory] = useState<any | null>(null);
   const [sortOrder, setSortOrder] = useState("newest");
-  const [searchTerm, setSearchTerm] = useState("");
-  const [isMouseOverDropdown, setIsMouseOverDropdown] = useState(true);
+  
+  const [pendingCategory, setPendingCategory] = useState<any | null>(null);
+  const [pendingSortOrder, setPendingSortOrder] = useState("newest");
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
-  const selectCategories = (category) => {
-    setSelectedCategories(category);
-    setIsCategoryDropdownVisible(false);
+  const handleOpenFilter = () => {
+    setPendingCategory(selectedCategory);
+    setPendingSortOrder(sortOrder);
+    setIsFilterOpen(true);
   };
 
-  useEffect(() => {
-    console.log("Selected Categories:", selectedCategories);
-  }, [selectedCategories]);
-
-  const filterActive = function () {
-    const filter = document.querySelector("#filter");
-    filter.classList.toggle("scale-y-0");
-    filter.classList.toggle("scale-y-100");
+  const handleSearchSubmit = (term: string) => {
+    onSearch(term, selectedCategory, sortOrder);
   };
 
-  const showCategory = () => {
-    if (!selectedCategories) {
-      setIsCategoryDropdownVisible(true);
-    }
-  };
-
-  const handleSearchSubmit = (term) => {
-    setSearchTerm(term);
-    onSearch(term, selectedCategories, sortOrder); // Panggil onSearch dengan semua state
+  const handleApplyFilters = () => {
+    setSelectedCategory(pendingCategory);
+    setSortOrder(pendingSortOrder);
+    onSearch("", pendingCategory, pendingSortOrder);
+    setIsFilterOpen(false);
   };
 
   return (
-    <>
-      <div className="bg-orange-bg bg-cover bg-center flex flex-col px-6 py-14 lg:py-24 lg:px-0 items-center self-stretch">
-        <div className="h-[500px] xs:w-[312px] xs:mt-[40px] xs:h-[300px] flex flex-col items-center justify-end lg:w-nav gap-3 flex-wrap relative">
-          <div className="flex items-start justify-center lg:size-52 size-32">
-            <Image className=" size-32 lg:size-52" src="/images/mascot-icons/pose=5.webp" alt="" width={208} height={208} style={{ height: "auto" }} />
+    <section className="relative bg-blue-bg bg-cover bg-center pt-32 lg:pt-44 pb-16 lg:pb-20 overflow-hidden">
+      <div className="absolute inset-0 bg-secondary-1/10 backdrop-blur-[2px]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-white/60 to-transparent" />
+      
+      <Container className="relative z-10">
+        <div className="flex flex-col items-center text-center max-w-4xl mx-auto">
+          
+          {/* Mascot */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6"
+          >
+            <Image 
+              src="/images/mascot-icons/pose=5.webp" 
+              alt="Article Mascot" 
+              width={140} 
+              height={140} 
+              className="w-28 lg:w-36 drop-shadow-xl"
+              sizes="(max-width: 1024px) 112px, 140px"
+            />
+          </motion.div>
+
+          <div className="relative mb-12 w-full">
+            <h1 className="text-neutral-1 font-bold text-4xl md:text-5xl lg:text-6xl mb-4 leading-tight">
+              Jelajahi <span className="text-primary-2">Artikel Kami</span>
+            </h1>
+            <p className="text-neutral-3 text-base md:text-lg max-w-2xl mx-auto">
+              Temukan tips mentoring, panduan parenting, dan inspirasi pengembangan diri terbaru dari Skyshare Academy.
+            </p>
           </div>
-          <div className="w-[400px] h-[60px] lg:right-[98px] lg:top-[103px] xs:w-[312px] xs:h-[40px] xs:right-0 xs:top-0 absolute flex pl-6 flex-col items-end gap-6">
+
+          {/* Search & Filter Container */}
+          <div className="w-full max-w-4xl flex items-center gap-4 md:gap-5 px-4 md:px-0">
+            <div className="flex-grow">
+               <SearchbarArticle onSearch={handleSearchSubmit} />
+            </div>
+            
+            {/* Filter Toggle Button */}
             <button
-              onClick={filterActive}
-              className="border-2 border-black rounded-xl  bg-gray-200 hover:bg-gray-300 size-10 lg:size-14 flex flex-col items-center justify-center"
+                onClick={handleOpenFilter}
+                className="flex items-center justify-center p-3.5 md:p-4 rounded-2xl border-2 border-neutral-1 bg-neutral-white text-neutral-1 transition-all duration-300 btn-3d shadow-[4px_4px_0_0_#001125] shrink-0"
+                title="Filter & Urutkan"
             >
-              <Image className=" size-4 lg:size-6" src="/images/mascot-icons/Filter.png" alt="" width={24} height={24} />
+                <svg className="size-5 md:size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
+                    <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
+                    <line x1="2" y1="14" x2="6" y2="14" /><line x1="10" y1="8" x2="14" y2="8" /><line x1="18" y1="16" x2="22" y2="16" />
+                </svg>
             </button>
-            <div
-              id="filter"
-              className="w-[400px] xs:w-[312px] bg-white scale-y-0 origin-top duration-500 absolute rounded-xl border-2 border-black flex flex-col items-start gap-6 p-6"
-            >
-              <div className="filter-title flex justify-between items-center self-stretch">
-                <h4 className="headline-4 text-neutral-1">Kategori</h4>
-                <div
-                  onClick={filterActive}
-                  className=" bg-neutral-1 size-6 flex justify-center items-center rounded-full cursor-pointer"
+          </div>
+
+          {/* Popup Filter Modal */}
+          <AnimatePresence>
+            {isFilterOpen && (
+              <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                {/* Backdrop */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  onClick={() => setIsFilterOpen(false)}
+                  className="absolute inset-0 bg-neutral-1/40 backdrop-blur-md"
+                />
+
+                {/* Modal Box - Optimized for Mobile Height */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                  className="relative w-full max-w-2xl bg-neutral-white border border-neutral-1 rounded-2xl md:rounded-[32px] shadow-2xl overflow-hidden card-3d border-b-6 md:border-b-8 p-5 md:p-10"
                 >
-                  <h2 className=" text-xl text-white -mt-1">x</h2>
-                </div>
-              </div>
-              <div
-                className="border-b border-[#99a0a8] py-4 flex justify-between durasi items-center self-stretch"
-                onMouseEnter={showCategory}
-              >
-                {selectedCategories ? (
-                  <div
-                    style={{
-                      backgroundColor: `${selectedCategories.category_color}`,
-                    }}
-                    className="selected flex py-1 px-3 justify-center items-center gap-3 rounded-3xl text-white"
-                  >
-                    <p>{selectedCategories.category_name}</p>
-                    <button onClick={() => setSelectedCategories(null)}>
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          clipRule="evenodd"
-                          d="M15.4563 9.59484L9.60363 15.4475L8.54297 14.3868L14.3956 8.53418L15.4563 9.59484Z"
-                          fill="white"
-                        />
-                        <path
-                          fillRule="evenodd"
-                          clipRule="evenodd"
-                          d="M9.59983 8.53223L15.4564 14.39L14.3956 15.4505L8.53906 9.59278L9.59983 8.53223Z"
-                          fill="white"
-                        />
-                        <path
-                          fillRule="evenodd"
-                          clipRule="evenodd"
-                          d="M2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12ZM12 3.5C7.30558 3.5 3.5 7.30558 3.5 12C3.5 16.6944 7.30558 20.5 12 20.5C16.6944 20.5 20.5 16.6944 20.5 12C20.5 7.30558 16.6944 3.5 12 3.5Z"
-                          fill="white"
-                        />
+                  <div className="flex justify-between items-center mb-6 md:mb-8 pb-3 md:pb-4 border-b border-neutral-5">
+                    <h3 className="text-lg md:text-xl font-extrabold text-neutral-1 uppercase tracking-tight">Pengaturan Filter</h3>
+                    <button 
+                      onClick={() => setIsFilterOpen(false)}
+                      className="p-1.5 md:p-2 hover:bg-neutral-5 rounded-full transition-colors"
+                    >
+                      <svg className="size-5 md:size-6 text-neutral-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5">
+                        <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
                       </svg>
                     </button>
                   </div>
-                ) : (
-                  <p className=" text-neutral-3 paragraph">Pilih Kategori</p>
-                )}
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M12.7502 3.25049L12.7502 20.7502L11.2502 20.7503L11.2502 3.25049L12.7502 3.25049Z"
-                    fill="#001125"
-                  />
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M11.2502 4.00011C11.2502 7.52766 14.3524 10.4102 17.6603 10.4102L18.4103 10.4102L18.4103 8.91016L17.6603 8.91016C15.1487 8.91016 12.7502 6.6675 12.7502 4.00011L12.7502 3.25011L11.2502 3.25011L11.2502 4.00011Z"
-                    fill="#001125"
-                  />
-                  <path
-                    fillRule="evenodd"
-                    clipRule="evenodd"
-                    d="M12.7502 4.00011C12.7502 7.52766 9.6481 10.4102 6.3402 10.4102L5.5902 10.4102L5.5902 8.91016L6.3402 8.91016C8.85178 8.91016 11.2502 6.6675 11.2502 4.00011L11.2502 3.25011L12.7502 3.25011L12.7502 4.00011Z"
-                    fill="#001125"
-                  />
-                </svg>
-              </div>
-              {isCategoryDropdownVisible && (
-                <div
-                  className="category-drop duration-500 flex gap-4 flex-wrap items-start"
-                  id="category"
-                  onMouseEnter={() => {
-                    setIsMouseOverDropdown(true);
-                  }}
-                  onMouseLeave={() => {
-                    setIsMouseOverDropdown(false);
-                    setIsCategoryDropdownVisible(false);
-                  }}
-                >
-                  {categories.map((category) => {
-                    return (
-                      <button
-                        key={category.category_id}
-                        className="text-white px-4 py-1 rounded-full"
-                        style={{
-                          backgroundColor: `${category.category_color}`,
-                        }}
-                        onClick={() => selectCategories(category)}
-                      >
-                        {category.category_name}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-              <div className="filter-time flex w-48 flex-col items-start gap-2">
-                <h4 className="headline-4 text-neutral-1">Filter</h4>
-                <div className="filter-choice flex items-start gap-4">
-                  <button onClick={() => setSortOrder("newest")}>
-                    <p
-                      className={`paragraph px-4 py-1 rounded-full border-2 ${
-                        sortOrder === "newest"
-                          ? "text-neutral-1 border-neutral-1"
-                          : " text-neutral-5 border-l-neutral-5"
-                      }`}
+
+                  <div className="flex flex-col gap-6 md:gap-10">
+                    {/* Categories */}
+                    <div className="text-left">
+                      <h4 className="text-neutral-1 font-black text-[10px] md:text-sm uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary-1" />
+                        Pilih Kategori
+                      </h4>
+                      <div className="flex flex-wrap gap-2.5">
+                        <button
+                          onClick={() => setPendingCategory(null)}
+                          className={`px-4 py-2 md:px-5 md:py-2.5 rounded-xl text-[11px] md:text-xs font-bold transition-all btn-3d ${!pendingCategory ? "bg-primary-1 text-neutral-white translate-x-[2px] translate-y-[2px] shadow-[2px_2px_0px_0px_#001125]" : "bg-neutral-white text-neutral-3 hover:text-primary-1"}`}
+                        >
+                          Semua
+                        </button>
+                        {categories.map((cat) => (
+                          <button
+                            key={cat.category_id}
+                            onClick={() => setPendingCategory(cat)}
+                            className={`px-4 py-2 md:px-5 md:py-2.5 rounded-xl text-[11px] md:text-xs font-bold transition-all btn-3d ${pendingCategory?.category_id === cat.category_id ? "bg-primary-1 text-neutral-white translate-x-[2px] translate-y-[2px] shadow-[2px_2px_0px_0px_#001125]" : "bg-neutral-white text-neutral-3 hover:text-primary-1"}`}
+                          >
+                            {cat.category_name}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Sorting */}
+                    <div className="text-left">
+                      <h4 className="text-neutral-1 font-black text-[10px] md:text-sm uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+                        <span className="w-1.5 h-1.5 rounded-full bg-secondary-1" />
+                        Urutan Artikel
+                      </h4>
+                      <div className="flex gap-3">
+                        {[
+                          { id: "newest", label: "Terbaru" },
+                          { id: "oldest", label: "Terlama" },
+                        ].map((sort) => (
+                          <button
+                            key={sort.id}
+                            onClick={() => setPendingSortOrder(sort.id)}
+                            className={`px-6 py-2.5 md:px-8 md:py-3.5 rounded-xl text-[11px] md:text-xs font-bold transition-all btn-3d ${pendingSortOrder === sort.id ? "bg-secondary-1 text-neutral-white translate-x-[2px] translate-y-[2px] shadow-[2px_2px_0px_0px_#001125]" : "bg-neutral-white text-neutral-3 hover:text-secondary-1"}`}
+                          >
+                            {sort.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mt-8 md:mt-12">
+                    <button
+                      onClick={handleApplyFilters}
+                      className="w-full py-3.5 md:py-4 bg-primary-1 text-neutral-white font-black text-xs md:text-sm uppercase tracking-[0.2em] rounded-2xl hover:bg-primary-2 transition-colors btn-3d shadow-[4px_4px_0_0_#001125]"
                     >
-                      Terbaru
-                    </p>
-                  </button>
-                  <button onClick={() => setSortOrder("oldest")}>
-                    <p
-                      className={`paragraph px-4 py-1 rounded-full border-2 ${
-                        sortOrder === "oldest"
-                          ? "text-neutral-1 border-neutral-1"
-                          : " text-neutral-5 border-l-neutral-5"
-                      }`}
-                    >
-                      Terlama
-                    </p>
-                  </button>
-                </div>
+                      Terapkan Filter
+                    </button>
+                  </div>
+                </motion.div>
               </div>
-            </div>
-          </div>
-          <div className="w-[956px] xs:w-full flex flex-col items-center gap-4">
-            <h1 className="headline-1 text-neutral-1">Cari Artikel</h1>
-            <p className="paragraph text-neutral-2">
-              Cari artikel menarik untukmu!
-            </p>
-            <SearchbarArticle onSearch={handleSearchSubmit} />
-          </div>
+            )}
+          </AnimatePresence>
+
         </div>
-      </div>
-    </>
+      </Container>
+    </section>
   );
 }
-
-export default ArticleHero;

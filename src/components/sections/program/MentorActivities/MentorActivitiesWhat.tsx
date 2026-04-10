@@ -4,10 +4,12 @@ import { MdArrowDropDown } from "react-icons/md";
 import { motion, AnimatePresence } from "framer-motion"; // Import motion and AnimatePresence
 import { MentorActivitiesDropdownContent } from "./MentorActivitiesDropdownContent"; // Assuming you have this component
 import ButtonLink from "@/components/ui/ButtonLink";
+import Container from "@/components/ui/Container";
 
 export const MentorActivitiesWhat = () => {
   const [selectedProgram, setSelectedProgram] = useState("UpMe Series");
   const [isOpen, setIsOpen] = useState(false); // State untuk mengontrol visibilitas dropdown
+  const { MentorActivitiesDropdownContent } = require("./MentorActivitiesDropdownContent");
 
   const programOptions = [
     { id: "UpMe Series", name: "UpMe Series (Upgrading Mentor)" },
@@ -45,10 +47,10 @@ export const MentorActivitiesWhat = () => {
 
   return (
     <div className="what-we-do-section flex justify-center items-start self-stretch bg-background">
-      <div className="what-we-do-container flex lg:w-[1152px] w-[312px] py-12 flex-col items-start">
+      <Container className="flex py-12 flex-col items-start">
         <div className="title flex lg:w-[550px] flex-col items-start gap-4 xs:self-stretch">
           <div className="title-desc flex flex-col gap-3 items-start self-stretch lg:w-[550px] w-full">
-            <h2 className="text-2xl lg:text-[32px] font-bold text-primary">Apa yang Kami Lakukan?</h2>
+            <h2 className="text-2xl lg:text-[32px] font-bold text-neutral-1">Apa yang Kami Lakukan?</h2>
             <p className="text-base text-neutral-2">
               Pelajari lebih lanjut tentang kegiatan yang kami lakukan di Mentor Academy.
             </p>
@@ -56,7 +58,7 @@ export const MentorActivitiesWhat = () => {
           {/* Custom Dropdown Button */}
           <div className="custom-dropdown-container relative w-full">
             <button
-              className="flex p-3 items-center justify-between w-full rounded-md border-[1px] border-neutral-600 bg-white text-primary cursor-pointer shadow-[8px_8px_0px_0px_rgba(51,65,81,1)] transition-all duration-300 ease-in-out hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(51,65,81,1)] "
+              className="flex p-3 items-center justify-between w-full rounded-md border-[1px] border-neutral-600 bg-white text-neutral-1 cursor-pointer shadow-[8px_8px_0px_0px_rgba(51,65,81,1)] transition-all duration-300 ease-in-out hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(51,65,81,1)] "
               onClick={() => setIsOpen(!isOpen)}
             >
               <span>{programOptions.find(opt => opt.id === selectedProgram)?.name || selectedProgram}</span>
@@ -80,7 +82,7 @@ export const MentorActivitiesWhat = () => {
                   {programOptions.map((option) => (
                     <motion.div
                       key={option.id}
-                      className="p-3 cursor-pointer text-primary hover:bg-gray-100 flex items-center border-b border-gray-200 last:border-b-0"
+                      className="p-3 cursor-pointer text-neutral-1 hover:bg-gray-100 flex items-center border-b border-gray-200 last:border-b-0"
                       onClick={() => handleOptionClick(option.id)}
                       {...optionItemHoverProps} // Terapkan animasi hover/tap di sini
                     >
@@ -98,9 +100,9 @@ export const MentorActivitiesWhat = () => {
           <ButtonLink
             caption="Kembali ke Mentor Academy"
             to="/ourprogram/mentor"
-            backgroundColor="bg-primary-1"
+            backgroundColor="bg-secondary-1"
             textColor="text-white"
-            className=" hover:bg-primary-2 bg-primary-1"
+            className=" hover:bg-secondary-1/80 bg-secondary-1"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -130,7 +132,7 @@ export const MentorActivitiesWhat = () => {
             </svg>
           </ButtonLink>
         </div>
-      </div>
+      </Container>
     </div>
   );
 };

@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 interface ButtonLinkProps {
   children?: React.ReactNode;
@@ -8,7 +9,7 @@ interface ButtonLinkProps {
   caption?: string;
   backgroundColor?: string;
   textColor?: string;
-  className?: string; // Menambahkan className sebagai prop opsional
+  className?: string;
 }
 
 function ButtonLink({ children, to, caption, backgroundColor, textColor, className = "" }: ButtonLinkProps) {
@@ -24,7 +25,7 @@ function ButtonLink({ children, to, caption, backgroundColor, textColor, classNa
   return (
     <Link
       href={to || "#"}
-      className={`rounded-lg shadow-[0px_0px_3px_0px_rgba(0,0,0,0.25)] flex p-3 justify-center items-center gap-2 ${backgroundColor} ${textColor} ${className} font-bold`}
+      className={`rounded-xl btn-3d inline-flex p-4 px-10 justify-center items-center gap-2 ${backgroundColor} ${textColor} ${className} font-bold transition-all duration-300 w-auto`}
       onClick={scrollToTop}
     >
       {caption && <p>{caption}</p>}

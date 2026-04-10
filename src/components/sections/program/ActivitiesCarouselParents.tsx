@@ -5,7 +5,7 @@ function ParentsActivitiesCarousel() {
     return (
         <>
         <div className="w-auto xs:w-full bg-background flex lg:pb-24 lg:pt-14 py-14 px-6 lg:px-0 flex-col justify-center items-center overflow-hidden">
-            <div className="flex lg:max-w-6xl max-w-sm flex-col gap-10 flex-nowrap">
+            <div className="flex lg:max-w-container max-w-sm flex-col gap-10 flex-nowrap">
             <SSACarousel />
             </div>
             <div className="join-btn mx-auto w-64 py-14 lg:py-24">

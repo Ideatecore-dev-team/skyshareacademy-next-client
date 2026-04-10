@@ -2,6 +2,7 @@ import React from "react";
 import skyshareApi from "@/lib/skyshareApi";
 import TalentCta from "@/components/sections/program/CtaTalents";
 import SkyshareAbout from "@/components/sections/program/AboutTalent";
+import TalentTimeline from "@/components/sections/program/TalentTimeline";
 import AlurAcara from "@/components/sections/program/AlurAcara";
 import TimelineSkyshare from "@/components/sections/program/TimelineSkyshare";
 import CurrentGroupTalent from "@/components/sections/program/CurrentGroupTalent";
@@ -29,6 +30,7 @@ export default async function TalentPage() {
     <div className="talent-academy">
       <TalentCta talent={talentData} />
       <SkyshareAbout />
+      <TalentTimeline />
       <AlurAcara talent={talentData} />
       <TimelineSkyshare talent={talentData} />
       <CurrentGroupTalent />

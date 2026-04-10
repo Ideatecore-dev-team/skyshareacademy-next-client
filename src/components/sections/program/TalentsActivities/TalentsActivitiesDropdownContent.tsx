@@ -137,38 +137,38 @@ export const OurProgramDropdownContent = ({ programId }) => {
   };
 
   return (
-<div className="program-content py-12 flex flex-col items-start self-stretch border-t-neutral-3 gap-[34px] lg:gap-[38px] lg:self-stretch text-neutral-1 ">
+<div className="program-content py-12 flex flex-col items-start self-stretch border-neutral-3 gap-[34px] lg:gap-[38px] lg:self-stretch text-neutral-1">
   <motion.div
     key={programId}
     initial={{ opacity: 0, y: 50 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.5, ease: "easeInOut" as const }}
+    className="w-full"
   >
-  <div className="program-header xs:gap-[34px] gap-[34px] flex flex-col lg:flex-row-reverse items-start lg:self-stretch lg:justify-between lg:w-[1152]">
+  <div className="program-header xs:gap-[34px] gap-[34px] flex flex-col lg:flex-row-reverse items-start lg:self-stretch lg:justify-between w-full">
     <Image
       src={image}
       className="w-full lg:w-[750px] lg:h-[250px] h-[127.333px] rounded-2xl 
-      
-        border-[1px] border-neutral-600 cursor-pointer
+        border border-neutral-600 cursor-pointer
         shadow-[8px_8px_0px_0px_rgba(51,65,81,1)] transition-all duration-300 ease-in-out
         hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-[4px_4px_0px_0px_rgba(51,65,81,1)]"
       alt="program-banner"
       width={750}
       height={250}
     />
-    <div className="program-header-content flex flex-col items-start gap-4 self-stretch lg:w-[1152]">
-      <p className="font-bold text-sm text-neutral-1">Talent Activity</p>
+    <div className="program-header-content flex flex-col items-start gap-4 self-stretch w-full">
+      <p className="font-bold text-sm text-neutral-1 uppercase tracking-wider">Talent Activity</p>
       <div className="program-heading-desc flex flex-col gap-3 items-start self-stretch ">
-        <h2 className=" text-2xl lg:text-[32px] font-bold">
+        <h2 className="text-2xl lg:text-[32px] font-bold text-neutral-1">
           {name}
         </h2>
-        <p className="text-base text-neutral-2  text-justify">
+        <p className="text-base text-neutral-2 text-justify">
           {description}
         </p>
       </div>
     </div>
   </div>
-  <p className="text-base text-neutral-2  text-justify pt-6 lg:w-[1152px]">
+  <p className="text-base text-neutral-2 text-justify pt-6 w-full leading-relaxed">
     {caption1}
     <br />
     <br />

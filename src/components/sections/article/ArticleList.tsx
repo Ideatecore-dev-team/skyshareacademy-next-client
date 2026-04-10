@@ -1,225 +1,249 @@
 "use client";
 import React, { useState, useRef } from "react";
-import parse from "html-react-parser";
 import Link from "next/link";
 import Image from "next/image";
-import { BsSearch } from "react-icons/bs";
+import { motion, AnimatePresence } from "framer-motion";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
 import { createSlug } from "@/lib/slugify";
+import Container from "@/components/ui/Container";
+import { Reveal, RevealItem } from "@/components/ui/Reveal";
 
-function ArticleList({ searchTerm, articles, sortOrder, selectedCategories }) {
-  const [visibleArticlesCount, setVisibleArticlesCount] = useState(5);
-  const [currentPage, setCurrentPage] = useState(1);
-  const articlesPerPage = 10;
-  const articleListContainerRef = useRef(null);
-
-  // Fungsi untuk scroll ke atas halaman
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth", // Membuat efek scroll menjadi lebih halus
-    });
-  };
-
-  const filterAndSortArticles = () => {
-    let filteredArticles = articles;
-
-    // Filter berdasarkan kategori
-    if (selectedCategories) {
-      filteredArticles = filteredArticles.filter(
-        (article) => article.category_name === selectedCategories.category_name
-      );
-    }
-
-    // Filter berdasarkan kata kunci pencarian
-    if (searchTerm) {
-      filteredArticles = filteredArticles.filter((article) =>
-        article.title.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-    }
-
-    // Urutkan artikel berdasarkan sortOrder
-    if (sortOrder) {
-      filteredArticles.sort((a, b) => {
-        const dateA = new Date(a.updatedAt).getTime();
-        const dateB = new Date(b.updatedAt).getTime();
-        if (sortOrder === "newest") {
-          return dateB - dateA;
-        } else {
-          return dateA - dateB;
-        }
-      });
-    }
-    return filteredArticles;
-  };
-
-  const handleLoadMore = () => {
-    setVisibleArticlesCount(articlesPerPage);
-    // scrollToTop(); // Scroll ke atas setelah "Load More" diklik
-  };
-
-  const handleNextPage = () => {
-    setCurrentPage(currentPage + 1);
-    articleListContainerRef.current.scrollIntoView({ behavior: "smooth" });
-    scrollToTop(); // Scroll ke atas setelah pindah halaman
-  };
-
-  const handlePreviousPage = () => {
-    setCurrentPage(currentPage - 1);
-    articleListContainerRef.current.scrollIntoView({ behavior: "smooth" });
-    scrollToTop(); // Scroll ke atas setelah pindah halaman
-  };
-
-  const filteredArticles = filterAndSortArticles();
-
-  const extractAndLimitContent = (htmlContent, limit) => {
-    // 1. Hapus tag HTML
-    let strippedContent = htmlContent.replace(/<[^>]*>/g, "");
-    // 2. Hapus karakter &nbsp; (non-breaking space)
-    strippedContent = strippedContent.replace(/&nbsp;/g, "");
-    // 3. Hapus spasi berlebih di awal atau akhir
-    strippedContent = strippedContent.trim();
-    // 4. Batasi panjang karakter
-    if (strippedContent.length > limit) {
-      return strippedContent.substring(0, limit) + "...";
-    }
-    return strippedContent;
-  };
-
-  // menentukan article yang di render berdasarkan current page and visible count
-  const startIndex = (currentPage - 1) * articlesPerPage;
-  const endIndex =
-    currentPage === 1
-      ? Math.min(visibleArticlesCount, filteredArticles.length)
-      : startIndex + articlesPerPage;
-  const displayedArticles = filteredArticles.slice(startIndex, endIndex);
-
-  const showLoadMore =
-    currentPage === 1 &&
-    filteredArticles.length > visibleArticlesCount &&
-    visibleArticlesCount < articlesPerPage;
-
-  return (
-    <div className="bg-background flex flex-col items-center self-stretch py-14 lg:pb-24 lg:pt-12">
-      <div
-        className="xs:w-[312px] flex flex-col items-center gap-7 lg:gap-10"
-        ref={articleListContainerRef}
-      >
-        {searchTerm || selectedCategories || sortOrder ? (
-          <h1 className="headline-1 flex gap-2 items-center justify-center text-neutral-1">
-            <BsSearch /> <span className="ml-4">Hasil Pencarian</span>
-          </h1>
-        ) : (
-          <h1 className="headline-1 text-neutral-1">Artikel Terbaru</h1>
-        )}
-
-        {filteredArticles.length === 0 && (
-          <div className="not-found flex flex-col items-center gap-4">
-            <Image src="/images/mascot-icons/mascot-404.png" alt="not found" width={300} height={300} style={{ height: "auto" }} />
-            <div className="notfound-content flex flex-col items-center gap-2">
-              <h4 className="headline-4 text-neutral-1">
-                {" "}
-                Hmm, Sepertinya artikel yang kamu cari tidak tersedia{" "}
-              </h4>
-              <p className="paragraph text-neutral-2"> Coba masukkan kata kunci lain </p>
-            </div>
-          </div>
-        )}
-
-        {filteredArticles.length > 0 && (
-          <div className="article-list flex flex-col items-start gap-4 lg:gap-6">
-            {displayedArticles.map((article, index) => (
-              // Animasi untuk Article Card
-              <Link
-                href={`/article/${article.id}/${createSlug(article.title)}`}
-                key={index}
-                onClick={scrollToTop} // Tambahkan ini agar scroll ke atas saat artikel diklik
-                className="
-                w-[956px] xs:w-[312px] 
-                lg:h-auto 
-                flex flex-col lg:flex-row 
-                bg-white rounded-2xl 
-                pb-8 lg:pr-6 lg:pb-0 
-                gap-4 lg:gap-6 
-                overflow-hidden 
-                relative 
-                border-[2px] border-neutral-600 
-                shadow-none 
-                
-                // Efek transisi dan hover hanya berlaku di layar besar (lg dan di atasnya)
-                lg:transition-all lg:duration-300 lg:ease-in-out 
-                lg:hover:-translate-x-[4px] lg:hover:-translate-y-[4px] 
-                lg:hover:shadow-[8px_8px_0px_0px_rgba(51,65,81,1)] 
-                
-                // Efek active (saat diklik/tekan) hanya berlaku di layar besar (lg dan di atasnya)
-                lg:active:translate-x-[4px] lg:active:translate-y-[4px] 
-                lg:active:shadow-none
-                "
-              >
-                <div
-                  className="w-[250px] xs:w-[312px] xs:rounded-t-[15px] bg-cover lg:rounded-2xl lg:h-auto h-[190px]"
-                  style={{ backgroundImage: `url(${article.image_heading})` }}
-                ></div>
-                <div className="article-content w-full lg:w-3/4 flex flex-col py-0 px-6 lg:py-6 lg:px-0 items-start gap-4">
-                  <h4 className="headline-4 text-neutral-1">{article.title}</h4>
-                  <div className="article-desc">
-                    <p className="paragraph text-neutral-2">
-                      {extractAndLimitContent(article.content, 150)}
-                    </p>
-                  </div>
-                  <div className="article-cta flex flex-col lg:flex-row items-center mx-auto gap-2 lg:gap-4 w-full">
-                    <p
-                      style={{ backgroundColor: `${article.category_color}` }}
-                      className="px-3 py-1 text-white w-auto text-center rounded-full"
-                    >
-                      {article.category_name}
-                    </p>
-                    <p className="paragraph underline text-primary-1 flex flex-row items-center justify-center">
-                      Baca Selengkapnya{" "}
-                      <Image className="size-4 lg:size-6" src="/images/mascot-icons/arrow-orange.png" alt="" width={24} height={24} />
-                    </p>
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
-
-        {showLoadMore && (
-          <button
-            onClick={handleLoadMore}
-            className="load-more-button flex items-center content-center gap-2 px-5 py-4 bg-primary-1 text-white rounded-lg relative border-[2px] border-primary-1 shadow-none transition-all duration-300 ease-in-out hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-[8px_8px_0px_0px_rgba(255,255,255,0.7)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
-          >
-            <p>Load More</p>
-            {/* <FaArrowRight /> */}
-          </button>
-        )}
-
-        {/* Bagian navigasi halaman (pagination) yang saat ini dikomentari */}
-        {/* {showPagination && (
-          <div className="pagination-buttons flex justify-between w-full px-4">
-            {currentPage > 1 && (
-              <button
-                onClick={handlePreviousPage}
-                className="previous-button flex items-center content-center gap-2 px-4 py-2 bg-primary-1 text-white rounded-full relative border-[2px] border-primary-1 shadow-none transition-all duration-300 ease-in-out hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-[8px_8px_0px_0px_rgba(255,255,255,0.7)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
-              >
-                <p>Previous</p>
-                <FaArrowLeft />
-              </button>
-            )}
-            {endIndex < filteredArticles.length && (
-              <button
-                onClick={handleNextPage}
-                className="next-button flex items-center content-center gap-2 px-4 py-2 bg-primary-1 text-white rounded-full relative border-[2px] border-primary-1 shadow-none transition-all duration-300 ease-in-out hover:-translate-x-[3px] hover:-translate-y-[3px] hover:shadow-[8px_8px_0px_0px_rgba(255,255,255,0.7)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
-              >
-                <p>Next</p>
-                <FaArrowRight />
-              </button>
-            )}
-          </div>
-        )} */}
-      </div>
-    </div>
-  );
+interface ArticleListProps {
+  searchTerm: string;
+  articles: any[];
+  sortOrder: string | null;
+  selectedCategories: any | null;
 }
 
-export default ArticleList;
+export default function ArticleList({ searchTerm, articles, sortOrder, selectedCategories }: ArticleListProps) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const articlesPerPage = 6;
+  const listRef = useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    // Reset to page 1 on filter/search change
+    setCurrentPage(1);
+  }, [searchTerm, selectedCategories]);
+
+  const handlePageChange = (newPage) => {
+    setCurrentPage(newPage);
+    if (listRef.current) {
+        listRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const filteredArticles = React.useMemo(() => {
+    let result = [...articles];
+
+    if (selectedCategories) {
+      result = result.filter((a) => a.category_id === selectedCategories.category_id);
+    }
+
+    if (searchTerm) {
+      result = result.filter((a) => a.title.toLowerCase().includes(searchTerm.toLowerCase()));
+    }
+
+    if (sortOrder) {
+      result.sort((a, b) => {
+        const dateA = new Date(a.updatedAt).getTime();
+        const dateB = new Date(b.updatedAt).getTime();
+        return sortOrder === "newest" ? dateB - dateA : dateA - dateB;
+      });
+    }
+
+    return result;
+  }, [articles, searchTerm, selectedCategories, sortOrder]);
+
+  const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
+  const displayedArticles = filteredArticles.slice((currentPage - 1) * articlesPerPage, currentPage * articlesPerPage);
+  
+  const getBtnClass = (disabled: boolean) => 
+    disabled 
+      ? "bg-secondary-1 text-neutral-white opacity-60 cursor-not-allowed shadow-[2px_2px_0_0_#001125]" 
+      : "bg-primary-1 text-neutral-white hover:-translate-y-1 shadow-[4px_4px_0_0_#001125] hover:shadow-[6px_6px_0_0_#001125] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none";
+
+
+  const extractExcerpt = (html: string, limit: number) => {
+    const stripped = html.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
+    return stripped.length > limit ? stripped.substring(0, limit) + "..." : stripped;
+  };
+
+  return (
+    <section ref={listRef} className="py-16 lg:py-24 bg-background">
+      <Container>
+        
+        {/* Title */}
+        <Reveal width="100%" delay={0.1}>
+          <div className="flex flex-col md:flex-row justify-between items-baseline gap-4 mb-12 border-b border-neutral-5 pb-6">
+            <h2 className="text-neutral-1 font-bold text-2xl md:text-3xl">
+              {searchTerm || selectedCategories ? (
+                <span className="flex items-center gap-3">
+                  <svg className="size-6 text-primary-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                  Hasil Pencarian
+                </span>
+              ) : "Artikel Terbaru"}
+            </h2>
+            <p className="text-neutral-4 text-sm mt-2 md:mt-0">
+              Menampilkan <span className="text-neutral-1 font-semibold">{displayedArticles.length}</span> dari <span className="text-neutral-1 font-semibold">{filteredArticles.length}</span> artikel
+            </p>
+          </div>
+        </Reveal>
+
+        {/* Empty State */}
+        {filteredArticles.length === 0 && (
+          <Reveal width="100%" delay={0.2}>
+            <div className="flex flex-col items-center text-center py-20 bg-neutral-white rounded-2xl border border-dashed border-neutral-5">
+              <Image src="/images/mascot-icons/mascot-404.webp" alt="Not Found" width={240} height={240} className="mb-6 opacity-80" />
+              <h3 className="text-neutral-1 font-bold text-xl mb-2">Artikel Tidak Ditemukan</h3>
+              <p className="text-neutral-3 text-sm max-w-sm">Coba gunakan kata kunci lain atau hapus filter untuk melihat semua artikel kami.</p>
+            </div>
+          </Reveal>
+        )}
+
+        {/* Pagination Mobile Top */}
+        {totalPages > 1 && (
+          <div className="flex lg:hidden justify-between items-center mb-8 px-2">
+            <button
+              onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
+              disabled={currentPage === 1}
+              className={`flex p-2 justify-center items-center rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === 1)}`}
+            >
+              <MdKeyboardArrowLeft size={20} className="shrink-0" />
+            </button>
+            <div className="flex items-center gap-4">
+              {Array.from({ length: totalPages }, (_, i) => (
+                <p
+                  key={i}
+                  onClick={() => handlePageChange(i + 1)}
+                  className={`text-sm font-lato cursor-pointer transition-all duration-200 
+                              ${currentPage === i + 1 
+                                ? "text-primary-1 font-bold scale-110" 
+                                : "text-neutral-3"
+                              } hover:text-primary-1`}
+                >
+                  {i + 1}
+                </p>
+              ))}
+            </div>
+            <button
+              onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
+              disabled={currentPage === totalPages}
+              className={`flex p-2 justify-center items-center rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === totalPages)}`}
+            >
+              <MdKeyboardArrowRight size={20} className="shrink-0" />
+            </button>
+          </div>
+        )}
+ 
+        {/* Grid with Layout Animation */}
+        <div className="min-h-100 lg:min-h-150">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <AnimatePresence mode="popLayout">
+              {displayedArticles.map((article, i) => (
+                <motion.div
+                  layout
+                  key={article.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.4, delay: (i % 6) * 0.1 }}
+                >
+                  <Link
+                    href={`/article/${article.id}/${createSlug(article.title)}`}
+                    className="group bg-neutral-white border border-neutral-1 rounded-2xl shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-500 flex flex-col card-3d border-b-4 h-full"
+                  >
+                    {/* Image Container */}
+                  <div className="relative h-56 overflow-hidden rounded-t-[15px]">
+                    <Image
+                      src={article.image_heading}
+                      alt={article.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                    <div className="absolute top-4 left-4">
+                      <span 
+                        style={{ backgroundColor: article.category_color }}
+                        className="px-4 py-1.5 rounded-full text-neutral-white text-[10px] font-bold uppercase tracking-wider shadow-lg"
+                      >
+                        {article.category_name}
+                      </span>
+                    </div>
+                  </div>
+ 
+                  {/* Content */}
+                  <div className="p-6 flex flex-col flex-1">
+                    <h3 className="text-neutral-1 font-bold text-lg mb-3 line-clamp-2 min-h-14 group-hover:text-primary-1 transition-colors">
+                      {article.title}
+                    </h3>
+                    <p className="text-neutral-3 text-sm leading-relaxed mb-6 flex-1 line-clamp-3">
+                      {extractExcerpt(article.content || "", 120)}
+                    </p>
+                    <div className="flex items-center justify-between mt-auto pt-6 border-t border-neutral-5">
+                      <span className="text-neutral-4 text-xs font-medium">
+                        {new Date(article.updatedAt).toLocaleDateString("id-ID", { day: 'numeric', month: 'long', year: 'numeric' })}
+                      </span>
+                      <div className="flex items-center gap-1.5 text-primary-1 font-bold text-xs uppercase tracking-widest">
+                        Baca Selengkapnya
+                        <svg className="size-4 group-hover:translate-x-1 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                          <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </div>
+      </div>
+ 
+        {/* Pagination Desktop Bottom */}
+        {totalPages > 1 && (
+          <Reveal width="100%" className="mt-16 border-t border-neutral-5 pt-10 hidden lg:block" delay={0.2}>
+            <div className="flex justify-between items-center">
+              {/* Previous Button */}
+              <button
+                onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
+                disabled={currentPage === 1}
+                className={`flex p-2 px-5 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === 1)}`}
+              >
+                <MdKeyboardArrowLeft size={20} className="shrink-0" />
+                <span className="text-[14px] font-lato font-bold">Sebelumnya</span>
+              </button>
+ 
+              {/* Page Numbers */}
+              <div className="flex items-center gap-6">
+                {Array.from({ length: totalPages }, (_, i) => (
+                  <p
+                    key={i}
+                    onClick={() => handlePageChange(i + 1)}
+                    className={`text-sm font-lato cursor-pointer transition-all duration-200 
+                                ${currentPage === i + 1 
+                                  ? "text-primary-1 font-extrabold text-[16px] scale-110" 
+                                  : "text-neutral-3 font-normal"
+                                } hover:text-primary-1`}
+                  >
+                    {i + 1}
+                  </p>
+                ))}
+              </div>
+ 
+              {/* Next Button */}
+              <button
+                onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
+                disabled={currentPage === totalPages}
+                className={`flex p-2 px-5 justify-center items-center gap-2 rounded-lg transition-all duration-300 border-2 border-neutral-1 ${getBtnClass(currentPage === totalPages)}`}
+              >
+                <span className="text-[14px] font-lato font-bold">Selanjutnya</span>
+                <MdKeyboardArrowRight size={20} className="shrink-0" />
+              </button>
+            </div>
+          </Reveal>
+        )}
+      </Container>
+    </section>
+  );
+}
