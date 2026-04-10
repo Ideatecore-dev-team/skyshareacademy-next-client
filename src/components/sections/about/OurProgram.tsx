@@ -90,7 +90,7 @@ export default function OurProgram() {
 
               {/* Card Body */}
               <div className="p-6 flex flex-col flex-1">
-                <p className="text-neutral-3 text-sm leading-relaxed mb-6 flex-1">{p.description}</p>
+                <p className="text-neutral-3 text-base leading-relaxed text-justify mb-6 flex-1">{p.description}</p>
                 {p.path ? (
                   <Link
                     href={p.path}

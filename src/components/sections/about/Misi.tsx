@@ -58,7 +58,7 @@ export default function Misi() {
                   </div>
                   <div>
                     <h3 className="text-neutral-1 font-bold text-lg lg:text-xl mb-3 group-hover:text-secondary-1 transition-colors">{item.title}</h3>
-                    <p className="text-neutral-2 text-base leading-relaxed opacity-80">{item.description}</p>
+                    <p className="text-neutral-2 text-base leading-relaxed text-justify opacity-80">{item.description}</p>
                   </div>
                 </div>
               </RevealItem>

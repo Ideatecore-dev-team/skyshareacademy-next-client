@@ -16,12 +16,12 @@ const ReligiousUnderstandingSection = () => {
                         dan Konflik Antara Masyarakat
                     </h2>
 
-                    <p className="text-neutral-2 mb-4">
+                    <p className="text-neutral-2 text-base leading-relaxed text-justify mb-4">
                         Skyshare Academy Indonesia berusaha untuk memberikan kefahaman Islam yang syumul dengan
                         pendekatan wasatiyyah (keseimbangan, keadilan dan kecemerlangan).
                     </p>
 
-                    <p className="text-neutral-2 mb-6">
+                    <p className="text-neutral-2 text-base leading-relaxed text-justify mb-6">
                         Skyshare Academy Indonesia 
                     </p>
 

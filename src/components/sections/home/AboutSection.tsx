@@ -50,13 +50,13 @@ export default function AboutSection() {
             </RevealItem>
             
             <RevealItem>
-              <p className="text-neutral-3 text-base md:text-lg leading-relaxed mb-6">
+              <p className="text-neutral-3 text-base md:text-lg leading-relaxed text-justify mb-6">
                 Di era penuh distraksi ini, remaja menghadapi tekanan yang belum pernah ada sebelumnya. Sosial media, ekspektasi keluarga, dan ketidakpastian masa depan berpadu menjadi beban yang berat jika dipikul sendiri.
               </p>
             </RevealItem>
             
             <RevealItem>
-              <p className="text-neutral-3 text-base leading-relaxed mb-8">
+              <p className="text-neutral-3 text-base md:text-lg leading-relaxed text-justify mb-8">
                 Skyshare Academy hadir sebagai ruang aman — tempat bertumbuh bersama mentor yang tidak hanya mengajar, tapi benar-benar <em>hadir</em> dan <em>peduli</em>.
               </p>
             </RevealItem>
@@ -75,7 +75,7 @@ export default function AboutSection() {
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     </div>
-                    <p className="text-neutral-2 text-sm leading-relaxed">{point}</p>
+                    <p className="text-neutral-2 text-base leading-relaxed">{point}</p>
                   </div>
                 </RevealItem>
               ))}
@@ -117,7 +117,7 @@ export default function AboutSection() {
                 </div>
                 <div className="p-6">
                   <h3 className="text-neutral-1 font-bold text-lg mb-2">Apa itu Skyshare Academy?</h3>
-                  <p className="text-neutral-3 text-sm leading-relaxed">
+                  <p className="text-neutral-3 text-base leading-relaxed text-justify">
                     Lembaga pengembangan potensi diri dan karakter remaja yang terinspirasi dari Harvard Mentoring Project, hadir di Indonesia sejak 2006.
                   </p>
                 </div>

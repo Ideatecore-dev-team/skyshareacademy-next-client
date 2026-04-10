@@ -117,7 +117,7 @@ export default function CooperationSection() {
                           <div className="mt-1 flex-shrink-0 w-4 h-4 rounded-full bg-primary-1/20 flex items-center justify-center">
                             <span className="w-2 h-2 rounded-full bg-primary-1"></span>
                           </div>
-                          <p className="text-sm text-neutral-2 leading-relaxed text-justify">{pt}</p>
+                          <p className="text-base text-neutral-2 leading-relaxed text-justify">{pt}</p>
                         </li>
                       ))}
                     </ul>
@@ -144,10 +144,10 @@ export default function CooperationSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-5">
               <h3 className="text-neutral-1 font-bold text-2xl mb-4">Kebutuhan Fasilitas Mentor</h3>
-              <p className="text-neutral-3 text-sm leading-relaxed text-justify mb-4">
+              <p className="text-neutral-3 text-base leading-relaxed text-justify mb-4">
                 Oprec & Mentor Academy merupakan rangkaian kegiatan yang dilakukan untuk rekrutmen dan meningkatkan kompetensi & kapasitas mentor baik soft skill maupun hard skill agar memiliki kemampuan 3K + 1P (Komitmen, Konsisten, Kreatif dan ber-Pengalaman).
               </p>
-              <p className="text-neutral-3 text-sm leading-relaxed text-justify">
+              <p className="text-neutral-3 text-base leading-relaxed text-justify">
                 Mentor sebagai pendamping perlu mendapatkan fasilitas agar dapat mendampingi member dengan baik. 
               </p>
               <div className="mt-10 flex justify-center w-full">

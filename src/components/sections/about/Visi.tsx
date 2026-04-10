@@ -93,7 +93,7 @@ export default function Visi() {
                     {b.id}
                   </div>
                   <h4 className="text-neutral-1 font-bold text-lg px-2 mt-2 group-hover:text-primary-1 transition-colors">{b.title}</h4>
-                  <p className="text-neutral-3 text-sm leading-relaxed">{b.desc}</p>
+                  <p className="text-neutral-3 text-base leading-relaxed text-justify">{b.desc}</p>
                 </div>
               </SwiperSlide>
             ))}

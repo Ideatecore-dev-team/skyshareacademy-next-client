@@ -69,7 +69,7 @@ export default function Benefit() {
           <h2 className="text-neutral-1 font-bold text-3xl md:text-4xl lg:text-[40px] leading-tight mb-4">
             Keunggulan & Manfaat
           </h2>
-          <p className="text-neutral-3 text-base max-w-3xl mx-auto">
+          <p className="text-neutral-3 text-base md:text-lg max-w-3xl mx-auto leading-relaxed text-center">
             Terletak pada pelibatan secara langsung member dalam setiap aktivitas yang dilakukan sehingga mereka akan merasakan sensasi dan manfaat yang akan berguna bagi kehidupannya di masa depan.
           </p>
         </Reveal>
@@ -83,7 +83,7 @@ export default function Benefit() {
                     {b.id}
                   </div>
                   <h3 className="font-bold text-lg text-neutral-1 mb-3 group-hover:text-primary-1 transition-colors">{b.title}</h3>
-                  <p className="text-neutral-3 text-sm leading-relaxed text-justify">{b.desc}</p>
+                  <p className="text-neutral-3 text-base leading-relaxed text-justify">{b.desc}</p>
                 </div>
               </RevealItem>
             ))}

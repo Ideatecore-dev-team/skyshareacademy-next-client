@@ -44,14 +44,14 @@ export const About = () => {
               Indonesia?
             </h2>
             <div className="space-y-6">
-              <p className="text-neutral-3 text-sm md:text-base leading-relaxed text-justify">
+              <p className="text-neutral-3 text-base md:text-lg leading-relaxed text-justify">
                 Skyshare Academy memiliki ekosistem pembinaan komprehensif yang dirancang untuk mengoptimalkan potensi dan karakter generasi muda melalui program unggulannya: <span className="font-semibold text-primary-1">Talents Academy</span>, <span className="font-semibold text-primary-1">Mentor Academy</span>, dan <span className="font-semibold text-primary-1">Parents Academy</span>. Melalui metode yang seru dan menyenangkan, program ini membimbing member untuk mengembangkan <strong>Multiple Intelligences</strong> dan <strong>The 7 Essential Life Skills</strong> guna meraih keunggulan masa depan.
               </p>
-              <p className="text-neutral-3 text-base leading-relaxed text-justify">
+              <p className="text-neutral-3 text-base md:text-lg leading-relaxed text-justify">
                 Lembaga ini ditujukan untuk remaja dan pemuda (pelajar dan mahasiswa) yang ingin menjadikan dirinya lebih baik, berkualitas, dan berdaya bagi bangsa dan negara.
               </p>
               <p className="text-neutral-3 text-base md:text-lg leading-relaxed text-justify mb-8">
-                Berada di bawah naungan Yayasan Bangun Karakter Bangsa. Sebuah yayasan yang bergerak di bidang pendidikan, sosial dan kemanusiaan terutama membina generasi muda yang berkarakter sejak tahun 2011.
+                Berada di bawah naungan Yayasan Skyshare Academy Indonesia. Sebuah yayasan yang bergerak di bidang pendidikan, sosial dan kemanusiaan terutama membina generasi muda yang berkarakter sejak tahun 2006.
               </p>
             </div>
 
@@ -115,7 +115,7 @@ export const About = () => {
                     ))}
                   </div>
                 </div>
-                <p className="text-neutral-3 text-xs leading-relaxed">
+                <p className="text-neutral-3 text-base leading-relaxed text-justify">
                   Suasana kebersamaan para Talents dan Mentor dalam berbagai program pengembangan karakter di Skyshare Academy.
                 </p>
               </div>
